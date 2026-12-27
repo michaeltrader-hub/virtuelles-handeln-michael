@@ -191,3 +191,16 @@
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 4.522,61 €
 
+### Trade #5 [GESCHLOSSEN — VERLUST] — LONG LTC-EUR (3x)
+- **Geschlossen am:** 27.12.2026 22:26:29 | **Haltedauer:** 10h 39m
+- **Einstieg → Ausstieg:** 39,7360 € → 39,3000 € (Kursbewegung: -1.10 %)
+- **Brutto G/V:** -97,16 € | **Gebühren gesamt:** 17,61 € (Einstieg: 8,85 €, Ausstieg: 8,76 €)
+- **Netto G/V:** **-114,77 €** (**-3.89 % ROI auf Margin**)
+- **Grund:** Aktiver Strategie-Ausstieg: Momentum-Bruch nach unten (Trend BEARISH, RSI 32.94, 4h -1.22 %)
+- **Fazit / Notiz:** Trendstruktur hat sich deutlich gedreht – Position proaktiv geschlossen, bevor der Stop-Loss getroffen wird.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (-97,16 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (-114,77 €) ist das, was nach Abzug aller Handelsgebühren (17,61 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (-3.89 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 2.951,55 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `LTC-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 7.368,24 €
+
