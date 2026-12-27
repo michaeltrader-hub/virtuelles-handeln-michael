@@ -304,3 +304,51 @@
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 9.730,16 €
 
+### Trade #10 [ERÖFFNET] — SHORT LINK-EUR (3x) | Setup C: Schwäche-SHORT
+- **Zeitpunkt:** 28.12.2026 00:45:44
+- **Basiswert:** Chainlink (LINK) (`LINK-EUR`)
+- **Einstiegskurs (Live):** 7,1695 € | **Margin:** 3.405,56 € | **Hebel:** 3x | **Positionswert:** 10.216,68 €
+- **Stückzahl:** 1425.019876 | **Einstiegsgebühr (0,10 %):** 10,22 €
+- **Stop-Loss:** 7,3272 € (+2.20 % / ca. -6.6 % auf Margin)
+- **Take-Profit:** 6,8110 € (-5.00 % / ca. +15.0 % auf Margin) | **CRV:** 1 : 2.27
+- **Trailing-Stop:** 2.5 % | **Liquidation (Isolated):** 9,3204 €
+- **Indikatoren bei Einstieg:** RSI(14) = 30.61 | Trend = BEARISH (EMA9: 7,2157 € / EMA21: 7,2710 €) | 1h: -0.97 % | 4h: -3.22 % | 24h: -1.81 % | 5d: -2.20 % | ATR(14): 0.46 % | Score: 57.6/100
+- **Begründung:** Schwäche-Momentum-SHORT in Chainlink (LINK): Klare Abwärtsstruktur (EMA9 7,2157 € unter EMA21 7,2710 €) mit anhaltendem Verkaufsdruck (-3.22 % in 4h, -1.81 % in 24h, -2.20 % in 5d). Der RSI(14) von 30.61 zeigt bärisches Momentum ohne extreme Überverkauftheit – noch Platz nach unten. Einstieg SHORT mit 3x Hebel, Stop-Loss über dem jüngsten Widerstand bei 7,3272 € und Ziel bei 6,8110 € (CRV ≥ 2:1) plus 2,5 % Trailing-Stop. Ein Anstieg über 7,3272 € beendet das bärische Szenario.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **SHORT:** Du setzt auf **fallende Kurse**. Fällt der Kurs unter 7,1695 €, machst du Gewinn; steigt er darüber, entsteht Verlust.
+  - **Hebel (3x) / Margin / Positionswert:** Du setzt selbst **3.405,56 € Sicherheit (Margin)** ein. Durch den **3x Hebel** bewegst du aber **10.216,68 € Positionswert (Exposure)**. Gewinne und Verluste wirken 3-mal stärker.
+  - **Stop-Loss (7,3272 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (6,8110 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.27):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.27 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.5 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.5 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (9,3204 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (3.405,56 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 30.61:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *gesunder Mittelbereich (weder extrem heiß noch kalt)*.
+  - **EMA9 / EMA21 (BEARISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (7,2157 €) über dem EMA21 (7,2710 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.46 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 6.314,38 €
+
+### Trade #11 [ERÖFFNET] — SHORT XRP-EUR (3x) | Setup C: Schwäche-SHORT
+- **Zeitpunkt:** 28.12.2026 00:45:45
+- **Basiswert:** Ripple (XRP) (`XRP-EUR`)
+- **Einstiegskurs (Live):** 0,73640 € | **Margin:** 2.500,00 € | **Hebel:** 3x | **Positionswert:** 7.500,00 €
+- **Stückzahl:** 10184.682238 | **Einstiegsgebühr (0,10 %):** 7,50 €
+- **Stop-Loss:** 0,75260 € (+2.20 % / ca. -6.6 % auf Margin)
+- **Take-Profit:** 0,69958 € (-5.00 % / ca. +15.0 % auf Margin) | **CRV:** 1 : 2.27
+- **Trailing-Stop:** 2.5 % | **Liquidation (Isolated):** 0,95732 €
+- **Indikatoren bei Einstieg:** RSI(14) = 30.41 | Trend = BEARISH (EMA9: 0,74115 € / EMA21: 0,74515 €) | 1h: -1.18 % | 4h: -2.36 % | 24h: -2.00 % | 5d: +1.20 % | ATR(14): 0.45 % | Score: 49.8/100
+- **Begründung:** Schwäche-Momentum-SHORT in Ripple (XRP): Klare Abwärtsstruktur (EMA9 0,74115 € unter EMA21 0,74515 €) mit anhaltendem Verkaufsdruck (-2.36 % in 4h, -2.00 % in 24h, +1.20 % in 5d). Der RSI(14) von 30.41 zeigt bärisches Momentum ohne extreme Überverkauftheit – noch Platz nach unten. Einstieg SHORT mit 3x Hebel, Stop-Loss über dem jüngsten Widerstand bei 0,75260 € und Ziel bei 0,69958 € (CRV ≥ 2:1) plus 2,5 % Trailing-Stop. Ein Anstieg über 0,75260 € beendet das bärische Szenario.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **SHORT:** Du setzt auf **fallende Kurse**. Fällt der Kurs unter 0,73640 €, machst du Gewinn; steigt er darüber, entsteht Verlust.
+  - **Hebel (3x) / Margin / Positionswert:** Du setzt selbst **2.500,00 € Sicherheit (Margin)** ein. Durch den **3x Hebel** bewegst du aber **7.500,00 € Positionswert (Exposure)**. Gewinne und Verluste wirken 3-mal stärker.
+  - **Stop-Loss (0,75260 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (0,69958 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.27):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.27 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.5 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.5 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (0,95732 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (2.500,00 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 30.41:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *gesunder Mittelbereich (weder extrem heiß noch kalt)*.
+  - **EMA9 / EMA21 (BEARISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (0,74115 €) über dem EMA21 (0,74515 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.45 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 3.806,88 €
+
