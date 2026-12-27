@@ -256,3 +256,27 @@
   - **Cooldown (60 Min):** Kurze Sperrzeit für `UNI7083-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
 - **Cash nach Schließung:** 20.510,19 €
 
+### Trade #8 [ERÖFFNET] — SHORT ADA-EUR (3x) | Setup C: Schwäche-SHORT
+- **Zeitpunkt:** 27.12.2026 23:36:01
+- **Basiswert:** Cardano (ADA) (`ADA-EUR`)
+- **Einstiegskurs (Live):** 0,11617 € | **Margin:** 5.500,00 € | **Hebel:** 3x | **Positionswert:** 16.500,00 €
+- **Stückzahl:** 142033.227167 | **Einstiegsgebühr (0,10 %):** 16,50 €
+- **Stop-Loss:** 0,11873 € (+2.20 % / ca. -6.6 % auf Margin)
+- **Take-Profit:** 0,11036 € (-5.00 % / ca. +15.0 % auf Margin) | **CRV:** 1 : 2.27
+- **Trailing-Stop:** 2.5 % | **Liquidation (Isolated):** 0,15102 €
+- **Indikatoren bei Einstieg:** RSI(14) = 35.28 | Trend = BEARISH (EMA9: 0,11690 € / EMA21: 0,11732 €) | 1h: -0.56 % | 4h: -1.79 % | 24h: -1.73 % | 5d: -4.09 % | ATR(14): 0.42 % | Score: 36.1/100
+- **Begründung:** Schwäche-Momentum-SHORT in Cardano (ADA): Klare Abwärtsstruktur (EMA9 0,11690 € unter EMA21 0,11732 €) mit anhaltendem Verkaufsdruck (-1.79 % in 4h, -1.73 % in 24h, -4.09 % in 5d). Der RSI(14) von 35.28 zeigt bärisches Momentum ohne extreme Überverkauftheit – noch Platz nach unten. Einstieg SHORT mit 3x Hebel, Stop-Loss über dem jüngsten Widerstand bei 0,11873 € und Ziel bei 0,11036 € (CRV ≥ 2:1) plus 2,5 % Trailing-Stop. Ein Anstieg über 0,11873 € beendet das bärische Szenario.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **SHORT:** Du setzt auf **fallende Kurse**. Fällt der Kurs unter 0,11617 €, machst du Gewinn; steigt er darüber, entsteht Verlust.
+  - **Hebel (3x) / Margin / Positionswert:** Du setzt selbst **5.500,00 € Sicherheit (Margin)** ein. Durch den **3x Hebel** bewegst du aber **16.500,00 € Positionswert (Exposure)**. Gewinne und Verluste wirken 3-mal stärker.
+  - **Stop-Loss (0,11873 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (0,11036 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.27):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.27 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.5 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.5 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (0,15102 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (5.500,00 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 35.28:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *gesunder Mittelbereich (weder extrem heiß noch kalt)*.
+  - **EMA9 / EMA21 (BEARISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (0,11690 €) über dem EMA21 (0,11732 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.42 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 14.993,69 €
+
