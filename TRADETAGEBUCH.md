@@ -154,3 +154,16 @@
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 2.965,10 €
 
+### Trade #1 [GESCHLOSSEN — VERLUST] — LONG UNI7083-EUR (5x)
+- **Geschlossen am:** 27.12.2026 14:52:59 | **Haltedauer:** 3h 40m
+- **Einstieg → Ausstieg:** 4,3476 € → 4,2683 € (Kursbewegung: -1.82 %)
+- **Brutto G/V:** -410,40 € | **Gebühren gesamt:** 44,59 € (Einstieg: 22,50 €, Ausstieg: 22,09 €)
+- **Netto G/V:** **-454,99 €** (**-10.11 % ROI auf Margin**)
+- **Grund:** Aktiver Strategie-Ausstieg: Momentum-Bruch nach unten (Trend BEARISH, RSI 38.18, 4h -2.55 %)
+- **Fazit / Notiz:** Trendstruktur hat sich deutlich gedreht – Position proaktiv geschlossen, bevor der Stop-Loss getroffen wird.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (-410,40 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (-454,99 €) ist das, was nach Abzug aller Handelsgebühren (44,59 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (-10.11 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 4.500,00 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `UNI7083-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 7.032,61 €
+
