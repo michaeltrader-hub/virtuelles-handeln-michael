@@ -1,6 +1,6 @@
 {
   "starting_capital_eur": 25000.0,
-  "cash_eur": 14993.69,
+  "cash_eur": 9730.16,
   "strategy_name": "Aggressiv / Maximales Risiko (Momentum, Hebel 2x–5x, Long & Short)",
   "auto_trade_enabled": true,
   "auto_trade_interval_min": 30,
@@ -24,11 +24,11 @@
       "notional_eur": 10500.0,
       "quantity": 231277.53303964756,
       "entry_fee_eur": 10.5,
-      "stop_loss_eur": 0.04612,
+      "stop_loss_eur": 0.04603,
       "initial_stop_loss_eur": 0.0468,
       "take_profit_eur": 0.0425,
       "trailing_stop_pct": 2.5,
-      "peak_price_eur": 0.045,
+      "peak_price_eur": 0.04491,
       "liquidation_price_eur": 0.05902,
       "rationale": "Aggressiver Kontrapunkt zu unseren drei Long-Positionen (Pair-Trading/Hedge): Während der restliche Kryptomarkt steigt, verliert DOGE massiv an Boden (-5,00 % in 5 Tagen, -0,87 % in 24h, -0,55 % in 1h) und klebt bei RSI(14) = 42,1 tief am unteren Ende der 24h-Range (nur 16,8 %). Ich setze mit 3x Hebel SHORT auf anhaltende relative Schwäche. Stop-Loss bei 0,0468 € (~+3,1 %), Ziel bei 0,0425 € (~-6,4 %, CRV > 2:1) plus 2,5 % Trailing-Stop. Ein Ausbruch über 0,0468 € beendet die Short-These.",
       "indicators_at_entry": {
@@ -65,11 +65,11 @@
       "notional_eur": 16500.0,
       "quantity": 142033.22716708272,
       "entry_fee_eur": 16.5,
-      "stop_loss_eur": 0.11873,
+      "stop_loss_eur": 0.11867,
       "initial_stop_loss_eur": 0.11873,
       "take_profit_eur": 0.11036,
       "trailing_stop_pct": 2.5,
-      "peak_price_eur": 0.11617,
+      "peak_price_eur": 0.11578,
       "liquidation_price_eur": 0.15102,
       "rationale": "Schwäche-Momentum-SHORT in Cardano (ADA): Klare Abwärtsstruktur (EMA9 0,11690 € unter EMA21 0,11732 €) mit anhaltendem Verkaufsdruck (-1.79 % in 4h, -1.73 % in 24h, -4.09 % in 5d). Der RSI(14) von 35.28 zeigt bärisches Momentum ohne extreme Überverkauftheit – noch Platz nach unten. Einstieg SHORT mit 3x Hebel, Stop-Loss über dem jüngsten Widerstand bei 0,11873 € und Ziel bei 0,11036 € (CRV ≥ 2:1) plus 2,5 % Trailing-Stop. Ein Anstieg über 0,11873 € beendet das bärische Szenario.",
       "indicators_at_entry": {
@@ -87,6 +87,47 @@
         "high_24h_eur": 0.11977,
         "low_24h_eur": 0.11617,
         "breakout_score": 36.1
+      }
+    },
+    {
+      "id": 9,
+      "symbol": "DOT-EUR",
+      "name": "Polkadot (DOT)",
+      "category": "crypto",
+      "side": "SHORT",
+      "status": "OPEN",
+      "strategy_tag": "Setup C: Schwäche-SHORT",
+      "opened_at": "2026-12-28T00:13:23+01:00",
+      "entry_price_eur": 0.4957,
+      "entry_price_native": 0.4957,
+      "currency": "EUR",
+      "margin_eur": 5247.79,
+      "leverage": 3.0,
+      "notional_eur": 15743.37,
+      "quantity": 31759.87492434941,
+      "entry_fee_eur": 15.74,
+      "stop_loss_eur": 0.50661,
+      "initial_stop_loss_eur": 0.50661,
+      "take_profit_eur": 0.47091,
+      "trailing_stop_pct": 2.5,
+      "peak_price_eur": 0.4957,
+      "liquidation_price_eur": 0.64441,
+      "rationale": "Schwäche-Momentum-SHORT in Polkadot (DOT): Klare Abwärtsstruktur (EMA9 0,49837 € unter EMA21 0,50060 €) mit anhaltendem Verkaufsdruck (-1.71 % in 4h, -1.90 % in 24h, -4.98 % in 5d). Der RSI(14) von 37.01 zeigt bärisches Momentum ohne extreme Überverkauftheit – noch Platz nach unten. Einstieg SHORT mit 3x Hebel, Stop-Loss über dem jüngsten Widerstand bei 0,50661 € und Ziel bei 0,47091 € (CRV ≥ 2:1) plus 2,5 % Trailing-Stop. Ein Anstieg über 0,50661 € beendet das bärische Szenario.",
+      "indicators_at_entry": {
+        "rsi14": 37.01,
+        "ema9": 0.49837,
+        "ema21": 0.5006,
+        "trend": "BEARISH",
+        "chg_1h_pct": -1.22,
+        "chg_4h_pct": -1.71,
+        "chg_24h_pct": -1.9,
+        "chg_5d_pct": -4.98,
+        "atr14_eur": 0.00230884,
+        "atr14_pct": 0.47,
+        "vol_ratio": 1.16,
+        "high_24h_eur": 0.511,
+        "low_24h_eur": 0.4952,
+        "breakout_score": 37.0
       }
     }
   ],
@@ -417,8 +458,8 @@
     "BTC-EUR": "2026-12-27T23:59:44+01:00",
     "LINK-EUR": "2026-12-27T23:59:44+01:00"
   },
-  "next_trade_id": 9,
+  "next_trade_id": 10,
   "created_at": "2026-12-27T11:12:30+01:00",
-  "updated_at": "2026-12-27T23:36:01+01:00",
-  "last_auto_cycle_at": "2026-12-27T23:36:01+01:00"
+  "updated_at": "2026-12-28T00:13:23+01:00",
+  "last_auto_cycle_at": "2026-12-28T00:13:23+01:00"
 }
