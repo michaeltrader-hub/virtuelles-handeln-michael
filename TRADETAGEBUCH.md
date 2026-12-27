@@ -204,3 +204,55 @@
   - **Cooldown (60 Min):** Kurze Sperrzeit für `LTC-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
 - **Cash nach Schließung:** 7.368,24 €
 
+### Trade #2 [GESCHLOSSEN — VERLUST] — LONG ETH-EUR (4x)
+- **Geschlossen am:** 27.12.2026 22:59:44 | **Haltedauer:** 11h 46m
+- **Einstieg → Ausstieg:** 1.486,14 € → 1.480,97 € (Kursbewegung: -0.35 %)
+- **Brutto G/V:** -62,62 € | **Gebühren gesamt:** 35,94 € (Einstieg: 18,00 €, Ausstieg: 17,94 €)
+- **Netto G/V:** **-98,56 €** (**-2.19 % ROI auf Margin**)
+- **Grund:** Aktiver Strategie-Ausstieg: Momentum-Bruch nach unten (Trend BEARISH, RSI 35.4, 4h -1.51 %)
+- **Fazit / Notiz:** Trendstruktur hat sich deutlich gedreht – Position proaktiv geschlossen, bevor der Stop-Loss getroffen wird.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (-62,62 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (-98,56 €) ist das, was nach Abzug aller Handelsgebühren (35,94 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (-2.19 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 4.500,00 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `ETH-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 11.787,68 €
+
+### Trade #3 [GESCHLOSSEN — VERLUST] — LONG BTC-EUR (4x)
+- **Geschlossen am:** 27.12.2026 22:59:44 | **Haltedauer:** 11h 46m
+- **Einstieg → Ausstieg:** 46.373,35 € → 46.398,27 € (Kursbewegung: +0.05 %)
+- **Brutto G/V:** 8,60 € | **Gebühren gesamt:** 32,01 € (Einstieg: 16,00 €, Ausstieg: 16,01 €)
+- **Netto G/V:** **-23,41 €** (**-0.59 % ROI auf Margin**)
+- **Grund:** Aktiver Strategie-Ausstieg: Momentum-Bruch nach unten (Trend BEARISH, RSI 39.73, 4h -1.02 %)
+- **Fazit / Notiz:** Trendstruktur hat sich deutlich gedreht – Position proaktiv geschlossen, bevor der Stop-Loss getroffen wird.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (8,60 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (-23,41 €) ist das, was nach Abzug aller Handelsgebühren (32,01 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (-0.59 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 4.000,00 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `BTC-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 15.780,27 €
+
+### Trade #6 [GESCHLOSSEN — VERLUST] — LONG LINK-EUR (3x)
+- **Geschlossen am:** 27.12.2026 22:59:44 | **Haltedauer:** 11h 13m
+- **Einstieg → Ausstieg:** 7,3654 € → 7,2715 € (Kursbewegung: -1.27 %)
+- **Brutto G/V:** -95,62 € | **Gebühren gesamt:** 14,90 € (Einstieg: 7,50 €, Ausstieg: 7,40 €)
+- **Netto G/V:** **-110,52 €** (**-4.42 % ROI auf Margin**)
+- **Grund:** Aktiver Strategie-Ausstieg: Momentum-Bruch nach unten (Trend BEARISH, RSI 34.44, 4h -1.67 %)
+- **Fazit / Notiz:** Trendstruktur hat sich deutlich gedreht – Position proaktiv geschlossen, bevor der Stop-Loss getroffen wird.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (-95,62 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (-110,52 €) ist das, was nach Abzug aller Handelsgebühren (14,90 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (-4.42 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 2.500,00 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `LINK-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 18.177,25 €
+
+### Trade #7 [GESCHLOSSEN — VERLUST] — LONG UNI7083-EUR (4x)
+- **Geschlossen am:** 27.12.2026 22:59:44 | **Haltedauer:** 5h 42m
+- **Einstieg → Ausstieg:** 4,3379 € → 4,2697 € (Kursbewegung: -1.57 %)
+- **Brutto G/V:** -157,22 € | **Gebühren gesamt:** 19,84 € (Einstieg: 10,00 €, Ausstieg: 9,84 €)
+- **Netto G/V:** **-177,06 €** (**-7.08 % ROI auf Margin**)
+- **Grund:** Aktiver Strategie-Ausstieg: Momentum-Bruch nach unten (Trend BEARISH, RSI 36.56, 4h -1.01 %)
+- **Fazit / Notiz:** Trendstruktur hat sich deutlich gedreht – Position proaktiv geschlossen, bevor der Stop-Loss getroffen wird.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (-157,22 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (-177,06 €) ist das, was nach Abzug aller Handelsgebühren (19,84 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (-7.08 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 2.500,00 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `UNI7083-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 20.510,19 €
+
