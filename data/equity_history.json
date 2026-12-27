@@ -1,0 +1,79 @@
+[
+  {
+    "ts": "2026-12-27T11:12:30+01:00",
+    "total_equity_eur": 25000.0,
+    "cash_eur": 25000.0,
+    "invested_margin_eur": 0.0,
+    "unrealized_pnl_eur": 0.0
+  },
+  {
+    "ts": "2026-12-27T11:12:47+01:00",
+    "total_equity_eur": 24955.0,
+    "cash_eur": 20477.5,
+    "invested_margin_eur": 4500.0,
+    "unrealized_pnl_eur": -22.5
+  },
+  {
+    "ts": "2026-12-27T11:12:48+01:00",
+    "total_equity_eur": 24919.0,
+    "cash_eur": 15959.5,
+    "invested_margin_eur": 9000.0,
+    "unrealized_pnl_eur": -40.5
+  },
+  {
+    "ts": "2026-12-27T11:12:50+01:00",
+    "total_equity_eur": 24887.0,
+    "cash_eur": 11943.5,
+    "invested_margin_eur": 13000.0,
+    "unrealized_pnl_eur": -56.5
+  },
+  {
+    "ts": "2026-12-27T11:12:52+01:00",
+    "total_equity_eur": 24866.0,
+    "cash_eur": 8433.0,
+    "invested_margin_eur": 16500.0,
+    "unrealized_pnl_eur": -67.0
+  },
+  {
+    "ts": "2026-12-27T11:13:04+01:00",
+    "total_equity_eur": 24867.66,
+    "cash_eur": 8433.0,
+    "invested_margin_eur": 16500.0,
+    "unrealized_pnl_eur": -65.34
+  },
+  {
+    "ts": "2026-12-27T11:13:24+01:00",
+    "total_equity_eur": 24880.78,
+    "cash_eur": 8433.0,
+    "invested_margin_eur": 16500.0,
+    "unrealized_pnl_eur": -52.22
+  },
+  {
+    "ts": "2026-12-27T11:18:35+01:00",
+    "total_equity_eur": 24916.07,
+    "cash_eur": 8433.0,
+    "invested_margin_eur": 16500.0,
+    "unrealized_pnl_eur": -16.93
+  },
+  {
+    "ts": "2026-12-27T11:22:22+01:00",
+    "total_equity_eur": 24914.47,
+    "cash_eur": 8433.0,
+    "invested_margin_eur": 16500.0,
+    "unrealized_pnl_eur": -18.53
+  },
+  {
+    "ts": "2026-12-27T11:27:38+01:00",
+    "total_equity_eur": 24944.88,
+    "cash_eur": 8433.0,
+    "invested_margin_eur": 16500.0,
+    "unrealized_pnl_eur": 11.88
+  },
+  {
+    "ts": "2026-12-27T11:32:49+01:00",
+    "total_equity_eur": 24940.53,
+    "cash_eur": 8433.0,
+    "invested_margin_eur": 16500.0,
+    "unrealized_pnl_eur": 7.53
+  }
+]

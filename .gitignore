@@ -1,0 +1,18 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Lokale Desktop-/Browser-Dateien (niemals veröffentlichen)
+data/edge_app_profile/
+data/cloud_sync.flag
+app_launcher.pyw
+start_dashboard.bat
+*.lnk
+
+# Secrets / Systemdateien
+.env
+*.log
+*.key
+*.pem
+.DS_Store
+Thumbs.db

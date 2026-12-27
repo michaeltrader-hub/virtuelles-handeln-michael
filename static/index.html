@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtuelles Handeln von Michael · SMARTPAPER+ (25.000 € Spielgeld)</title>
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+  <link rel="apple-touch-icon" href="./assets/smartpaper.png" />
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --surface-2: #f0f4f9;
+      --surface-hover: #f8fafd;
+      --sidebar: #ffffff;
+      --border: #e3e8f0;
+      --text: #0d1b2a;
+      --text-soft: #425466;
+      --muted: #6b7c93;
+      --accent: #0066ff;
+      --accent-dark: #004ecc;
+      --accent-soft: #ebf2ff;
+      --green: #00a86b;
+      --green-soft: #e6f7f0;
+      --red: #e53935;
+      --red-soft: #fdecec;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --shadow: 0 2px 10px rgba(13, 27, 42, 0.05), 0 1px 2px rgba(13, 27, 42, 0.04);
+      --shadow-lg: 0 16px 40px rgba(13, 27, 42, 0.14);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --sidebar-w: 252px;
+    }
+
+    body.dark {
+      --bg: #0c1220;
+      --surface: #131c2e;
+      --surface-2: #19243b;
+      --surface-hover: #1d2942;
+      --sidebar: #101829;
+      --border: #24324d;
+      --text: #eef3fb;
+      --text-soft: #c2cfe3;
+      --muted: #8496b2;
+      --accent: #3b8bff;
+      --accent-dark: #2563eb;
+      --accent-soft: rgba(59, 139, 255, 0.16);
+      --green: #16c784;
+      --green-soft: rgba(22, 199, 132, 0.15);
+      --red: #ff5c62;
+      --red-soft: rgba(255, 92, 98, 0.15);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar (Smartbroker+ inspired) */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      position: fixed;
+      inset: 0 auto 0 0;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 16px;
+      z-index: 40;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 4px 6px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 102, 255, 0.25);
+    }
+    .brand-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .brand-title span { color: var(--accent); }
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-btn svg { width: 19px; height: 19px; flex-shrink: 0; opacity: 0.8; }
+    .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+    .nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .nav-btn.active svg { opacity: 1; }
+    .nav-badge {
+      margin-left: auto;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .nav-btn.active .nav-badge {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .status-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-soft);
+    }
+    .dot-live {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-right: 6px;
+      box-shadow: 0 0 0 0 rgba(0, 168, 107, 0.5);
+      animation: pulse 2s infinite;
+    }
+    .dot-paused {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      margin-right: 6px;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(0, 168, 107, 0.55); }
+      70% { box-shadow: 0 0 0 7px rgba(0, 168, 107, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 168, 107, 0); }
+    }
+
+    /* Main area */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+      padding: 24px 28px 48px;
+      max-width: 1320px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .page-title h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .page-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    button:hover { background: var(--surface-2); border-color: #cbd5e1; }
+    body.dark button:hover { border-color: #3b4f75; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn-soft {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+    }
+    .btn-soft:hover { filter: brightness(0.96); }
+    .btn-danger-soft {
+      background: var(--red-soft);
+      border-color: transparent;
+      color: var(--red);
+    }
+    .btn-danger-soft:hover { filter: brightness(0.96); }
+    .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 8px; }
+    .btn-block { width: 100%; justify-content: center; display: inline-flex; align-items: center; gap: 7px; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card-header h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .card-header-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Hero Portfolio Card (Smartbroker+ style) */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 1.1fr) minmax(300px, 1.5fr);
+      gap: 24px;
+      align-items: center;
+    }
+    .hero-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .risk-chip {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--red-soft);
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .hero-balance {
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      margin: 6px 0 8px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .return-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .return-pill.pos { background: var(--green-soft); color: var(--green); }
+    .return-pill.neg { background: var(--red-soft); color: var(--red); }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .mini-stat {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+    .mini-stat-label { font-size: 0.73rem; color: var(--muted); font-weight: 600; }
+    .mini-stat-val { font-size: 1.02rem; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .mini-stat-sub { font-size: 0.72rem; color: var(--muted); margin-top: 1px; }
+
+    .chart-box {
+      width: 100%;
+      height: 225px;
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 10px 8px 4px;
+    }
+    .chart-svg { width: 100%; height: 100%; display: block; }
+
+    /* KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 1.2rem; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+
+    /* Toggle Banner for Always-On Explanations */
+    .explain-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(0, 102, 255, 0.18);
+      border-radius: 12px;
+      padding: 11px 16px;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+      color: var(--text-soft);
+    }
+    .explain-banner strong { color: var(--accent); }
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+    .switch-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Position Cards (Smartbroker+ Depot style) */
+    .positions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .pos-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      transition: border-color 0.15s ease;
+    }
+    .pos-card:hover { border-color: rgba(0, 102, 255, 0.35); }
+    .pos-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .pos-asset {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .asset-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .avatar-long { background: var(--green-soft); color: var(--green); }
+    .avatar-short { background: var(--red-soft); color: var(--red); }
+    .pos-name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pos-symbol { font-size: 1.05rem; font-weight: 800; }
+    .pos-full { font-size: 0.82rem; color: var(--muted); }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-long { background: var(--green-soft); color: var(--green); }
+    .pill-short { background: var(--red-soft); color: var(--red); }
+    .pill-lev { background: var(--amber-soft); color: var(--amber); }
+    .pill-blue { background: var(--accent-soft); color: var(--accent); }
+    .pill-open { background: var(--green-soft); color: var(--green); }
+    .pill-closed { background: var(--surface-2); color: var(--muted); }
+
+    .pos-pnl-block {
+      text-align: right;
+      min-width: 150px;
+    }
+    .pos-pnl-eur {
+      font-size: 1.25rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .pos-pnl-pct {
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pos-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .pm-item { font-size: 0.82rem; }
+    .pm-label { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .pm-val { font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 1px; }
+
+    .pos-why {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--surface-2);
+      border-radius: 11px;
+      border-left: 3px solid var(--accent);
+      font-size: 0.85rem;
+      color: var(--text-soft);
+    }
+    .pos-why strong.why-head {
+      display: block;
+      color: var(--text);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+
+    .pos-glossary {
+      margin-top: 12px;
+      padding: 13px 15px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(0, 102, 255, 0.16);
+      border-radius: 12px;
+    }
+    .pos-glossary-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .glossary-bullets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 8px 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .glossary-bullets li {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      line-height: 1.4;
+    }
+    .glossary-bullets li strong { color: var(--text); }
+
+    .pos-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 12px;
+    }
+
+    /* Inline term tooltips */
+    .term-tip {
+      border-bottom: 1.5px dotted var(--accent);
+      color: inherit;
+      cursor: help;
+      font-weight: 600;
+      position: relative;
+      transition: background 0.12s ease;
+    }
+    .term-tip:hover {
+      background: var(--accent-soft);
+      border-radius: 3px;
+    }
+
+    #tooltip-popover {
+      position: fixed;
+      max-width: 340px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      padding: 12px 14px;
+      z-index: 9999;
+      display: none;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+    #tooltip-popover .tt-title {
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
+      font-size: 0.86rem;
+    }
+    #tooltip-popover .tt-ex {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+
+    /* Markets / Scanner */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 9px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+    .search-input:focus { outline: none; border-color: var(--accent); background: var(--surface); }
+    .filter-chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-soft);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .movers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .mover-card {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mover-tag { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th {
+      text-align: left;
+      padding: 10px;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: var(--surface-hover); }
+    .table-wrap { overflow-x: auto; }
+
+    /* Lexikon Grid */
+    .lex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 13px;
+    }
+    .lex-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+    }
+    .lex-term {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .lex-term h3 { margin: 0; font-size: 0.98rem; font-weight: 800; color: var(--accent); }
+    .lex-cat {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .lex-desc { font-size: 0.84rem; color: var(--text-soft); margin: 0 0 8px; }
+    .lex-ex {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+
+    /* Journal */
+    .journal-pre {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.79rem;
+      color: var(--text-soft);
+      white-space: pre-wrap;
+      max-height: 540px;
+      overflow-y: auto;
+      line-height: 1.55;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 27, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+      backdrop-filter: blur(2px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      padding: 22px;
+      width: 100%;
+      max-width: 510px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal h3 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 800; }
+    .modal-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 0.77rem; color: var(--text-soft); font-weight: 700; }
+    input, select, textarea {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+    .order-preview {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--accent-soft);
+      border-radius: 10px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--text);
+      color: var(--surface);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      max-width: 420px;
+      z-index: 300;
+      display: none;
+    }
+    .toast.err { background: var(--red); color: #fff; }
+
+    .disclaimer {
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding: 10px 4px 0;
+    }
+    .hidden { display: none !important; }
+    body.static-mode .write-only { display: none !important; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 820px) {
+      .app { flex-direction: column; }
+      .sidebar {
+        position: static;
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 12px 14px;
+      }
+      .brand { border-bottom: none; margin-bottom: 8px; padding-bottom: 4px; }
+      .nav { flex-direction: row; overflow-x: auto; gap: 6px; padding-bottom: 6px; }
+      .nav-btn { width: auto; white-space: nowrap; padding: 8px 12px; font-size: 0.84rem; }
+      .sidebar-footer { flex-direction: row; flex-wrap: wrap; border-top: none; padding-top: 6px; }
+      .sidebar-footer .btn-block { width: auto; }
+      .main { margin-left: 0; padding: 16px 14px 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Left Sidebar (Smartbroker+ style) -->
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="./assets/smartpaper.png" alt="Virtuelles Handeln von Michael" />
+        <div>
+          <div class="brand-title">Virtuelles <span>Handeln</span></div>
+          <div class="brand-sub">von Michael · 25.000 € Spielgeld</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="depot" onclick="switchTab('depot')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
+          <span>Depot</span>
+          <span class="nav-badge" id="nav-open-badge">0</span>
+        </button>
+        <button class="nav-btn" data-tab="markets" onclick="switchTab('markets')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+          <span>Entdecken &amp; Märkte</span>
+          <span class="nav-badge">29</span>
+        </button>
+        <button class="nav-btn" data-tab="journal" onclick="switchTab('journal')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Trade-Tagebuch</span>
+        </button>
+        <button class="nav-btn" data-tab="lexikon" onclick="switchTab('lexikon')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.7 2.2c-.8.4-1.2 1-1.2 1.8"/><circle cx="12" cy="17" r=".8" fill="currentColor"/></svg>
+          <span>Börsen-Lexikon</span>
+          <span class="nav-badge" id="nav-lex-badge">25</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill" id="auto-status-pill">
+          <span id="auto-status-text"><span class="dot-live"></span>Auto-Trader AN</span>
+          <button class="btn-sm write-only" id="btn-auto-toggle" onclick="toggleAuto()">Pause</button>
+        </div>
+        <button class="btn-primary btn-block write-only" id="btn-cycle" onclick="runCycle()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          <span>Strategie-Check</span>
+        </button>
+        <button class="btn-block" id="btn-theme" onclick="toggleTheme()">🌙 Dark Mode</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <div class="topbar">
+        <div class="page-title">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h1 id="page-heading">Dein Depot</h1>
+            <span class="pill pill-open" style="font-size:0.74rem;padding:4px 10px;">✓ 100 % Virtuelles Spielgeld · Echte Live-Kurse</span>
+          </div>
+          <div class="page-sub" id="meta-updated">Virtuelles Handeln von Michael · Echte Live-Börsenkurse (Yahoo Finance) · Aktualisiert: —</div>
+        </div>
+        <div class="topbar-actions">
+          <button onclick="refreshAll(true)">↻ Kurse aktualisieren</button>
+          <button class="btn-primary write-only" onclick="openTradeModal()">+ Order aufgeben</button>
+        </div>
+      </div>
+
+      <!-- Always-On Explanations Banner -->
+      <div class="explain-banner">
+        <div>
+          <strong>Lernmodus aktiv:</strong> Alle <span class="term-tip" data-term="Hebel">Fachbegriffe</span> sind direkt in jedem Trade verständlich erklärt. Fahre mit der Maus über unterstrichene Wörter oder klicke sie an!
+        </div>
+        <label class="switch-label">
+          <input type="checkbox" id="chk-always-explain" checked onchange="toggleAlwaysExplain(this.checked)" />
+          Erklärungen immer anzeigen
+        </label>
+      </div>
+
+      <!-- VIEW 1: DEPOT -->
+      <section id="view-depot">
+        <div class="card">
+          <div class="hero-grid">
+            <div>
+              <div class="hero-label">
+                <span>Gesamtvermögen (<span class="term-tip" data-term="Equity">Equity</span>)</span>
+                <span class="risk-chip">Aggressiv · Max. Risiko</span>
+              </div>
+              <div class="hero-balance" id="hero-equity">25.000,00 €</div>
+              <div class="return-pill pos" id="hero-return">+0,00 € (+0,00 %)</div>
+
+              <div class="hero-stats">
+                <div class="mini-stat">
+                  <div class="mini-stat-label">Freies Cash</div>
+                  <div class="mini-stat-val" id="stat-cash">25.000,00 €</div>
+                  <div class="mini-stat-sub" id="stat-trades-today">Trades heute: 0 / 12</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="mini-stat-label">Investierte <span class="term-tip" data-term="Margin">Margin</span></div>
+                  <div class="mini-stat-val" id="stat-margin">0,00 €</div>
+                  <div class="mini-stat-sub" id="stat-open-count">0 / 6 Positionen</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="mini-stat-label">Gehebeltes <span class="term-tip" data-term="Exposure">Exposure</span></div>
+                  <div class="mini-stat-val" id="stat-exposure">0,00 €</div>
+                  <div class="mini-stat-sub" id="stat-eff-lev">Ø Depot-Hebel: 0,00x</div>
+                </div>
+                <div class="mini-stat">
+                  <div class="mini-stat-label"><span class="term-tip" data-term="Taker-Gebühr">Gebühren</span> bezahlt</div>
+                  <div class="mini-stat-val" id="stat-fees">0,00 €</div>
+                  <div class="mini-stat-sub">0,10 % pro Order-Seite</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span style="font-size:0.82rem;font-weight:700;color:var(--text-soft);">Depot-Entwicklung (Basislinie 25.000 €)</span>
+                <span style="font-size:0.74rem;color:var(--muted);" id="chart-info">—</span>
+              </div>
+              <div class="chart-box">
+                <svg id="equity-chart" class="chart-svg" viewBox="0 0 700 205" preserveAspectRatio="none"></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <div class="kpi-label"><span class="term-tip" data-term="Unrealisierter G/V">Offener G/V</span> (Live)</div>
+            <div class="kpi-val" id="kpi-unrealized">0,00 €</div>
+            <div class="kpi-sub">inkl. geschätzter Ausstiegsgebühr</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span class="term-tip" data-term="Realisierter G/V">Realisierter G/V</span></div>
+            <div class="kpi-val" id="kpi-realized">0,00 €</div>
+            <div class="kpi-sub" id="kpi-closed-sub">0 geschlossene Trades</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Trefferquote (<span class="term-tip" data-term="Win-Rate">Win-Rate</span>)</div>
+            <div class="kpi-val" id="kpi-winrate">0,0 %</div>
+            <div class="kpi-sub">Anteil gewonnener Trades</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Letzter Auto-Check</div>
+            <div class="kpi-val" style="font-size:0.96rem;margin-top:8px;" id="kpi-last-cycle">—</div>
+            <div class="kpi-sub" id="kpi-interval">Prüft alle 30 Min. automatisch</div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin:6px 2px 12px;flex-wrap:wrap;gap:8px;">
+          <h2 style="margin:0;font-size:1.15rem;font-weight:800;">Aktive Positionen im Depot</h2>
+          <span style="font-size:0.78rem;color:var(--muted);"><span class="term-tip" data-term="Isolated Margin">Isolated Margin</span> · Risikostopps laufen alle 60 Sek.</span>
+        </div>
+
+        <div class="positions-list" id="positions-list">
+          <div class="card" style="text-align:center;color:var(--muted);padding:30px;">Lade Depot-Positionen…</div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: MARKETS / DISCOVER -->
+      <section id="view-markets" class="hidden">
+        <div class="movers-grid" id="movers-grid"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Live-Marktscanner (29 Werte)</h2>
+              <div class="card-header-sub">Krypto läuft 24/7 live · US-Hebel-ETFs &amp; Aktien öffnen werktags automatisch</div>
+            </div>
+            <button class="btn-sm" id="btn-scan-refresh" onclick="loadScan(true)">↻ Neu scannen</button>
+          </div>
+
+          <div class="filter-bar">
+            <input class="search-input" id="scan-search" placeholder="Wert suchen (z. B. Bitcoin, BTC, Nvidia, TQQQ, Rheinmetall…)" oninput="renderScan()" />
+            <button class="filter-chip active" data-cat="all" onclick="setMarketFilter('all', this)">Alle</button>
+            <button class="filter-chip" data-cat="crypto" onclick="setMarketFilter('crypto', this)">Krypto 24/7</button>
+            <button class="filter-chip" data-cat="leveraged_etf" onclick="setMarketFilter('leveraged_etf', this)">Hebel-ETFs</button>
+            <button class="filter-chip" data-cat="stock" onclick="setMarketFilter('stock', this)">Aktien</button>
+            <label class="switch-label" style="margin-left:4px;">
+              <input type="checkbox" id="chk-open-only" onchange="renderScan()" />
+              Nur LIVE
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Wert</th>
+                  <th>Status</th>
+                  <th>Kurs (€)</th>
+                  <th>4h</th>
+                  <th>24h</th>
+                  <th>5 Tage</th>
+                  <th><span class="term-tip" data-term="RSI">RSI(14)</span></th>
+                  <th><span class="term-tip" data-term="EMA">Trend</span></th>
+                  <th><span class="term-tip" data-term="ATR">ATR</span></th>
+                  <th>Score</th>
+                  <th>Order</th>
+                </tr>
+              </thead>
+              <tbody id="scan-body">
+                <tr><td colspan="11" style="text-align:center;color:var(--muted);padding:24px;">Scanne Live-Märkte…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: JOURNAL -->
+      <section id="view-journal" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Geschlossene Trades</h2>
+              <div class="card-header-sub">Alle abgeschlossenen Käufe &amp; Verkäufe inkl. Gebühren und <span class="term-tip" data-term="ROI">ROI</span></div>
+            </div>
+            <button class="btn-sm" onclick="loadJournal()">↻ Aktualisieren</button>
+          </div>
+          <div class="table-wrap" id="closed-wrap">
+            <div style="text-align:center;color:var(--muted);padding:22px;">Noch keine geschlossenen Trades.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Komplettes Trade-Tagebuch (TRADETAGEBUCH.md)</h2>
+              <div class="card-header-sub">Jeder Trade wird automatisch mit Begründung und Fachbegriff-Erklärung protokolliert</div>
+            </div>
+          </div>
+          <div class="journal-pre" id="journal-md">Lade Trade-Tagebuch…</div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: LEXIKON -->
+      <section id="view-lexikon" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Börsen-Lexikon — einfach erklärt</h2>
+              <div class="card-header-sub">Alle Fachbegriffe aus diesem Depot ohne kompliziertes Börsen-Deutsch</div>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <input class="search-input" id="lex-search" placeholder="Begriff suchen (z. B. Hebel, Short, Stop-Loss, RSI, Liquidation…)" oninput="renderLexikon()" />
+          </div>
+          <div class="lex-grid" id="lex-grid"></div>
+        </div>
+      </section>
+
+      <div class="disclaimer">
+        <strong>Hinweis:</strong> <strong>Virtuelles Handeln von Michael</strong> ist ein öffentliches Paper-Trading-Depot mit <strong>100 % virtuellem Spielgeld (25.000 € Startkapital)</strong> und echten Live-Börsenkursen (Yahoo Finance). Kein Echtgeld-Konto, keine Bankdaten, keine echte Geldanlage und keine Anlageberatung. Alle Hebel-Trades (bis 5x) dienen zum transparenten Lernen.
+      </div>
+    </main>
+  </div>
+
+  <!-- Order Modal -->
+  <div class="modal-backdrop" id="trade-modal" onclick="if(event.target===this) closeTradeModal()">
+    <div class="modal">
+      <h3>Neue Order aufgeben</h3>
+      <div class="modal-sub">Wird sofort zum echten Live-Kurs inkl. 0,10 % <span class="term-tip" data-term="Taker-Gebühr">Taker-Gebühr</span> ausgeführt.</div>
+      <form onsubmit="submitManualTrade(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="m-symbol">Wertpapier / Symbol</label>
+            <input id="m-symbol" required placeholder="z. B. BTC-EUR" />
+          </div>
+          <div class="form-group">
+            <label for="m-side">Richtung (<span class="term-tip" data-term="LONG">LONG</span> / <span class="term-tip" data-term="SHORT">SHORT</span>)</label>
+            <select id="m-side" onchange="updateOrderPreview()">
+              <option value="LONG">LONG (auf steigende Kurse)</option>
+              <option value="SHORT">SHORT (auf fallende Kurse)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="m-margin"><span class="term-tip" data-term="Margin">Margin</span> (dein Einsatz in €)</label>
+            <input id="m-margin" type="number" min="100" step="50" value="3000" required oninput="updateOrderPreview()" />
+          </div>
+          <div class="form-group">
+            <label for="m-lev"><span class="term-tip" data-term="Hebel">Hebel</span> (1x – 5x)</label>
+            <input id="m-lev" type="number" min="1" max="5" step="0.5" value="3" required oninput="updateOrderPreview()" />
+          </div>
+          <div class="form-group">
+            <label for="m-sl"><span class="term-tip" data-term="Stop-Loss">Stop-Loss</span> (€, optional)</label>
+            <input id="m-sl" type="number" step="any" placeholder="z. B. Notbremse" />
+          </div>
+          <div class="form-group">
+            <label for="m-tp"><span class="term-tip" data-term="Take-Profit">Take-Profit</span> (€, optional)</label>
+            <input id="m-tp" type="number" step="any" placeholder="z. B. Gewinnziel" />
+          </div>
+          <div class="form-group full">
+            <label for="m-trail"><span class="term-tip" data-term="Trailing-Stop">Trailing-Stop</span> (%, optional)</label>
+            <input id="m-trail" type="number" step="0.1" min="0.5" max="20" value="2.5" />
+          </div>
+          <div class="form-group full">
+            <label for="m-reason">Warum machst du diesen Trade? (kommt ins Tagebuch)</label>
+            <textarea id="m-reason" rows="3" required placeholder="Kurze Begründung in eigenen Worten…"></textarea>
+          </div>
+        </div>
+        <div class="order-preview" id="order-preview">Positionswert: 9.000,00 € · Geschätzte Einstiegsgebühr (0,10 %): 9,00 €</div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
+          <button type="button" onclick="closeTradeModal()">Abbrechen</button>
+          <button type="submit" class="btn-primary">Order jetzt ausführen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tooltip Popover -->
+  <div id="tooltip-popover" role="tooltip">
+    <div class="tt-title" id="tt-title"></div>
+    <div id="tt-desc"></div>
+    <div class="tt-ex" id="tt-ex"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Complete beginner-friendly German financial glossary (25 terms)
+    const GLOSSARY = {
+      "LONG": {
+        cat: "Grundlagen",
+        desc: "Du wettest auf steigende Kurse. Je höher der Kurs nach deinem Einstieg steigt, desto mehr Gewinn machst du.",
+        ex: "Beispiel: Du gehst bei 100 € LONG. Steigt der Kurs auf 110 €, hast du +10 % Kursgewinn (mit Hebel entsprechend mehr)."
+      },
+      "SHORT": {
+        cat: "Grundlagen",
+        desc: "Du wettest auf fallende Kurse (Leerverkauf). Fällt der Kurs unter deinen Einstieg, machst du Gewinn – steigt er darüber, verlierst du Geld.",
+        ex: "Beispiel: Du gehst bei 100 € SHORT. Fällt der Kurs auf 90 €, machst du +10 % Gewinn."
+      },
+      "Hebel": {
+        cat: "Risiko",
+        desc: "Ein Multiplikator für deinen Einsatz. Er vergrößert deine Gewinne – aber genauso auch deine Verluste!",
+        ex: "Beispiel: Bei 4x Hebel macht +2 % Kursanstieg ganze +8 % auf dein eingesetztes Geld (und -2 % macht -8 %)."
+      },
+      "Margin": {
+        cat: "Risiko",
+        desc: "Die Sicherheitsleistung bzw. das eigene Geld, das du für einen gehebelten Trade tatsächlich aus deinem Cash blockierst.",
+        ex: "Beispiel: Du setzt 4.000 € Margin mit 4x Hebel ein → du bewegst 16.000 € am Markt."
+      },
+      "Isolated Margin": {
+        cat: "Risiko",
+        desc: "Das Risiko jedes Trades ist streng auf seine eigene Margin begrenzt. Geht ein Trade schief, ist dein restliches Depot geschützt.",
+        ex: "Beispiel: Wird ein 3.500 € Trade liquidiert, verlierst du höchstens diese 3.500 € – nicht deine anderen Positionen."
+      },
+      "Exposure": {
+        cat: "Risiko",
+        desc: "Der tatsächliche Marktwert, den du inklusive Hebel insgesamt bewegst (= Margin × Hebel).",
+        ex: "Beispiel: 16.500 € Margin mit durchschnittlich ~4x Hebel ergeben ca. 67.000 € Exposure."
+      },
+      "Positionswert": {
+        cat: "Risiko",
+        desc: "Dasselbe wie Exposure: die volle Größe einer einzelnen Position inklusive Hebel. Darauf wird auch die 0,10 % Gebühr berechnet.",
+        ex: "Beispiel: 4.500 € Margin × 5x Hebel = 22.500 € Positionswert."
+      },
+      "Stop-Loss": {
+        cat: "Schutz",
+        desc: "Deine automatische Notbremse. Erreicht der Kurs diese Marke in die falsche Richtung, wird die Position sofort geschlossen, damit der Verlust nicht ausufert.",
+        ex: "Beispiel: LONG bei 4,35 € mit Stop-Loss bei 4,22 € begrenzt das Risiko klar."
+      },
+      "Take-Profit": {
+        cat: "Schutz",
+        desc: "Dein automatisches Gewinnziel. Erreicht der Kurs diese Marke, wird sofort verkauft und dein Gewinn ist sicher im Cash.",
+        ex: "Beispiel: LONG bei 4,35 € mit Take-Profit bei 4,62 € sichert dir automatisch den Zielgewinn."
+      },
+      "Trailing-Stop": {
+        cat: "Schutz",
+        desc: "Ein mitlaufender Stop-Loss. Steigt dein Gewinn, zieht die Sicherheitsgrenze im festen Prozent-Abstand automatisch nach – fällt der Kurs danach wieder, nimmt er den Gewinn mit.",
+        ex: "Beispiel: Bei 2,5 % Trailing-Stop bleibt die Notbremse immer 2,5 % unter dem höchsten erreichten Kurs."
+      },
+      "Liquidation": {
+        cat: "Risiko",
+        desc: "Zwangsverkauf bei Totalverlust der Position-Margin. Passiert, wenn sich der Kurs so weit gegen dich bewegt, dass deine Sicherheitsleistung aufgebraucht ist.",
+        ex: "Beispiel: Bei 5x Hebel LONG liegt die Liquidation ca. 18 % unter dem Einstiegskurs."
+      },
+      "CRV": {
+        cat: "Strategie",
+        desc: "Chance-Risiko-Verhältnis: Vergleicht den möglichen Gewinn (bis Take-Profit) mit dem möglichen Verlust (bis Stop-Loss). Ab 1 : 2 gilt ein Setup als stark.",
+        ex: "Beispiel: 1 : 2,2 bedeutet: Für 1 € Risiko hast du die Chance auf 2,20 € Gewinn."
+      },
+      "RSI": {
+        cat: "Indikatoren",
+        desc: "Relative-Stärke-Index (Skala 0–100). Misst, wie stark ein Wert zuletzt gekauft oder verkauft wurde. Ab ~70 = überkauft (heißgelaufen), unter ~30 = überverkauft.",
+        ex: "Beispiel: RSI 55–62 zeigt meist gesunden Aufwärtsschwung ohne Überhitzung."
+      },
+      "EMA": {
+        cat: "Indikatoren",
+        desc: "Exponentieller gleitender Durchschnitt (hier über 9 und 21 Kerzen). Glättet Kursschwankungen und zeigt die Trendrichtung. EMA9 über EMA21 = Aufwärtstrend (BULLISH).",
+        ex: "Beispiel: Kreuzt der schnelle EMA9 über den langsameren EMA21, dreht der Trend nach oben."
+      },
+      "ATR": {
+        cat: "Indikatoren",
+        desc: "Average True Range – misst, wie stark der Kurs pro Zeitkerze im Durchschnitt schwankt (Volatilität). Hilft dabei, den Stop-Loss nicht zu eng zu setzen.",
+        ex: "Beispiel: Bei 0,40 % ATR schwankt ein Coin alle 15 Min. grob ±0,40 %."
+      },
+      "Breakout": {
+        cat: "Strategie",
+        desc: "Ausbruch des Kurses über einen Widerstand oder aus einer Seitwärtsphase – oft der Startpunkt für eine schnelle Trendbewegung.",
+        ex: "Beispiel: Durchbricht ein Coin sein 24h-Hoch mit Schwung, spricht man von einem Breakout."
+      },
+      "Pullback": {
+        cat: "Strategie",
+        desc: "Ein kurzer Rücksetzer innerhalb eines größeren Aufwärtstrends. Trader nutzen ihn gern für einen günstigeren Einstieg.",
+        ex: "Beispiel: +6 % in 24h, aber kurz -1,4 % in 1h → genau so ein Pullback kann ein Einstieg sein."
+      },
+      "Dip-Buy": {
+        cat: "Strategie",
+        desc: "Kaufen während einer kurzen Schwächephase („den Dip kaufen“), in der Erwartung, dass der Aufwärtstrend danach weitergeht.",
+        ex: "Beispiel: Statt ganz oben am Tageshoch einzusteigen, kauft man nach einem kleinen Rücksetzer."
+      },
+      "Pair-Trading": {
+        cat: "Strategie",
+        desc: "Du gehst gleichzeitig bei starken Werten LONG und bei einem schwachen Wert SHORT. So profitierst du vom Unterschied und dämpfst das Gesamtrisiko etwas.",
+        ex: "Beispiel: Starke Coins (BTC/ETH/UNI) LONG + schwächster Coin (DOGE) SHORT."
+      },
+      "Relative Stärke": {
+        cat: "Strategie",
+        desc: "Ein Wert steigt stärker (oder fällt weniger) als der Rest des Marktes. Das deutet oft auf starkes Käuferinteresse hin.",
+        ex: "Beispiel: Wenn ETH +1,8 % steigt, während BTC +1,5 % zulegt, hat ETH höhere relative Stärke."
+      },
+      "Taker-Gebühr": {
+        cat: "Kosten",
+        desc: "Handelsgebühr für Orders, die sofort zum aktuellen Marktpreis ausgeführt werden. Hier realistisch 0,10 % pro Kauf und Verkauf auf den Positionswert.",
+        ex: "Beispiel: Bei 10.000 € Positionswert kostet der Einstieg 10,00 € und der Ausstieg ca. 10,00 €."
+      },
+      "Equity": {
+        cat: "Depot",
+        desc: "Dein gesamter aktueller Depotwert: freies Cash + gebundene Margin + laufende Gewinne/Verluste aller offenen Trades.",
+        ex: "Beispiel: Start war 25.000 € Equity. Steigt dein Depot auf 26.500 €, liegst du +1.500 € vorn."
+      },
+      "ROI": {
+        cat: "Depot",
+        desc: "Return on Investment: zeigt deinen prozentualen Gewinn oder Verlust bezogen auf deinen tatsächlich eingesetzten Betrag (Margin).",
+        ex: "Beispiel: +450 € Gewinn bei 3.000 € Margin = +15,0 % ROI."
+      },
+      "Win-Rate": {
+        cat: "Depot",
+        desc: "Die Trefferquote: Wie viel Prozent deiner geschlossenen Trades mit einem Gewinn (nach Gebühren) geendet haben.",
+        ex: "Beispiel: 6 Gewinntrades aus 10 geschlossenen Trades = 60 % Win-Rate."
+      },
+      "Unrealisierter G/V": {
+        cat: "Depot",
+        desc: "Dein laufender „Buchgewinn“ oder „Buchverlust“ in offenen Trades. Er schwankt ständig und ist erst fest, wenn du die Position schließt.",
+        ex: "Beispiel: Ein offener Trade steht bei +200 € – erst beim Schließen wird daraus echtes Cash."
+      },
+      "Realisierter G/V": {
+        cat: "Depot",
+        desc: "Dein tatsächlich eingefahrener Gewinn oder Verlust aus bereits geschlossenen Trades (nach Abzug aller Gebühren).",
+        ex: "Beispiel: Schließt du zwei Trades mit +300 € und -100 €, ist dein realisierter G/V +200 €."
+      }
+    };
+
+    // Build regex for auto-highlighting terms in rationales (longest first)
+    const TERM_KEYS = Object.keys(GLOSSARY).sort((a, b) => b.length - a.length);
+    const TERM_REGEX = new RegExp(`(?<![A-Za-zÄÖÜäöüß])(${TERM_KEYS.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![A-Za-zÄÖÜäöüß])`, "gi");
+    const TERM_LOOKUP_LOWER = Object.fromEntries(TERM_KEYS.map(k => [k.toLowerCase(), k]));
+
+    const STATIC_MODE = Boolean(window.SMARTPAPER_STATIC);
+    if (STATIC_MODE) {
+      document.body.classList.add("static-mode");
+    }
+
+    let currentState = null;
+    let scanData = [];
+    let marketCatFilter = "all";
+    let alwaysExplain = localStorage.getItem("sp_always_explain") !== "0";
+    const manualExpanded = new Set();
+
+    function fmtEur(v) {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return "—";
+      return Number(v).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+    }
+    function fmtPrice(v) {
+      if (v === null || v === undefined) return "—";
+      const n = Number(v);
+      const digits = Math.abs(n) >= 100 ? 2 : (Math.abs(n) >= 1 ? 4 : (Math.abs(n) >= 0.01 ? 5 : 8));
+      return n.toLocaleString("de-DE", { minimumFractionDigits: digits, maximumFractionDigits: digits }) + " €";
+    }
+    function fmtPct(v) {
+      if (v === null || v === undefined) return "—";
+      const n = Number(v);
+      return (n >= 0 ? "+" : "") + n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " %";
+    }
+    function fmtTime(iso) {
+      if (!iso) return "—";
+      try {
+        return new Date(iso).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "medium" });
+      } catch { return iso; }
+    }
+    function esc(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    // Safely annotate plain text (escapes HTML first, then single-pass regex replacement)
+    function annotateTerms(rawText) {
+      const safe = esc(rawText);
+      return safe.replace(TERM_REGEX, match => {
+        const canonical = TERM_LOOKUP_LOWER[match.toLowerCase()];
+        if (!canonical) return match;
+        return `<span class="term-tip" data-term="${esc(canonical)}">${match}</span>`;
+      });
+    }
+
+    function showToast(msg, isErr = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast" + (isErr ? " err" : "");
+      el.style.display = "block";
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = "none"; }, 4500);
+    }
+
+    // Tooltip logic (hover & click)
+    const ttEl = document.getElementById("tooltip-popover");
+    function showTooltipFor(target) {
+      const key = target.getAttribute("data-term");
+      const entry = GLOSSARY[key];
+      if (!entry) return;
+      document.getElementById("tt-title").textContent = `${key} (${entry.cat})`;
+      document.getElementById("tt-desc").textContent = entry.desc;
+      document.getElementById("tt-ex").textContent = entry.ex;
+      ttEl.style.display = "block";
+      const rect = target.getBoundingClientRect();
+      const ttRect = ttEl.getBoundingClientRect();
+      let left = rect.left + rect.width / 2 - ttRect.width / 2;
+      left = Math.max(12, Math.min(window.innerWidth - ttRect.width - 12, left));
+      let top = rect.bottom + 8;
+      if (top + ttRect.height > window.innerHeight - 12) {
+        top = Math.max(12, rect.top - ttRect.height - 8);
+      }
+      ttEl.style.left = left + "px";
+      ttEl.style.top = top + "px";
+    }
+    function hideTooltip() { ttEl.style.display = "none"; }
+
+    document.addEventListener("mouseover", e => {
+      const t = e.target.closest(".term-tip");
+      if (t) showTooltipFor(t);
+    });
+    document.addEventListener("mouseout", e => {
+      if (e.target.closest(".term-tip")) hideTooltip();
+    });
+    document.addEventListener("click", e => {
+      const t = e.target.closest(".term-tip");
+      if (t) {
+        e.stopPropagation();
+        showTooltipFor(t);
+      } else {
+        hideTooltip();
+      }
+    });
+
+    // Theme
+    function applyTheme(dark) {
+      document.body.classList.toggle("dark", dark);
+      document.getElementById("btn-theme").textContent = dark ? "☀️ Light Mode" : "🌙 Dark Mode";
+    }
+    function toggleTheme() {
+      const next = !document.body.classList.contains("dark");
+      localStorage.setItem("sp_dark", next ? "1" : "0");
+      applyTheme(next);
+    }
+
+    function toggleAlwaysExplain(on) {
+      alwaysExplain = !!on;
+      localStorage.setItem("sp_always_explain", alwaysExplain ? "1" : "0");
+      if (currentState) renderPositions(currentState.positions || []);
+    }
+    function togglePosGlossary(id) {
+      if (manualExpanded.has(id)) manualExpanded.delete(id);
+      else manualExpanded.add(id);
+      if (currentState) renderPositions(currentState.positions || []);
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      document.getElementById("view-depot").classList.toggle("hidden", name !== "depot");
+      document.getElementById("view-markets").classList.toggle("hidden", name !== "markets");
+      document.getElementById("view-journal").classList.toggle("hidden", name !== "journal");
+      document.getElementById("view-lexikon").classList.toggle("hidden", name !== "lexikon");
+
+      const titles = {
+        depot: "Dein Depot",
+        markets: "Entdecken & Märkte",
+        journal: "Trade-Tagebuch",
+        lexikon: "Börsen-Lexikon"
+      };
+      document.getElementById("page-heading").textContent = titles[name] || "SmartPaper+";
+      if (name === "markets" && scanData.length === 0) loadScan(false);
+      if (name === "journal") loadJournal();
+      if (name === "lexikon") renderLexikon();
+    }
+
+    // Dynamic concrete glossary bullets for a single trade
+    function buildPositionGlossaryHtml(p) {
+      const items = [];
+      if (p.side === "LONG") {
+        items.push(`<li><strong>LONG:</strong> Du setzt auf <strong>steigende Kurse</strong>. Steigt ${esc(p.symbol)} über ${fmtPrice(p.entry_price_eur)}, machst du Gewinn.</li>`);
+      } else {
+        items.push(`<li><strong>SHORT:</strong> Du setzt auf <strong>fallende Kurse</strong>. Fällt ${esc(p.symbol)} unter ${fmtPrice(p.entry_price_eur)}, machst du Gewinn.</li>`);
+      }
+      items.push(`<li><strong>Hebel (${p.leverage}x) / Margin:</strong> Mit <strong>${fmtEur(p.margin_eur)} eigenem Einsatz</strong> (Margin) bewegst du <strong>${fmtEur(p.notional_eur)} Positionswert</strong>. Schwankungen wirken ${p.leverage}x stärker.</li>`);
+      if (p.stop_loss_eur) {
+        const slPct = ((p.stop_loss_eur - p.entry_price_eur) / p.entry_price_eur) * 100;
+        const mPct = slPct * p.leverage * (p.side === "LONG" ? 1 : -1);
+        items.push(`<li><strong>Stop-Loss (${fmtPrice(p.stop_loss_eur)}):</strong> Automatische <strong>Notbremse</strong> (${fmtPct(mPct)} auf Margin), damit Verluste begrenzt bleiben.</li>`);
+      }
+      if (p.take_profit_eur) {
+        const tpPct = ((p.take_profit_eur - p.entry_price_eur) / p.entry_price_eur) * 100;
+        const mPct = tpPct * p.leverage * (p.side === "LONG" ? 1 : -1);
+        items.push(`<li><strong>Take-Profit (${fmtPrice(p.take_profit_eur)}):</strong> Automatisches <strong>Gewinnziel</strong> (${fmtPct(mPct)} auf Margin).</li>`);
+      }
+      if (p.stop_loss_eur && p.take_profit_eur) {
+        const risk = Math.abs(p.entry_price_eur - p.stop_loss_eur);
+        const rew = Math.abs(p.take_profit_eur - p.entry_price_eur);
+        if (risk > 0) {
+          const crv = rew / risk;
+          items.push(`<li><strong>CRV (1 : ${crv.toFixed(2).replace(".", ",")}):</strong> Für 1 € mögliches Risiko stehen hier <strong>${crv.toFixed(2).replace(".", ",")} € Gewinnchance</strong> gegenüber.</li>`);
+        }
+      }
+      if (p.trailing_stop_pct) {
+        items.push(`<li><strong>Trailing-Stop (${p.trailing_stop_pct} %):</strong> Zieht die Notbremse automatisch im Abstand von ${p.trailing_stop_pct} % nach, sobald du im Plus bist.</li>`);
+      }
+      if (p.liquidation_price_eur > 0) {
+        items.push(`<li><strong>Liquidation (${fmtPrice(p.liquidation_price_eur)}):</strong> Nur bei diesem Kurs wird diese eine Position zwangsgeschlossen (<em>Isolated Margin</em> schützt den Rest).</li>`);
+      }
+      if (p.live_rsi14 !== null && p.live_rsi14 !== undefined) {
+        const r = Number(p.live_rsi14);
+        const hint = r >= 70 ? "überkauft (heißgelaufen)" : (r <= 30 ? "überverkauft (stark gefallen)" : "gesunder Mittelbereich");
+        items.push(`<li><strong>RSI(14) = ${r.toFixed(1)}:</strong> Misst Kauf-/Verkaufsdynamik (0–100). Aktuell: <em>${hint}</em>.</li>`);
+      }
+      if (p.live_trend) {
+        const meaning = p.live_trend === "BULLISH" ? "Aufwärtstrend (EMA9 über EMA21)" : "Abwärtstrend (EMA9 unter EMA21)";
+        items.push(`<li><strong>Trend ${esc(p.live_trend)}:</strong> Kurzfristiger <strong>EMA</strong>-Durchschnitt signalisiert einen <em>${meaning}</em>.</li>`);
+      }
+      return `
+        <div class="pos-glossary">
+          <div class="pos-glossary-head">
+            <span>📘 Fachbegriffe in diesem Trade einfach erklärt</span>
+            <span style="font-size:0.72rem;font-weight:600;text-transform:none;letter-spacing:0;">konkret für ${esc(p.symbol)}</span>
+          </div>
+          <ul class="glossary-bullets">${items.join("")}</ul>
+        </div>
+      `;
+    }
+
+    async function loadState(force = false) {
+      try {
+        const url = STATIC_MODE
+          ? `./data/state.json?t=${Date.now()}`
+          : ("/api/state" + (force ? "?force=1" : ""));
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const st = await res.json();
+        currentState = st;
+        renderState(st);
+      } catch (e) {
+        showToast("Fehler beim Laden des Depots: " + e.message, true);
+      }
+    }
+
+    function renderState(st) {
+      document.getElementById("meta-updated").textContent =
+        `Virtuelles Handeln von Michael · Echte Live-Börsenkurse (Yahoo Finance) · Aktualisiert: ${fmtTime(st.updated_at)}`;
+      document.getElementById("nav-open-badge").textContent = st.open_count;
+
+      document.getElementById("hero-equity").textContent = fmtEur(st.total_equity_eur);
+      const isPos = st.total_return_eur >= 0;
+      const retEl = document.getElementById("hero-return");
+      retEl.className = "return-pill " + (isPos ? "pos" : "neg");
+      retEl.textContent = `${isPos ? "▲ +" : "▼ "}${fmtEur(st.total_return_eur)} (${fmtPct(st.total_return_pct)})`;
+
+      document.getElementById("stat-cash").textContent = fmtEur(st.cash_eur);
+      document.getElementById("stat-trades-today").textContent = `Trades heute: ${st.trades_today} / ${st.max_daily_trades}`;
+      document.getElementById("stat-margin").textContent = fmtEur(st.invested_margin_eur);
+      document.getElementById("stat-open-count").textContent = `${st.open_count} / ${st.max_open_positions} Positionen`;
+      document.getElementById("stat-exposure").textContent = fmtEur(st.total_notional_eur);
+      document.getElementById("stat-eff-lev").textContent = `Ø Depot-Hebel: ${Number(st.effective_leverage).toFixed(2)}x`;
+      document.getElementById("stat-fees").textContent = fmtEur(st.total_fees_paid_eur);
+
+      const uEl = document.getElementById("kpi-unrealized");
+      uEl.textContent = (st.unrealized_pnl_eur >= 0 ? "+" : "") + fmtEur(st.unrealized_pnl_eur);
+      uEl.className = "kpi-val " + (st.unrealized_pnl_eur >= 0 ? "pos" : "neg");
+
+      const rEl = document.getElementById("kpi-realized");
+      rEl.textContent = (st.realized_pnl_eur >= 0 ? "+" : "") + fmtEur(st.realized_pnl_eur);
+      rEl.className = "kpi-val " + (st.realized_pnl_eur >= 0 ? "pos" : "neg");
+      document.getElementById("kpi-closed-sub").textContent = `${st.closed_count} geschlossene Trades`;
+      document.getElementById("kpi-winrate").textContent = `${Number(st.win_rate_pct).toFixed(1).replace(".", ",")} %`;
+      document.getElementById("kpi-last-cycle").textContent = st.last_auto_cycle_at ? fmtTime(st.last_auto_cycle_at) : "Wartet auf Zyklus";
+      document.getElementById("kpi-interval").textContent = (STATIC_MODE || st.cloud_sync_active)
+        ? "Prüft 24/7 alle 15 Min. (Cloud)"
+        : `Prüft alle ${st.auto_trade_interval_min} Min. automatisch`;
+
+      const autoText = document.getElementById("auto-status-text");
+      const autoBtn = document.getElementById("btn-auto-toggle");
+      if (STATIC_MODE) {
+        autoText.innerHTML = `<span class="dot-live"></span>☁️ 24/7 Cloud-Modus · Alle 15 Min. automatisch`;
+      } else if (st.cloud_sync_active) {
+        autoText.innerHTML = `<span class="dot-live"></span>☁️ Synchronisiert mit GitHub 24/7`;
+        autoBtn.classList.add("hidden");
+      } else if (st.auto_trade_enabled) {
+        autoText.innerHTML = `<span class="dot-live"></span>Auto-Trader AN`;
+        autoBtn.classList.remove("hidden");
+        autoBtn.textContent = "Pause";
+      } else {
+        autoText.innerHTML = `<span class="dot-paused"></span>Auto-Trader PAUSE`;
+        autoBtn.classList.remove("hidden");
+        autoBtn.textContent = "Start";
+      }
+
+      renderEquityChart(st.equity_history || [], st.starting_capital_eur || 25000);
+      renderPositions(st.positions || []);
+    }
+
+    function renderEquityChart(history, baseline) {
+      const svg = document.getElementById("equity-chart");
+      document.getElementById("chart-info").textContent = `${history.length} Messpunkt${history.length === 1 ? "" : "e"}`;
+      if (!history.length) { svg.innerHTML = ""; return; }
+
+      const pts = history.length === 1 ? [history[0], history[0]] : history;
+      const vals = pts.map(p => Number(p.total_equity_eur));
+      const minVal = Math.min(baseline, ...vals);
+      const maxVal = Math.max(baseline, ...vals);
+      const pad = Math.max(180, (maxVal - minVal) * 0.22);
+      const yMin = minVal - pad;
+      const yMax = maxVal + pad;
+
+      const W = 700, H = 205, ML = 70, MR = 14, MT = 14, MB = 26;
+      const pw = W - ML - MR, ph = H - MT - MB;
+      const xAt = i => ML + (i / (pts.length - 1)) * pw;
+      const yAt = v => MT + (1 - (v - yMin) / (yMax - yMin)) * ph;
+
+      const linePath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xAt(i).toFixed(1)},${yAt(p.total_equity_eur).toFixed(1)}`).join(" ");
+      const areaPath = `${linePath} L${xAt(pts.length - 1).toFixed(1)},${(MT + ph).toFixed(1)} L${ML},${(MT + ph).toFixed(1)} Z`;
+      const lastVal = vals[vals.length - 1];
+      const stroke = lastVal >= baseline ? "#00a86b" : "#e53935";
+      const fillId = lastVal >= baseline ? "grad-green" : "grad-red";
+      const fillColor = lastVal >= baseline ? "#00a86b" : "#e53935";
+
+      const ticks = [yMin, baseline, yMax].map(v => {
+        const y = yAt(v).toFixed(1);
+        const isBase = Math.abs(v - baseline) < 0.01;
+        return `
+          <line x1="${ML}" y1="${y}" x2="${W - MR}" y2="${y}" stroke="${isBase ? "#94a3b8" : "rgba(148,163,184,0.22)"}" stroke-dasharray="${isBase ? "5,4" : ""}" stroke-width="1"/>
+          <text x="${ML - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#6b7c93" font-size="11">${Math.round(v).toLocaleString("de-DE")} €</text>
+        `;
+      }).join("");
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="${fillId}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${fillColor}" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="${fillColor}" stop-opacity="0.01"/>
+          </linearGradient>
+        </defs>
+        ${ticks}
+        <path d="${areaPath}" fill="url(#${fillId})" />
+        <path d="${linePath}" fill="none" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="${xAt(pts.length - 1).toFixed(1)}" cy="${yAt(lastVal).toFixed(1)}" r="4.8" fill="${stroke}" stroke="#fff" stroke-width="2"/>
+        <text x="${ML}" y="${H - 6}" fill="#6b7c93" font-size="10">${fmtTime(pts[0].ts)}</text>
+        <text x="${W - MR}" y="${H - 6}" text-anchor="end" fill="#6b7c93" font-size="10">${fmtTime(pts[pts.length - 1].ts)}</text>
+      `;
+    }
+
+    function shortTicker(sym) {
+      return String(sym).replace("7083-EUR", "").replace("-EUR", "").replace(".DE", "").slice(0, 4);
+    }
+
+    function renderPositions(positions) {
+      const container = document.getElementById("positions-list");
+      if (!positions.length) {
+        container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:34px;">Keine offenen Positionen. Klicke links auf <strong>„Strategie-Check“</strong> oder oben auf <strong>„+ Order aufgeben“</strong>.</div>`;
+        return;
+      }
+
+      container.innerHTML = positions.map(p => {
+        const isPos = p.net_est_pnl_eur >= 0;
+        const isLong = p.side === "LONG";
+        const showGloss = alwaysExplain || manualExpanded.has(p.id);
+        return `
+          <div class="pos-card">
+            <div class="pos-top">
+              <div class="pos-asset">
+                <div class="asset-avatar ${isLong ? "avatar-long" : "avatar-short"}">${esc(shortTicker(p.symbol))}</div>
+                <div>
+                  <div class="pos-name-row">
+                    <span class="pos-symbol">${esc(p.name)}</span>
+                    <span class="pill ${isLong ? "pill-long" : "pill-short"}">${esc(p.side)}</span>
+                    <span class="pill pill-lev">${p.leverage}x Hebel</span>
+                    <span class="pill pill-blue">#${p.id} · ${esc(p.strategy_tag)}</span>
+                  </div>
+                  <div class="pos-full">Symbol: <code>${esc(p.symbol)}</code> · Eröffnet: ${fmtTime(p.opened_at)}</div>
+                </div>
+              </div>
+              <div class="pos-pnl-block">
+                <div class="pos-pnl-eur ${isPos ? "pos" : "neg"}">${isPos ? "+" : ""}${fmtEur(p.net_est_pnl_eur)}</div>
+                <div class="pos-pnl-pct ${isPos ? "pos" : "neg"}">${fmtPct(p.roi_margin_pct)} auf Margin</div>
+              </div>
+            </div>
+
+            <div class="pos-metrics">
+              <div class="pm-item">
+                <div class="pm-label">Einstieg → Live-Kurs</div>
+                <div class="pm-val">${fmtPrice(p.entry_price_eur)} → ${fmtPrice(p.current_price_eur)} <span style="font-size:0.74rem;color:var(--muted);">(${fmtPct(p.price_move_pct)})</span></div>
+              </div>
+              <div class="pm-item">
+                <div class="pm-label"><span class="term-tip" data-term="Margin">Margin</span> / <span class="term-tip" data-term="Positionswert">Positionswert</span></div>
+                <div class="pm-val">${fmtEur(p.margin_eur)} / ${fmtEur(p.notional_eur)}</div>
+              </div>
+              <div class="pm-item">
+                <div class="pm-label"><span class="term-tip" data-term="Stop-Loss">Stop-Loss</span> (Notbremse)</div>
+                <div class="pm-val neg">${p.stop_loss_eur ? fmtPrice(p.stop_loss_eur) : "keiner"}${p.trailing_stop_pct ? ` <span style="font-size:0.72rem;color:var(--amber);">(${p.trailing_stop_pct}% Trail)</span>` : ""}</div>
+              </div>
+              <div class="pm-item">
+                <div class="pm-label"><span class="term-tip" data-term="Take-Profit">Take-Profit</span> (Ziel)</div>
+                <div class="pm-val pos">${p.take_profit_eur ? fmtPrice(p.take_profit_eur) : "keiner"}</div>
+              </div>
+              <div class="pm-item">
+                <div class="pm-label"><span class="term-tip" data-term="Liquidation">Liquidation</span></div>
+                <div class="pm-val">${p.liquidation_price_eur > 0 ? fmtPrice(p.liquidation_price_eur) : "keine (1x)"}</div>
+              </div>
+              <div class="pm-item">
+                <div class="pm-label">Live <span class="term-tip" data-term="RSI">RSI</span> / <span class="term-tip" data-term="EMA">Trend</span></div>
+                <div class="pm-val">${p.live_rsi14 ?? "—"} · <span class="${p.live_trend === "BULLISH" ? "pos" : "neg"}">${esc(p.live_trend ?? "—")}</span></div>
+              </div>
+            </div>
+
+            <div class="pos-why">
+              <strong class="why-head">💡 Warum wurde dieser Trade gemacht?</strong>
+              ${annotateTerms(p.rationale)}
+            </div>
+
+            ${showGloss ? buildPositionGlossaryHtml(p) : ""}
+
+            <div class="pos-actions">
+              ${!alwaysExplain ? `<button class="btn-soft btn-sm" onclick="togglePosGlossary(${p.id})">${manualExpanded.has(p.id) ? "Erklärung ausblenden" : "Fachbegriffe erklären"}</button>` : ""}
+              ${!STATIC_MODE ? `<button class="btn-danger-soft btn-sm" onclick="closePos(${p.id}, '${esc(p.symbol)}')">Position schließen</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Markets / Scanner
+    function setMarketFilter(cat, btn) {
+      marketCatFilter = cat;
+      document.querySelectorAll(".filter-chip").forEach(c => c.classList.toggle("active", c === btn));
+      renderScan();
+    }
+
+    async function loadScan(force = false) {
+      document.getElementById("scan-body").innerHTML =
+        `<tr><td colspan="11" style="text-align:center;color:var(--muted);padding:24px;">Scanne Live-Kurse…</td></tr>`;
+      try {
+        const url = STATIC_MODE
+          ? `./data/scan.json?t=${Date.now()}`
+          : ("/api/scan" + (force ? "?force=1" : ""));
+        const res = await fetch(url, { cache: "no-store" });
+        const data = await res.json();
+        scanData = data.items || [];
+        renderMovers();
+        renderScan();
+      } catch (e) {
+        showToast("Scanner-Fehler: " + e.message, true);
+      }
+    }
+
+    function renderMovers() {
+      const openValid = scanData.filter(r => r.market_open && !r.error);
+      if (!openValid.length) {
+        document.getElementById("movers-grid").innerHTML = "";
+        return;
+      }
+      const sorted24 = [...openValid].sort((a, b) => Number(b.chg_24h_pct) - Number(a.chg_24h_pct));
+      const top = sorted24[0];
+      const flop = sorted24[sorted24.length - 1];
+      const hot = [...openValid].sort((a, b) => Number(b.breakout_score) - Number(a.breakout_score))[0];
+      document.getElementById("movers-grid").innerHTML = `
+        <div class="card mover-card" style="margin:0;">
+          <div><div class="mover-tag">Top-Gewinner (24h)</div><div style="font-weight:800;">${esc(top.name)}</div><div style="font-size:0.78rem;color:var(--muted);">${fmtPrice(top.price_eur)}</div></div>
+          <span class="return-pill pos">${fmtPct(top.chg_24h_pct)}</span>
+        </div>
+        <div class="card mover-card" style="margin:0;">
+          <div><div class="mover-tag">Stärkstes Setup (Score)</div><div style="font-weight:800;">${esc(hot.name)}</div><div style="font-size:0.78rem;color:var(--muted);">RSI ${Number(hot.rsi14).toFixed(1)} · ${esc(hot.trend)}</div></div>
+          <span class="pill pill-blue" style="font-size:0.86rem;padding:5px 11px;">${Number(hot.breakout_score).toFixed(1)} / 100</span>
+        </div>
+        <div class="card mover-card" style="margin:0;">
+          <div><div class="mover-tag">Schwächster Wert (24h)</div><div style="font-weight:800;">${esc(flop.name)}</div><div style="font-size:0.78rem;color:var(--muted);">${fmtPrice(flop.price_eur)}</div></div>
+          <span class="return-pill neg">${fmtPct(flop.chg_24h_pct)}</span>
+        </div>
+      `;
+    }
+
+    function renderScan() {
+      const q = (document.getElementById("scan-search").value || "").trim().toLowerCase();
+      const onlyOpen = document.getElementById("chk-open-only").checked;
+      const rows = scanData.filter(r => {
+        if (onlyOpen && !r.market_open) return false;
+        if (marketCatFilter !== "all" && r.category !== marketCatFilter) return false;
+        if (q && !(String(r.symbol).toLowerCase().includes(q) || String(r.name).toLowerCase().includes(q))) return false;
+        return true;
+      });
+      const tbody = document.getElementById("scan-body");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="11" style="text-align:center;color:var(--muted);padding:20px;">Keine passenden Werte gefunden.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(r => {
+        if (r.error) return `<tr><td>${esc(r.symbol)}</td><td colspan="10" class="neg">${esc(r.error)}</td></tr>`;
+        return `
+          <tr>
+            <td><strong>${esc(r.name)}</strong><div style="font-size:0.73rem;color:var(--muted);">${esc(r.symbol)}</div></td>
+            <td><span class="pill ${r.market_open ? "pill-open" : "pill-closed"}">${r.market_open ? "● LIVE" : "GESCHLOSSEN"}</span></td>
+            <td><strong>${fmtPrice(r.price_eur)}</strong></td>
+            <td class="${r.chg_4h_pct >= 0 ? "pos" : "neg"}">${fmtPct(r.chg_4h_pct)}</td>
+            <td class="${r.chg_24h_pct >= 0 ? "pos" : "neg"}">${fmtPct(r.chg_24h_pct)}</td>
+            <td class="${r.chg_5d_pct >= 0 ? "pos" : "neg"}">${fmtPct(r.chg_5d_pct)}</td>
+            <td>${Number(r.rsi14).toFixed(1)}</td>
+            <td class="${r.trend === "BULLISH" ? "pos" : "neg"}" style="font-weight:700;">${esc(r.trend)}</td>
+            <td>${Number(r.atr14_pct).toFixed(2)} %</td>
+            <td><strong>${Number(r.breakout_score).toFixed(1)}</strong></td>
+            <td>${(!STATIC_MODE && r.market_open) ? `<button class="btn-soft btn-sm" onclick="openTradeModal('${esc(r.symbol)}')">Handeln</button>` : `<span style="font-size:0.75rem;color:var(--muted);">${STATIC_MODE ? "Live" : "zu"}</span>`}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // Journal
+    async function loadJournal() {
+      try {
+        const url = STATIC_MODE ? `./data/journal.json?t=${Date.now()}` : "/api/journal";
+        const res = await fetch(url, { cache: "no-store" });
+        const data = await res.json();
+        document.getElementById("journal-md").textContent = data.markdown || "(noch leer)";
+        const closed = data.closed_trades || [];
+        const wrap = document.getElementById("closed-wrap");
+        if (!closed.length) {
+          wrap.innerHTML = `<div style="text-align:center;color:var(--muted);padding:22px;">Noch keine geschlossenen Trades – sobald ein Stop-Loss, Take-Profit oder manueller Verkauf greift, erscheint er hier mit Ergebnis &amp; Erklärung.</div>`;
+        } else {
+          wrap.innerHTML = `
+            <table>
+              <thead>
+                <tr>
+                  <th>Trade</th><th>Richtung</th><th>Einstieg → Ausstieg</th><th>Dauer</th><th>Gebühren</th><th>Netto G/V</th><th>ROI</th><th>Grund</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${closed.map(t => `
+                  <tr>
+                    <td><strong>#${t.id} ${esc(t.symbol)}</strong><div style="font-size:0.72rem;color:var(--muted);">${fmtTime(t.closed_at)}</div></td>
+                    <td><span class="pill ${t.side === "LONG" ? "pill-long" : "pill-short"}">${esc(t.side)} ${t.leverage}x</span></td>
+                    <td>${fmtPrice(t.entry_price_eur)} → ${fmtPrice(t.exit_price_eur)}</td>
+                    <td>${esc(t.duration)}</td>
+                    <td>${fmtEur(t.total_fees_eur)}</td>
+                    <td class="${t.net_pnl_eur >= 0 ? "pos" : "neg"}" style="font-weight:800;">${t.net_pnl_eur >= 0 ? "+" : ""}${fmtEur(t.net_pnl_eur)}</td>
+                    <td class="${t.net_pnl_eur >= 0 ? "pos" : "neg"}" style="font-weight:700;">${fmtPct(t.roi_margin_pct)}</td>
+                    <td style="font-size:0.79rem;max-width:280px;">${annotateTerms(t.close_reason)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          `;
+        }
+      } catch (e) {
+        showToast("Fehler beim Laden des Tagebuchs: " + e.message, true);
+      }
+    }
+
+    // Lexikon
+    function renderLexikon() {
+      const q = (document.getElementById("lex-search")?.value || "").trim().toLowerCase();
+      const entries = Object.entries(GLOSSARY)
+        .filter(([k, v]) => !q || k.toLowerCase().includes(q) || v.desc.toLowerCase().includes(q) || v.cat.toLowerCase().includes(q))
+        .sort((a, b) => a[0].localeCompare(b[0], "de"));
+      document.getElementById("nav-lex-badge").textContent = Object.keys(GLOSSARY).length;
+      document.getElementById("lex-grid").innerHTML = entries.map(([term, v]) => `
+        <div class="lex-card">
+          <div class="lex-term">
+            <h3>${esc(term)}</h3>
+            <span class="lex-cat">${esc(v.cat)}</span>
+          </div>
+          <p class="lex-desc">${esc(v.desc)}</p>
+          <div class="lex-ex">${esc(v.ex)}</div>
+        </div>
+      `).join("");
+    }
+
+    // Actions
+    async function closePos(id, sym) {
+      if (!confirm(`Position #${id} (${sym}) wirklich jetzt zum Live-Kurs schließen?`)) return;
+      try {
+        const res = await fetch("/api/close", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ trade_id: id, reason: "Manuell über SmartPaper+ App geschlossen" }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || "Fehler");
+        showToast(`Trade #${id} geschlossen! Netto G/V: ${fmtEur(data.closed.net_pnl_eur)}`);
+        await loadState(true);
+      } catch (e) { showToast(e.message, true); }
+    }
+
+    async function runCycle() {
+      const btn = document.getElementById("btn-cycle");
+      btn.disabled = true; btn.textContent = "Prüfe Live-Setups…";
+      try {
+        const res = await fetch("/api/run-cycle", { method: "POST" });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || "Fehler");
+        const n = (data.result.actions || []).length;
+        showToast(`Check fertig (${data.result.open_markets_scanned} Live-Märkte). Neue Aktionen: ${n}.`);
+        await loadState(true);
+      } catch (e) {
+        showToast("Fehler: " + e.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span>Strategie-Check</span>`;
+      }
+    }
+
+    async function toggleAuto() {
+      try {
+        const res = await fetch("/api/toggle-auto", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+        const data = await res.json();
+        showToast(data.auto_trade_enabled ? "Auto-Trader gestartet." : "Auto-Trader pausiert.");
+        await loadState(false);
+      } catch (e) { showToast(e.message, true); }
+    }
+
+    function openTradeModal(symbol = "") {
+      if (symbol) document.getElementById("m-symbol").value = symbol;
+      updateOrderPreview();
+      document.getElementById("trade-modal").classList.add("open");
+    }
+    function closeTradeModal() { document.getElementById("trade-modal").classList.remove("open"); }
+    function updateOrderPreview() {
+      const m = Number(document.getElementById("m-margin").value) || 0;
+      const l = Number(document.getElementById("m-lev").value) || 1;
+      const posVal = m * l;
+      const fee = Math.max(0.5, posVal * 0.001);
+      document.getElementById("order-preview").textContent =
+        `Positionswert (Exposure): ${fmtEur(posVal)} · Geschätzte Einstiegsgebühr (0,10 %): ${fmtEur(fee)}`;
+    }
+    async function submitManualTrade(e) {
+      e.preventDefault();
+      const payload = {
+        symbol: document.getElementById("m-symbol").value.trim().toUpperCase(),
+        side: document.getElementById("m-side").value,
+        margin_eur: Number(document.getElementById("m-margin").value),
+        leverage: Number(document.getElementById("m-lev").value),
+        stop_loss_eur: document.getElementById("m-sl").value ? Number(document.getElementById("m-sl").value) : null,
+        take_profit_eur: document.getElementById("m-tp").value ? Number(document.getElementById("m-tp").value) : null,
+        trailing_stop_pct: document.getElementById("m-trail").value ? Number(document.getElementById("m-trail").value) : null,
+        rationale: document.getElementById("m-reason").value.trim(),
+      };
+      try {
+        const res = await fetch("/api/trade", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || "Fehler");
+        showToast(`Order #${data.position.id} ausgeführt: ${data.position.side} ${data.position.symbol} (${data.position.leverage}x)`);
+        closeTradeModal();
+        await loadState(true);
+      } catch (err) { showToast(err.message, true); }
+    }
+
+    async function refreshAll(force = true) {
+      await loadState(force);
+      if (!document.getElementById("view-markets").classList.contains("hidden")) await loadScan(force);
+      if (!document.getElementById("view-journal").classList.contains("hidden")) await loadJournal();
+    }
+
+    // Boot
+    applyTheme(localStorage.getItem("sp_dark") === "1");
+    document.getElementById("chk-always-explain").checked = alwaysExplain;
+    renderLexikon();
+    loadState(false);
+    setInterval(() => loadState(false), STATIC_MODE ? 60000 : 30000);
+  </script>
+</body>
+</html>

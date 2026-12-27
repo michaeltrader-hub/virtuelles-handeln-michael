@@ -1,0 +1,43 @@
+name: Virtuelles Handeln von Michael (24/7 Auto-Trader)
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-trading-cycle
+  cancel-in-progress: false
+
+jobs:
+  trade:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Europe/Berlin
+
+    steps:
+      - name: Repository laden
+        uses: actions/checkout@v4
+
+      - name: Python 3.12 einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Live-Kurse prüfen & 24/7 Strategie ausführen
+        run: python cloud_cycle.py
+
+      - name: Aktualisierten Stand speichern & veröffentlichen
+        run: |
+          if [ -n "$(git status --porcelain data/ docs/ TRADETAGEBUCH.md)" ]; then
+            git config user.name "Michael Bot"
+            git config user.email "michael@users.noreply.github.com"
+            git add data/ docs/ TRADETAGEBUCH.md
+            git commit -m "Auto-Update: $(date '+%d.%m.%Y %H:%M') MEZ"
+            git push
+          else
+            echo "Keine Änderungen zu speichern."
+          fi

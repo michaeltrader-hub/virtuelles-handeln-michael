@@ -1,0 +1,108 @@
+# Virtuelles Handeln von Michael – Trade-Tagebuch (25.000 € Spielgeld-Depot)
+
+> **Hinweis:** **100 % virtuelles Spielgeld** mit **echten Live-Börsenkursen** (Yahoo Finance). Kein Echtgeld-Konto, keine Bankdaten, keine echte Geldanlage und keine Anlageberatung.
+
+## Kontorahmen & Strategie-Regelwerk
+- **Erstellt am:** 27.12.2026 11:12:30
+- **Startkapital:** 25.000,00 €
+- **Strategie:** Aggressiv / Maximales Risiko (Momentum, Hebel 2x–5x, Long & Short)
+- **Handelsuniversum:** 24/7 Krypto (BTC, ETH, SOL, DOGE, XRP, AVAX, LINK, ADA, BNB, LTC, DOT, UNI, AAVE) sowie werktags US-Hebel-ETFs (TQQQ, SQQQ, SOXL, SPXL, NVDL, MSTU, CONL, TSLL) und High-Beta-Aktien (NVDA, TSLA, MSTR, PLTR, COIN, RHM.DE, SAP.DE, SIE.DE)
+- **Gebührenmodell:** Realistische **0,10 % Taker-Gebühr** pro Seite (mind. 0,50 €) auf das gehebelte Positionsvolumen (Notional)
+- **Margin-Logik:** **Isolated Margin** (1x–5x Hebel, Long & Short). Jede Position ist auf ihre eigene Margin begrenzt; bei Erreichen des Liquidationskurses wird automatisch zwangsgeschlossen (kein Nachschusspflicht-Risiko)
+- **Risikosteuerung:** Feste ATR-basierte Stop-Loss- und Take-Profit-Marken (CRV ≥ 2:1) sowie Trailing-Stops bei Gewinntrades
+- **Tageslimit / Positionslimit:** Max. 6 parallele Positionen, max. 12 neue Trades pro Tag, Auto-Check alle 30 Minuten
+
+---
+
+## Chronologisches Trade-Log
+
+### Trade #1 [ERÖFFNET] — LONG UNI7083-EUR (5x) | Momentum-Breakout LONG (Dip-Buy)
+- **Zeitpunkt:** 27.12.2026 11:12:47
+- **Basiswert:** Uniswap (UNI) (`UNI7083-EUR`)
+- **Einstiegskurs (Live):** 4,3476 € | **Margin:** 4.500,00 € | **Hebel:** 5x | **Positionswert:** 22.500,00 €
+- **Stückzahl:** 5175.269114 | **Einstiegsgebühr (0,10 %):** 22,50 €
+- **Stop-Loss:** 4,2200 € (-2.93 % / ca. -14.7 % auf Margin)
+- **Take-Profit:** 4,6200 € (+6.27 % / ca. +31.3 % auf Margin) | **CRV:** 1 : 2.13
+- **Trailing-Stop:** 2.5 % | **Liquidation (Isolated):** 3,5650 €
+- **Indikatoren bei Einstieg:** RSI(14) = 60.06 | Trend = BULLISH (EMA9: 4,3612 € / EMA21: 4,3244 €) | 1h: -1.45 % | 4h: +2.43 % | 24h: +5.94 % | 5d: +6.15 % | ATR(14): 0.42 % | Score: 62.1/100
+- **Begründung:** Stärkster Wert im gesamten Live-Scan (Breakout-Score 62,1/100): UNI liegt +5,94 % in 24h und +6,15 % in 5 Tagen vorn bei klar bullischem EMA-Trend und optimalem RSI(14) von 60,1 (Schwung ohne Überhitzung). Den leichten 1h-Rücksetzer (-1,45 %) nutze ich aggressiv mit 5x Hebel als Pullback-Einstieg. Stop-Loss bei 4,22 € (~-2,9 %, ca. -14,7 % auf Margin), Kursziel 4,62 € (~+6,3 %, ca. +31,3 % auf Margin, CRV > 2:1) plus 2,5 % Trailing-Stop. Fällt UNI unter 4,22 €, ist der Ausbruch gescheitert.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **LONG:** Du setzt auf **steigende Kurse**. Steigt UNI über 4,3476 €, machst du Gewinn; fällt es darunter, entsteht Verlust.
+  - **Hebel (5x) / Margin / Positionswert:** Du setzt selbst **4.500,00 € Sicherheit (Margin)** ein. Durch den **5x Hebel** bewegst du **22.500,00 € Positionswert (Exposure)**. Gewinne und Verluste wirken 5-mal stärker.
+  - **Stop-Loss (4,2200 €):** Deine automatische **Notbremse**. Fällt der Kurs auf 4,2200 €, wird sofort verkauft, um größere Verluste zu begrenzen.
+  - **Take-Profit (4,6200 €):** Dein automatisches **Gewinnziel**. Bei 4,6200 € wird der Gewinn automatisch realisiert.
+  - **CRV (1 : 2.13):** **Chance-Risiko-Verhältnis**. Für jeden 1 € Risiko stehen hier **2,13 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.5 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht er automatisch im Abstand von 2,5 % nach oben nach.
+  - **Liquidation / Isolated Margin (3,5650 €):** Bei 3,5650 € wäre die Margin dieses Trades (4.500 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein restliches Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 60.06:** Der **Relative-Stärke-Index** (0–100) misst die Kauf-/Verkaufsdynamik. 60,06 ist ein gesunder Aufwärtsschwung ohne extreme Überhitzung.
+  - **EMA9 / EMA21 (BULLISH):** **Gleitende Durchschnitte**. Der schnellere EMA9 (4,3612 €) liegt über dem EMA21 (4,3244 €) – das zeigt einen Aufwärtstrend.
+  - **ATR(14) = 0.42 %:** Die **Average True Range** misst die durchschnittliche Schwankungsbreite pro 15-Minuten-Kerze.
+  - **Dip-Buy / Pullback:** Einstieg nach einem kurzen Rücksetzer (-1,45 % in 1h) innerhalb eines intakten Aufwärtstrends.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Einstieg (22,50 € auf 22.500 € Positionswert).
+- **Rest-Cash nach Eröffnung:** 20.477,50 €
+
+### Trade #2 [ERÖFFNET] — LONG ETH-EUR (4x) | Altcoin-Trendfolge LONG
+- **Zeitpunkt:** 27.12.2026 11:12:48
+- **Basiswert:** Ethereum (ETH) (`ETH-EUR`)
+- **Einstiegskurs (Live):** 1.486,14 € | **Margin:** 4.500,00 € | **Hebel:** 4x | **Positionswert:** 18.000,00 €
+- **Stückzahl:** 12.111914 | **Einstiegsgebühr (0,10 %):** 18,00 €
+- **Stop-Loss:** 1.450,00 € (-2.43 % / ca. -9.7 % auf Margin)
+- **Take-Profit:** 1.570,00 € (+5.64 % / ca. +22.6 % auf Margin) | **CRV:** 1 : 2.32
+- **Trailing-Stop:** 2.5 % | **Liquidation (Isolated):** 1.151,76 €
+- **Indikatoren bei Einstieg:** RSI(14) = 54.26 | Trend = BULLISH (EMA9: 1.488,78 € / EMA21: 1.485,63 €) | 1h: -0.50 % | 4h: +0.88 % | 24h: +1.72 % | 5d: +3.26 % | ATR(14): 0.26 % | Score: 20.8/100
+- **Begründung:** Ethereum zeigt im Live-Scan klare relative Stärke gegenüber Bitcoin (+1,76 % in 24h, +0,93 % in 4h, +3,31 % in 5d) bei bullischem EMA-Trend und entspanntem RSI(14) von 55,8 – noch reichlich Platz nach oben. Nach kleinem 1h-Dip (-0,46 %) steige ich mit 4x Hebel ein. ATR-angepasster Stop-Loss bei 1.450 € (~-2,5 %) und Take-Profit bei 1.570 € (~+5,6 %, CRV > 2,2:1) plus 2,5 % Trailing-Stop. Ein Bruch unter 1.450 € invalidiert die Aufwärtsstruktur.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **LONG:** Du setzt auf **steigende Kurse** bei Ethereum (über 1.486,14 € = Gewinn).
+  - **Hebel (4x) / Margin / Positionswert:** Mit **4.500,00 € Eigenkapital (Margin)** bewegst du **18.000,00 € Positionswert (Exposure)**. Schwankungen wirken 4-mal stärker.
+  - **Stop-Loss (1.450,00 €):** Automatische **Notbremse** zum Schutz vor größeren Verlusten.
+  - **Take-Profit (1.570,00 €):** Automatisches **Gewinnziel** (CRV **1 : 2.32**).
+  - **Trailing-Stop (2.5 %):** Zieht die Verlustgrenze bei steigenden Kursen automatisch im Abstand von 2,5 % nach.
+  - **Liquidation / Isolated Margin (1.151,76 €):** Zwangsschließung nur dieser Position bei 1.151,76 €; dein übriges Depot bleibt geschützt.
+  - **RSI(14) = 54.26:** Neutral-bullischer Schwung – noch weit entfernt von überkauft (ab 70).
+  - **EMA9 / EMA21 (BULLISH):** EMA9 (1.488,78 €) über EMA21 (1.485,63 €) bestätigt den kurzen Aufwärtstrend.
+  - **ATR(14) = 0.26 %:** Durchschnittliche Schwankung je 15-Minuten-Kerze.
+  - **Relative Stärke:** Ethereum steigt stärker als Bitcoin (+1,76 % vs. +1,47 % in 24h).
+- **Rest-Cash nach Eröffnung:** 15.959,50 €
+
+### Trade #3 [ERÖFFNET] — LONG BTC-EUR (4x) | Trendführer-Breakout LONG
+- **Zeitpunkt:** 27.12.2026 11:12:49
+- **Basiswert:** Bitcoin (BTC) (`BTC-EUR`)
+- **Einstiegskurs (Live):** 46.373,35 € | **Margin:** 4.000,00 € | **Hebel:** 4x | **Positionswert:** 16.000,00 €
+- **Stückzahl:** 0.345026 | **Einstiegsgebühr (0,10 %):** 16,00 €
+- **Stop-Loss:** 45.250,00 € (-2.42 % / ca. -9.7 % auf Margin)
+- **Take-Profit:** 48.900,00 € (+5.45 % / ca. +21.8 % auf Margin) | **CRV:** 1 : 2.25
+- **Trailing-Stop:** 2.5 % | **Liquidation (Isolated):** 35.939,35 €
+- **Indikatoren bei Einstieg:** RSI(14) = 56.57 | Trend = BULLISH (EMA9: 46.424,71 € / EMA21: 46.331,90 €) | 1h: -0.42 % | 4h: +0.77 % | 24h: +1.46 % | 5d: +3.74 % | ATR(14): 0.25 % | Score: 20.1/100
+- **Begründung:** Bitcoin bleibt der klare Leitbulle im 5-Tage-Fenster (+3,74 %, 24h +1,47 %, 4h +0,77 %) und konsolidiert aktuell leicht bei RSI(14) = 56,9 in der oberen 24h-Spanne (72,6 %). Der Mini-Rücksetzer auf 1h-Basis (-0,41 %) liefert einen guten Einstieg für ein aggressives 4x-Breakout-Play. Stop-Loss bei 45.250 € (~-2,4 %), Ziel 48.900 € (~+5,4 %, CRV > 2,2:1) mit 2,5 % Trailing-Stop. Unter 45.250 € greift der Risikostopp.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **LONG:** Du setzt auf **steigende Kurse** bei Bitcoin (über 46.373,35 € = Gewinn).
+  - **Hebel (4x) / Margin / Positionswert:** **4.000,00 € Margin** steuern **16.000,00 € Positionswert (Exposure)**.
+  - **Stop-Loss (45.250,00 €):** Automatische **Notbremse** (~-9,7 % auf Margin).
+  - **Take-Profit (48.900,00 €):** Automatisches **Gewinnziel** (~+21,8 % auf Margin, CRV **1 : 2.25**).
+  - **Trailing-Stop (2.5 %):** Sichert aufgelaufene Gewinne automatisch ab, wenn Bitcoin weiter steigt.
+  - **Liquidation / Isolated Margin (35.939,35 €):** Nur diese Position würde dort zwangsgeschlossen; der Rest des Depots ist sicher.
+  - **RSI(14) = 56.57 & EMA9/21 (BULLISH):** Aufwärtstrend intakt mit gesundem Momentum.
+  - **Breakout:** Ausbruch über eine wichtige Kursmarke / Konsolidierungszone nach oben.
+- **Rest-Cash nach Eröffnung:** 11.943,50 €
+
+### Trade #4 [ERÖFFNET] — SHORT DOGE-EUR (3x) | Relative-Schwäche Hedge SHORT
+- **Zeitpunkt:** 27.12.2026 11:12:51
+- **Basiswert:** Dogecoin (DOGE) (`DOGE-EUR`)
+- **Einstiegskurs (Live):** 0,04540 € | **Margin:** 3.500,00 € | **Hebel:** 3x | **Positionswert:** 10.500,00 €
+- **Stückzahl:** 231277.533040 | **Einstiegsgebühr (0,10 %):** 10,50 €
+- **Stop-Loss:** 0,04680 € (+3.08 % / ca. -9.3 % auf Margin)
+- **Take-Profit:** 0,04250 € (-6.39 % / ca. +19.2 % auf Margin) | **CRV:** 1 : 2.07
+- **Trailing-Stop:** 2.5 % | **Liquidation (Isolated):** 0,05902 €
+- **Indikatoren bei Einstieg:** RSI(14) = 42.09 | Trend = BULLISH (EMA9: 0,04555 € / EMA21: 0,04554 €) | 1h: -0.55 % | 4h: +0.02 % | 24h: -0.87 % | 5d: -5.00 % | ATR(14): 0.20 % | Score: 10.7/100
+- **Begründung:** Aggressiver Kontrapunkt zu unseren drei Long-Positionen (Pair-Trading/Hedge): Während der restliche Kryptomarkt steigt, verliert DOGE massiv an Boden (-5,00 % in 5 Tagen, -0,87 % in 24h, -0,55 % in 1h) und klebt bei RSI(14) = 42,1 tief am unteren Ende der 24h-Range (nur 16,8 %). Ich setze mit 3x Hebel SHORT auf anhaltende relative Schwäche. Stop-Loss bei 0,0468 € (~+3,1 %), Ziel bei 0,0425 € (~-6,4 %, CRV > 2:1) plus 2,5 % Trailing-Stop. Ein Ausbruch über 0,0468 € beendet die Short-These.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **SHORT:** Du setzt auf **fallende Kurse**. Fällt DOGE unter 0,04540 €, machst du **Gewinn**; steigt es darüber, entsteht Verlust.
+  - **Hebel (3x) / Margin / Positionswert:** **3.500,00 € Margin** bewegen **10.500,00 € Positionswert (Exposure)**.
+  - **Stop-Loss (0,04680 €):** Liegt beim SHORT **über** dem Einstiegskurs – steigt DOGE dorthin, wird der Verlust begrenzt (~-9,3 % auf Margin).
+  - **Take-Profit (0,04250 €):** Liegt beim SHORT **unter** dem Einstiegskurs – fällt DOGE dorthin, kassierst du ~+19,2 % auf Margin (CRV **1 : 2.07**).
+  - **Trailing-Stop (2.5 %):** Zieht die Notbremse bei fallenden Kursen nach unten mit, um Short-Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (0,05902 €):** Zwangsschließung bei starkem Anstieg auf 0,05902 €; nur die 3.500 € Margin sind betroffen.
+  - **Pair-Trading / Hedge:** Du kombinierst Wetten auf starke Coins (LONG) mit einer Wette auf den schwächsten Coin (SHORT), um das Gesamtrisiko etwas abzufedern.
+  - **RSI(14) = 42.09:** Schwache Kaufkraft – zeigt, dass Verkäufer aktuell dominieren.
+- **Rest-Cash nach Eröffnung:** 8.433,00 €
+
