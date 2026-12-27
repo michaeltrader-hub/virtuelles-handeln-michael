@@ -1,6 +1,6 @@
 {
   "starting_capital_eur": 25000.0,
-  "cash_eur": 7032.61,
+  "cash_eur": 4522.61,
   "strategy_name": "Aggressiv / Maximales Risiko (Momentum, Hebel 2x–5x, Long & Short)",
   "auto_trade_enabled": true,
   "auto_trade_interval_min": 30,
@@ -24,11 +24,11 @@
       "notional_eur": 18000.0,
       "quantity": 12.111914086156082,
       "entry_fee_eur": 18.0,
-      "stop_loss_eur": 1455.93,
+      "stop_loss_eur": 1457.94,
       "initial_stop_loss_eur": 1450.0,
       "take_profit_eur": 1570.0,
       "trailing_stop_pct": 2.5,
-      "peak_price_eur": 1493.26,
+      "peak_price_eur": 1495.32,
       "liquidation_price_eur": 1151.76,
       "rationale": "Ethereum zeigt im Live-Scan klare relative Stärke gegenüber Bitcoin (+1,76 % in 24h, +0,93 % in 4h, +3,31 % in 5d) bei bullischem EMA-Trend und entspanntem RSI(14) von 55,8 – noch reichlich Platz nach oben. Nach kleinem 1h-Dip (-0,46 %) steige ich mit 4x Hebel ein. ATR-angepasster Stop-Loss bei 1.450 € (~-2,5 %) und Take-Profit bei 1.570 € (~+5,6 %, CRV > 2,2:1) plus 2,5 % Trailing-Stop. Ein Bruch unter 1.450 € invalidiert die Aufwärtsstruktur.",
       "indicators_at_entry": {
@@ -65,11 +65,11 @@
       "notional_eur": 16000.0,
       "quantity": 0.3450257529378404,
       "entry_fee_eur": 16.0,
-      "stop_loss_eur": 45484.61,
+      "stop_loss_eur": 45547.24,
       "initial_stop_loss_eur": 45250.0,
       "take_profit_eur": 48900.0,
       "trailing_stop_pct": 2.5,
-      "peak_price_eur": 46650.88,
+      "peak_price_eur": 46715.12,
       "liquidation_price_eur": 35939.35,
       "rationale": "Bitcoin bleibt der klare Leitbulle im 5-Tage-Fenster (+3,74 %, 24h +1,47 %, 4h +0,77 %) und konsolidiert aktuell leicht bei RSI(14) = 56,9 in der oberen 24h-Spanne (72,6 %). Der Mini-Rücksetzer auf 1h-Basis (-0,41 %) liefert einen guten Einstieg für ein aggressives 4x-Breakout-Play. Stop-Loss bei 45.250 € (~-2,4 %), Ziel 48.900 € (~+5,4 %, CRV > 2,2:1) mit 2,5 % Trailing-Stop. Unter 45.250 € greift der Risikostopp.",
       "indicators_at_entry": {
@@ -211,6 +211,47 @@
         "low_24h_eur": 7.2444,
         "breakout_score": 23.2
       }
+    },
+    {
+      "id": 7,
+      "symbol": "UNI7083-EUR",
+      "name": "Uniswap (UNI)",
+      "category": "crypto",
+      "side": "LONG",
+      "status": "OPEN",
+      "strategy_tag": "Setup A: Momentum-Breakout",
+      "opened_at": "2026-12-27T17:17:39+01:00",
+      "entry_price_eur": 4.3379,
+      "entry_price_native": 4.3379,
+      "currency": "EUR",
+      "margin_eur": 2500.0,
+      "leverage": 4.0,
+      "notional_eur": 10000.0,
+      "quantity": 2305.2629152354825,
+      "entry_fee_eur": 10.0,
+      "stop_loss_eur": 4.2425,
+      "initial_stop_loss_eur": 4.2425,
+      "take_profit_eur": 4.5548,
+      "trailing_stop_pct": 2.5,
+      "peak_price_eur": 4.3379,
+      "liquidation_price_eur": 3.3619,
+      "rationale": "Momentum-Breakout-LONG in Uniswap (UNI): Der Kurzfristtrend ist klar bullisch (EMA9 4,3225 € über EMA21 4,3220 €), bei starkem Aufwärtsdruck (+-0.39 % in 4h, +4.52 % in 24h, +5.91 % in 5 Tagen). Der RSI(14) liegt bei 55.22 – damit ist ordentlich Schwung im Markt, ohne schon extrem überkauft zu sein. Wegen des aggressiven Risiko-Profils nutze ich 4x Hebel; der ATR(14)-basierte Stop-Loss liegt bei 4,2425 € und das Take-Profit-Ziel bei 4,5548 € (CRV ≈ 2:1) plus 2,5 % Trailing-Stop zur Gewinnabsicherung. Invalidiert wird das Setup bei klarem Bruch unter 4,2425 €.",
+      "indicators_at_entry": {
+        "rsi14": 55.22,
+        "ema9": 4.3225,
+        "ema21": 4.322,
+        "trend": "BULLISH",
+        "chg_1h_pct": 0.7,
+        "chg_4h_pct": -0.39,
+        "chg_24h_pct": 4.52,
+        "chg_5d_pct": 5.91,
+        "atr14_eur": 0.01702,
+        "atr14_pct": 0.39,
+        "vol_ratio": 0.32,
+        "high_24h_eur": 4.4243,
+        "low_24h_eur": 4.1505,
+        "breakout_score": 29.1
+      }
     }
   ],
   "closed_trades": [
@@ -271,8 +312,8 @@
   "symbol_cooldowns": {
     "UNI7083-EUR": "2026-12-27T15:52:59+01:00"
   },
-  "next_trade_id": 7,
+  "next_trade_id": 8,
   "created_at": "2026-12-27T11:12:30+01:00",
-  "updated_at": "2026-12-27T16:43:09+01:00",
-  "last_auto_cycle_at": "2026-12-27T16:43:09+01:00"
+  "updated_at": "2026-12-27T17:17:39+01:00",
+  "last_auto_cycle_at": "2026-12-27T17:17:39+01:00"
 }

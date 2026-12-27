@@ -167,3 +167,27 @@
   - **Cooldown (60 Min):** Kurze Sperrzeit für `UNI7083-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
 - **Cash nach Schließung:** 7.032,61 €
 
+### Trade #7 [ERÖFFNET] — LONG UNI7083-EUR (4x) | Setup A: Momentum-Breakout
+- **Zeitpunkt:** 27.12.2026 17:17:39
+- **Basiswert:** Uniswap (UNI) (`UNI7083-EUR`)
+- **Einstiegskurs (Live):** 4,3379 € | **Margin:** 2.500,00 € | **Hebel:** 4x | **Positionswert:** 10.000,00 €
+- **Stückzahl:** 2305.262915 | **Einstiegsgebühr (0,10 %):** 10,00 €
+- **Stop-Loss:** 4,2425 € (-2.20 % / ca. -8.8 % auf Margin)
+- **Take-Profit:** 4,5548 € (+5.00 % / ca. +20.0 % auf Margin) | **CRV:** 1 : 2.27
+- **Trailing-Stop:** 2.5 % | **Liquidation (Isolated):** 3,3619 €
+- **Indikatoren bei Einstieg:** RSI(14) = 55.22 | Trend = BULLISH (EMA9: 4,3225 € / EMA21: 4,3220 €) | 1h: +0.70 % | 4h: -0.39 % | 24h: +4.52 % | 5d: +5.91 % | ATR(14): 0.39 % | Score: 29.1/100
+- **Begründung:** Momentum-Breakout-LONG in Uniswap (UNI): Der Kurzfristtrend ist klar bullisch (EMA9 4,3225 € über EMA21 4,3220 €), bei starkem Aufwärtsdruck (+-0.39 % in 4h, +4.52 % in 24h, +5.91 % in 5 Tagen). Der RSI(14) liegt bei 55.22 – damit ist ordentlich Schwung im Markt, ohne schon extrem überkauft zu sein. Wegen des aggressiven Risiko-Profils nutze ich 4x Hebel; der ATR(14)-basierte Stop-Loss liegt bei 4,2425 € und das Take-Profit-Ziel bei 4,5548 € (CRV ≈ 2:1) plus 2,5 % Trailing-Stop zur Gewinnabsicherung. Invalidiert wird das Setup bei klarem Bruch unter 4,2425 €.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **LONG:** Du setzt auf **steigende Kurse**. Steigt der Kurs über 4,3379 €, machst du Gewinn; fällt er darunter, entsteht Verlust.
+  - **Hebel (4x) / Margin / Positionswert:** Du setzt selbst **2.500,00 € Sicherheit (Margin)** ein. Durch den **4x Hebel** bewegst du aber **10.000,00 € Positionswert (Exposure)**. Gewinne und Verluste wirken 4-mal stärker.
+  - **Stop-Loss (4,2425 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (4,5548 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.27):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.27 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.5 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.5 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (3,3619 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (2.500,00 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 55.22:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *gesunder Mittelbereich (weder extrem heiß noch kalt)*.
+  - **EMA9 / EMA21 (BULLISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (4,3225 €) über dem EMA21 (4,3220 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.39 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 4.522,61 €
+
