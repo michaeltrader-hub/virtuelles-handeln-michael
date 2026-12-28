@@ -223,11 +223,11 @@
       "notional_eur": 10000.0,
       "quantity": 264.20777299268144,
       "entry_fee_eur": 10.0,
-      "stop_loss_eur": 38.1946,
+      "stop_loss_eur": 37.9106,
       "initial_stop_loss_eur": 38.6817,
       "take_profit_eur": 35.9566,
       "trailing_stop_pct": 2.5,
-      "peak_price_eur": 37.263,
+      "peak_price_eur": 36.986,
       "liquidation_price_eur": 46.365,
       "rationale": "Schwäche-Momentum-SHORT in Litecoin (LTC): Klare Abwärtsstruktur (EMA9 37,7958 € unter EMA21 37,9131 €) mit anhaltendem Verkaufsdruck (-0.81 % in 4h, -4.93 % in 24h, -4.17 % in 5d). Der RSI(14) von 44.47 zeigt bärisches Momentum ohne extreme Überverkauftheit – noch Platz nach unten. Einstieg SHORT mit 4x Hebel, Stop-Loss über dem jüngsten Widerstand bei 38,6817 € und Ziel bei 35,9566 € (CRV ≥ 2:1) plus 2,5 % Trailing-Stop. Ein Anstieg über 38,6817 € beendet das bärische Szenario.",
       "indicators_at_entry": {
