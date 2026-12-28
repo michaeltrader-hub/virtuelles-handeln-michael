@@ -145,7 +145,7 @@
       "initial_stop_loss_eur": 7.3272,
       "take_profit_eur": 6.811,
       "trailing_stop_pct": 2.5,
-      "peak_price_eur": 7.1695,
+      "peak_price_eur": 7.1672,
       "liquidation_price_eur": 9.3204,
       "rationale": "Schwäche-Momentum-SHORT in Chainlink (LINK): Klare Abwärtsstruktur (EMA9 7,2157 € unter EMA21 7,2710 €) mit anhaltendem Verkaufsdruck (-3.22 % in 4h, -1.81 % in 24h, -2.20 % in 5d). Der RSI(14) von 30.61 zeigt bärisches Momentum ohne extreme Überverkauftheit – noch Platz nach unten. Einstieg SHORT mit 3x Hebel, Stop-Loss über dem jüngsten Widerstand bei 7,3272 € und Ziel bei 6,8110 € (CRV ≥ 2:1) plus 2,5 % Trailing-Stop. Ein Anstieg über 7,3272 € beendet das bärische Szenario.",
       "indicators_at_entry": {
