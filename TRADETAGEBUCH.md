@@ -376,3 +376,40 @@
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 1.299,38 €
 
+### Trade #12 [GESCHLOSSEN — VERLUST] — SHORT BTC-EUR (3x)
+- **Geschlossen am:** 28.12.2026 14:38:15 | **Haltedauer:** 9h 59m
+- **Einstieg → Ausstieg:** 45.355,17 € → 45.734,48 € (Kursbewegung: +0.84 %)
+- **Brutto G/V:** -62,72 € | **Gebühren gesamt:** 15,06 € (Einstieg: 7,50 €, Ausstieg: 7,56 €)
+- **Netto G/V:** **-77,78 €** (**-3.11 % ROI auf Margin**)
+- **Grund:** Aktiver Strategie-Ausstieg: Momentum-Bruch nach oben (Trend BULLISH, RSI 67.61, 4h +1.15 %)
+- **Fazit / Notiz:** Trendstruktur hat sich deutlich gedreht – Position proaktiv geschlossen, bevor der Stop-Loss getroffen wird.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (-62,72 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (-77,78 €) ist das, was nach Abzug aller Handelsgebühren (15,06 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (-3.11 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 2.500,00 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `BTC-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 3.729,10 €
+
+### Trade #13 [ERÖFFNET] — SHORT LTC-EUR (4x) | Setup C: Schwäche-SHORT
+- **Zeitpunkt:** 28.12.2026 14:38:15
+- **Basiswert:** Litecoin (LTC) (`LTC-EUR`)
+- **Einstiegskurs (Live):** 37,8490 € | **Margin:** 2.500,00 € | **Hebel:** 4x | **Positionswert:** 10.000,00 €
+- **Stückzahl:** 264.207773 | **Einstiegsgebühr (0,10 %):** 10,00 €
+- **Stop-Loss:** 38,6817 € (+2.20 % / ca. -8.8 % auf Margin)
+- **Take-Profit:** 35,9566 € (-5.00 % / ca. +20.0 % auf Margin) | **CRV:** 1 : 2.27
+- **Trailing-Stop:** 2.5 % | **Liquidation (Isolated):** 46,3650 €
+- **Indikatoren bei Einstieg:** RSI(14) = 44.47 | Trend = BEARISH (EMA9: 37,7958 € / EMA21: 37,9131 €) | 1h: +0.35 % | 4h: -0.81 % | 24h: -4.93 % | 5d: -4.17 % | ATR(14): 0.37 % | Score: 38.0/100
+- **Begründung:** Schwäche-Momentum-SHORT in Litecoin (LTC): Klare Abwärtsstruktur (EMA9 37,7958 € unter EMA21 37,9131 €) mit anhaltendem Verkaufsdruck (-0.81 % in 4h, -4.93 % in 24h, -4.17 % in 5d). Der RSI(14) von 44.47 zeigt bärisches Momentum ohne extreme Überverkauftheit – noch Platz nach unten. Einstieg SHORT mit 4x Hebel, Stop-Loss über dem jüngsten Widerstand bei 38,6817 € und Ziel bei 35,9566 € (CRV ≥ 2:1) plus 2,5 % Trailing-Stop. Ein Anstieg über 38,6817 € beendet das bärische Szenario.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **SHORT:** Du setzt auf **fallende Kurse**. Fällt der Kurs unter 37,8490 €, machst du Gewinn; steigt er darüber, entsteht Verlust.
+  - **Hebel (4x) / Margin / Positionswert:** Du setzt selbst **2.500,00 € Sicherheit (Margin)** ein. Durch den **4x Hebel** bewegst du aber **10.000,00 € Positionswert (Exposure)**. Gewinne und Verluste wirken 4-mal stärker.
+  - **Stop-Loss (38,6817 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (35,9566 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.27):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.27 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.5 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.5 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (46,3650 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (2.500,00 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 44.47:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *gesunder Mittelbereich (weder extrem heiß noch kalt)*.
+  - **EMA9 / EMA21 (BEARISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (37,7958 €) über dem EMA21 (37,9131 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.37 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 1.219,10 €
+
