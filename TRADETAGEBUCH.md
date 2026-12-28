@@ -352,3 +352,27 @@
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 3.806,88 €
 
+### Trade #12 [ERÖFFNET] — SHORT BTC-EUR (3x) | Setup C: Schwäche-SHORT
+- **Zeitpunkt:** 28.12.2026 04:39:09
+- **Basiswert:** Bitcoin (BTC) (`BTC-EUR`)
+- **Einstiegskurs (Live):** 45.355,17 € | **Margin:** 2.500,00 € | **Hebel:** 3x | **Positionswert:** 7.500,00 €
+- **Stückzahl:** 0.165362 | **Einstiegsgebühr (0,10 %):** 7,50 €
+- **Stop-Loss:** 46.352,98 € (+2.20 % / ca. -6.6 % auf Margin)
+- **Take-Profit:** 43.087,41 € (-5.00 % / ca. +15.0 % auf Margin) | **CRV:** 1 : 2.27
+- **Trailing-Stop:** 2.5 % | **Liquidation (Isolated):** 58.961,72 €
+- **Indikatoren bei Einstieg:** RSI(14) = 28.27 | Trend = BEARISH (EMA9: 45.479,56 € / EMA21: 45.727,75 €) | 1h: -0.28 % | 4h: -1.31 % | 24h: -1.53 % | 5d: +3.05 % | ATR(14): 0.37 % | Score: 40.9/100
+- **Begründung:** Schwäche-Momentum-SHORT in Bitcoin (BTC): Klare Abwärtsstruktur (EMA9 45.479,56 € unter EMA21 45.727,75 €) mit anhaltendem Verkaufsdruck (-1.31 % in 4h, -1.53 % in 24h, +3.05 % in 5d). Der RSI(14) von 28.27 zeigt bärisches Momentum ohne extreme Überverkauftheit – noch Platz nach unten. Einstieg SHORT mit 3x Hebel, Stop-Loss über dem jüngsten Widerstand bei 46.352,98 € und Ziel bei 43.087,41 € (CRV ≥ 2:1) plus 2,5 % Trailing-Stop. Ein Anstieg über 46.352,98 € beendet das bärische Szenario.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **SHORT:** Du setzt auf **fallende Kurse**. Fällt der Kurs unter 45.355,17 €, machst du Gewinn; steigt er darüber, entsteht Verlust.
+  - **Hebel (3x) / Margin / Positionswert:** Du setzt selbst **2.500,00 € Sicherheit (Margin)** ein. Durch den **3x Hebel** bewegst du aber **7.500,00 € Positionswert (Exposure)**. Gewinne und Verluste wirken 3-mal stärker.
+  - **Stop-Loss (46.352,98 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (43.087,41 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.27):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.27 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.5 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.5 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (58.961,72 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (2.500,00 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 28.27:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *überverkauft (stark abverkauft – Erholung möglich)*.
+  - **EMA9 / EMA21 (BEARISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (45.479,56 €) über dem EMA21 (45.727,75 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.37 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 1.299,38 €
+
