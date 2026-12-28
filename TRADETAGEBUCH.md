@@ -413,3 +413,77 @@
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 1.219,10 €
 
+### Trade #10 [GESCHLOSSEN — GEWINN] — SHORT LINK-EUR (3x)
+- **Geschlossen am:** 29.12.2026 00:32:01 | **Haltedauer:** 23h 46m
+- **Einstieg → Ausstieg:** 7,1695 € → 7,0804 € (Kursbewegung: -1.24 %)
+- **Brutto G/V:** 126,97 € | **Gebühren gesamt:** 20,31 € (Einstieg: 10,22 €, Ausstieg: 10,09 €)
+- **Netto G/V:** **106,66 €** (**+3.13 % ROI auf Margin**)
+- **Grund:** Aktiver Strategie-Ausstieg: Momentum-Bruch nach oben (Trend BULLISH, RSI 68.25, 4h +1.82 %)
+- **Fazit / Notiz:** Trendstruktur hat sich deutlich gedreht – Position proaktiv geschlossen, bevor der Stop-Loss getroffen wird.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (126,97 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (106,66 €) ist das, was nach Abzug aller Handelsgebühren (20,31 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (+3.13 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 3.405,56 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `LINK-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 4.741,54 €
+
+### Trade #11 [GESCHLOSSEN — GEWINN] — SHORT XRP-EUR (3x)
+- **Geschlossen am:** 29.12.2026 00:32:01 | **Haltedauer:** 23h 46m
+- **Einstieg → Ausstieg:** 0,73640 € → 0,72510 € (Kursbewegung: -1.53 %)
+- **Brutto G/V:** 115,09 € | **Gebühren gesamt:** 14,88 € (Einstieg: 7,50 €, Ausstieg: 7,38 €)
+- **Netto G/V:** **100,21 €** (**+4.01 % ROI auf Margin**)
+- **Grund:** Aktiver Strategie-Ausstieg: Momentum-Bruch nach oben (Trend BULLISH, RSI 70.71, 4h +1.63 %)
+- **Fazit / Notiz:** Trendstruktur hat sich deutlich gedreht – Position proaktiv geschlossen, bevor der Stop-Loss getroffen wird.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (115,09 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (100,21 €) ist das, was nach Abzug aller Handelsgebühren (14,88 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (+4.01 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 2.500,00 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `XRP-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 7.349,25 €
+
+### Trade #14 [ERÖFFNET] — LONG UNI7083-EUR (3x) | Setup A: Momentum-Breakout
+- **Zeitpunkt:** 29.12.2026 00:32:01
+- **Basiswert:** Uniswap (UNI) (`UNI7083-EUR`)
+- **Einstiegskurs (Live):** 4,2648 € | **Margin:** 2.572,24 € | **Hebel:** 3x | **Positionswert:** 7.716,72 €
+- **Stückzahl:** 1809.397862 | **Einstiegsgebühr (0,10 %):** 7,72 €
+- **Stop-Loss:** 4,1710 € (-2.20 % / ca. -6.6 % auf Margin)
+- **Take-Profit:** 4,4780 € (+5.00 % / ca. +15.0 % auf Margin) | **CRV:** 1 : 2.27
+- **Trailing-Stop:** 2.5 % | **Liquidation (Isolated):** 2,9854 €
+- **Indikatoren bei Einstieg:** RSI(14) = 72.34 | Trend = BULLISH (EMA9: 4,2128 € / EMA21: 4,1950 €) | 1h: +2.06 % | 4h: +2.52 % | 24h: +0.73 % | 5d: +4.42 % | ATR(14): 0.33 % | Score: 42.4/100
+- **Begründung:** Momentum-Breakout-LONG in Uniswap (UNI): Der Kurzfristtrend ist klar bullisch (EMA9 4,2128 € über EMA21 4,1950 €), bei starkem Aufwärtsdruck (+2.52 % in 4h, +0.73 % in 24h, +4.42 % in 5 Tagen). Der RSI(14) liegt bei 72.34 – damit ist ordentlich Schwung im Markt, ohne schon extrem überkauft zu sein. Wegen des aggressiven Risiko-Profils nutze ich 3x Hebel; der ATR(14)-basierte Stop-Loss liegt bei 4,1710 € und das Take-Profit-Ziel bei 4,4780 € (CRV ≈ 2:1) plus 2,5 % Trailing-Stop zur Gewinnabsicherung. Invalidiert wird das Setup bei klarem Bruch unter 4,1710 €.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **LONG:** Du setzt auf **steigende Kurse**. Steigt der Kurs über 4,2648 €, machst du Gewinn; fällt er darunter, entsteht Verlust.
+  - **Hebel (3x) / Margin / Positionswert:** Du setzt selbst **2.572,24 € Sicherheit (Margin)** ein. Durch den **3x Hebel** bewegst du aber **7.716,72 € Positionswert (Exposure)**. Gewinne und Verluste wirken 3-mal stärker.
+  - **Stop-Loss (4,1710 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (4,4780 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.27):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.27 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.5 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.5 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (2,9854 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (2.572,24 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 72.34:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *überkauft (heißgelaufen – Rücksetzer möglich)*.
+  - **EMA9 / EMA21 (BULLISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (4,2128 €) über dem EMA21 (4,1950 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.33 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 4.769,29 €
+
+### Trade #15 [ERÖFFNET] — LONG ETH-EUR (3x) | Setup A: Momentum-Breakout
+- **Zeitpunkt:** 29.12.2026 00:32:01
+- **Basiswert:** Ethereum (ETH) (`ETH-EUR`)
+- **Einstiegskurs (Live):** 1.474,15 € | **Margin:** 2.500,00 € | **Hebel:** 3x | **Positionswert:** 7.500,00 €
+- **Stückzahl:** 5.087678 | **Einstiegsgebühr (0,10 %):** 7,50 €
+- **Stop-Loss:** 1.441,72 € (-2.20 % / ca. -6.6 % auf Margin)
+- **Take-Profit:** 1.547,86 € (+5.00 % / ca. +15.0 % auf Margin) | **CRV:** 1 : 2.27
+- **Trailing-Stop:** 2.5 % | **Liquidation (Isolated):** 1.031,90 €
+- **Indikatoren bei Einstieg:** RSI(14) = 72.59 | Trend = BULLISH (EMA9: 1.465,22 € / EMA21: 1.459,25 €) | 1h: +1.06 % | 4h: +1.69 % | 24h: +0.22 % | 5d: +3.14 % | ATR(14): 0.35 % | Score: 35.1/100
+- **Begründung:** Momentum-Breakout-LONG in Ethereum (ETH): Der Kurzfristtrend ist klar bullisch (EMA9 1.465,22 € über EMA21 1.459,25 €), bei starkem Aufwärtsdruck (+1.69 % in 4h, +0.22 % in 24h, +3.14 % in 5 Tagen). Der RSI(14) liegt bei 72.59 – damit ist ordentlich Schwung im Markt, ohne schon extrem überkauft zu sein. Wegen des aggressiven Risiko-Profils nutze ich 3x Hebel; der ATR(14)-basierte Stop-Loss liegt bei 1.441,72 € und das Take-Profit-Ziel bei 1.547,86 € (CRV ≈ 2:1) plus 2,5 % Trailing-Stop zur Gewinnabsicherung. Invalidiert wird das Setup bei klarem Bruch unter 1.441,72 €.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **LONG:** Du setzt auf **steigende Kurse**. Steigt der Kurs über 1.474,15 €, machst du Gewinn; fällt er darunter, entsteht Verlust.
+  - **Hebel (3x) / Margin / Positionswert:** Du setzt selbst **2.500,00 € Sicherheit (Margin)** ein. Durch den **3x Hebel** bewegst du aber **7.500,00 € Positionswert (Exposure)**. Gewinne und Verluste wirken 3-mal stärker.
+  - **Stop-Loss (1.441,72 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (1.547,86 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.27):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.27 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.5 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.5 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (1.031,90 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (2.500,00 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 72.59:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *überkauft (heißgelaufen – Rücksetzer möglich)*.
+  - **EMA9 / EMA21 (BULLISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (1.465,22 €) über dem EMA21 (1.459,25 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.35 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 2.261,79 €
+
