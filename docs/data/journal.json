@@ -18,11 +18,11 @@
       "notional_eur": 10500.0,
       "quantity": 231277.53303964756,
       "entry_fee_eur": 10.5,
-      "stop_loss_eur": 0.04585,
+      "stop_loss_eur": 0.04567,
       "initial_stop_loss_eur": 0.0468,
       "take_profit_eur": 0.0425,
       "trailing_stop_pct": 2.5,
-      "peak_price_eur": 0.04473,
+      "peak_price_eur": 0.04456,
       "liquidation_price_eur": 0.05902,
       "rationale": "Aggressiver Kontrapunkt zu unseren drei Long-Positionen (Pair-Trading/Hedge): Während der restliche Kryptomarkt steigt, verliert DOGE massiv an Boden (-5,00 % in 5 Tagen, -0,87 % in 24h, -0,55 % in 1h) und klebt bei RSI(14) = 42,1 tief am unteren Ende der 24h-Range (nur 16,8 %). Ich setze mit 3x Hebel SHORT auf anhaltende relative Schwäche. Stop-Loss bei 0,0468 € (~+3,1 %), Ziel bei 0,0425 € (~-6,4 %, CRV > 2:1) plus 2,5 % Trailing-Stop. Ein Ausbruch über 0,0468 € beendet die Short-These.",
       "indicators_at_entry": {
