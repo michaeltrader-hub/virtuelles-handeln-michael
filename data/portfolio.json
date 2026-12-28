@@ -65,11 +65,11 @@
       "notional_eur": 16500.0,
       "quantity": 142033.22716708272,
       "entry_fee_eur": 16.5,
-      "stop_loss_eur": 0.11698,
+      "stop_loss_eur": 0.11689,
       "initial_stop_loss_eur": 0.11873,
       "take_profit_eur": 0.11036,
       "trailing_stop_pct": 2.5,
-      "peak_price_eur": 0.11413,
+      "peak_price_eur": 0.11404,
       "liquidation_price_eur": 0.15102,
       "rationale": "Schwäche-Momentum-SHORT in Cardano (ADA): Klare Abwärtsstruktur (EMA9 0,11690 € unter EMA21 0,11732 €) mit anhaltendem Verkaufsdruck (-1.79 % in 4h, -1.73 % in 24h, -4.09 % in 5d). Der RSI(14) von 35.28 zeigt bärisches Momentum ohne extreme Überverkauftheit – noch Platz nach unten. Einstieg SHORT mit 3x Hebel, Stop-Loss über dem jüngsten Widerstand bei 0,11873 € und Ziel bei 0,11036 € (CRV ≥ 2:1) plus 2,5 % Trailing-Stop. Ein Anstieg über 0,11873 € beendet das bärische Szenario.",
       "indicators_at_entry": {
@@ -188,11 +188,11 @@
       "notional_eur": 7500.0,
       "quantity": 10184.682237914176,
       "entry_fee_eur": 7.5,
-      "stop_loss_eur": 0.73318,
+      "stop_loss_eur": 0.72744,
       "initial_stop_loss_eur": 0.7526,
       "take_profit_eur": 0.69958,
       "trailing_stop_pct": 2.5,
-      "peak_price_eur": 0.7153,
+      "peak_price_eur": 0.7097,
       "liquidation_price_eur": 0.95732,
       "rationale": "Schwäche-Momentum-SHORT in Ripple (XRP): Klare Abwärtsstruktur (EMA9 0,74115 € unter EMA21 0,74515 €) mit anhaltendem Verkaufsdruck (-2.36 % in 4h, -2.00 % in 24h, +1.20 % in 5d). Der RSI(14) von 30.41 zeigt bärisches Momentum ohne extreme Überverkauftheit – noch Platz nach unten. Einstieg SHORT mit 3x Hebel, Stop-Loss über dem jüngsten Widerstand bei 0,75260 € und Ziel bei 0,69958 € (CRV ≥ 2:1) plus 2,5 % Trailing-Stop. Ein Anstieg über 0,75260 € beendet das bärische Szenario.",
       "indicators_at_entry": {
@@ -229,11 +229,11 @@
       "notional_eur": 10000.0,
       "quantity": 264.20777299268144,
       "entry_fee_eur": 10.0,
-      "stop_loss_eur": 38.6817,
+      "stop_loss_eur": 38.6118,
       "initial_stop_loss_eur": 38.6817,
       "take_profit_eur": 35.9566,
       "trailing_stop_pct": 2.5,
-      "peak_price_eur": 37.849,
+      "peak_price_eur": 37.67,
       "liquidation_price_eur": 46.365,
       "rationale": "Schwäche-Momentum-SHORT in Litecoin (LTC): Klare Abwärtsstruktur (EMA9 37,7958 € unter EMA21 37,9131 €) mit anhaltendem Verkaufsdruck (-0.81 % in 4h, -4.93 % in 24h, -4.17 % in 5d). Der RSI(14) von 44.47 zeigt bärisches Momentum ohne extreme Überverkauftheit – noch Platz nach unten. Einstieg SHORT mit 4x Hebel, Stop-Loss über dem jüngsten Widerstand bei 38,6817 € und Ziel bei 35,9566 € (CRV ≥ 2:1) plus 2,5 % Trailing-Stop. Ein Anstieg über 38,6817 € beendet das bärische Szenario.",
       "indicators_at_entry": {
@@ -636,6 +636,6 @@
   },
   "next_trade_id": 14,
   "created_at": "2026-12-27T11:12:30+01:00",
-  "updated_at": "2026-12-28T16:28:16+01:00",
-  "last_auto_cycle_at": "2026-12-28T16:28:16+01:00"
+  "updated_at": "2026-12-28T17:20:12+01:00",
+  "last_auto_cycle_at": "2026-12-28T17:20:12+01:00"
 }
