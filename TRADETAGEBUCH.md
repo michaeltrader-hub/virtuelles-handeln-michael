@@ -672,3 +672,40 @@
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 5.328,31 €
 
+### Trade #20 [GESCHLOSSEN — GEWINN] — LONG DOGE-EUR (3x)
+- **Geschlossen am:** 29.12.2026 13:16:36 | **Haltedauer:** 47m 0s
+- **Einstieg → Ausstieg:** 0,04303 € → 0,04324 € (Kursbewegung: +0.49 %)
+- **Brutto G/V:** 42,07 € | **Gebühren gesamt:** 17,28 € (Einstieg: 8,62 €, Ausstieg: 8,66 €)
+- **Netto G/V:** **24,79 €** (**+0.86 % ROI auf Margin**)
+- **Grund:** Aktiver Strategie-Ausstieg: Momentum-Bruch nach unten (Trend BEARISH, RSI 30.21, 4h -1.44 %)
+- **Fazit / Notiz:** Trendstruktur hat sich deutlich gedreht – Position proaktiv geschlossen, bevor der Stop-Loss getroffen wird.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (42,07 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (24,79 €) ist das, was nach Abzug aller Handelsgebühren (17,28 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (+0.86 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 2.873,73 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `DOGE-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 8.235,45 €
+
+### Trade #21 [ERÖFFNET] — LONG RHM.DE (3x) | Setup A: Momentum-Breakout
+- **Zeitpunkt:** 29.12.2026 13:16:36
+- **Basiswert:** Rheinmetall AG (`RHM.DE`)
+- **Einstiegskurs (Live):** 866,10 € | **Margin:** 2.882,41 € | **Hebel:** 3x | **Positionswert:** 8.647,23 €
+- **Stückzahl:** 9.984101 | **Einstiegsgebühr (0,10 %):** 8,65 €
+- **Stop-Loss:** 847,05 € (-2.20 % / ca. -6.6 % auf Margin)
+- **Take-Profit:** 909,40 € (+5.00 % / ca. +15.0 % auf Margin) | **CRV:** 1 : 2.27
+- **Trailing-Stop:** 2.5 % | **Liquidation (Isolated):** 606,27 €
+- **Indikatoren bei Einstieg:** RSI(14) = 59.04 | Trend = BULLISH (EMA9: 865,88 € / EMA21: 863,63 €) | 1h: +0.21 % | 4h: +1.27 % | 24h: +2.07 % | 5d: +9.97 % | ATR(14): 0.40 % | Score: 29.5/100
+- **Begründung:** Momentum-Breakout-LONG in Rheinmetall AG: Der Kurzfristtrend ist klar bullisch (EMA9 865,88 € über EMA21 863,63 €), bei starkem Aufwärtsdruck (+1.27 % in 4h, +2.07 % in 24h, +9.97 % in 5 Tagen). Der RSI(14) liegt bei 59.04 – damit ist ordentlich Schwung im Markt, ohne schon extrem überkauft zu sein. Wegen des aggressiven Risiko-Profils nutze ich 3x Hebel; der ATR(14)-basierte Stop-Loss liegt bei 847,05 € und das Take-Profit-Ziel bei 909,40 € (CRV ≈ 2:1) plus 2,5 % Trailing-Stop zur Gewinnabsicherung. Invalidiert wird das Setup bei klarem Bruch unter 847,05 €.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **LONG:** Du setzt auf **steigende Kurse**. Steigt der Kurs über 866,10 €, machst du Gewinn; fällt er darunter, entsteht Verlust.
+  - **Hebel (3x) / Margin / Positionswert:** Du setzt selbst **2.882,41 € Sicherheit (Margin)** ein. Durch den **3x Hebel** bewegst du aber **8.647,23 € Positionswert (Exposure)**. Gewinne und Verluste wirken 3-mal stärker.
+  - **Stop-Loss (847,05 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (909,40 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.27):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.27 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.5 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.5 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (606,27 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (2.882,41 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 59.04:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *gesunder Mittelbereich (weder extrem heiß noch kalt)*.
+  - **EMA9 / EMA21 (BULLISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (865,88 €) über dem EMA21 (863,63 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.40 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 5.344,39 €
+
