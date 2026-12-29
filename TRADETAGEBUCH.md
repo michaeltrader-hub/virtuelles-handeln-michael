@@ -746,3 +746,40 @@
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 5.250,56 €
 
+### Trade #17 [GESCHLOSSEN — VERLUST] — LONG ADA-EUR (3x)
+- **Geschlossen am:** 29.12.2026 17:16:20 | **Haltedauer:** 11h 26m
+- **Einstieg → Ausstieg:** 0,11744 € → 0,11443 € (Kursbewegung: -2.56 %)
+- **Brutto G/V:** -214,12 € | **Gebühren gesamt:** 16,49 € (Einstieg: 8,35 €, Ausstieg: 8,14 €)
+- **Netto G/V:** **-230,61 €** (**-8.28 % ROI auf Margin**)
+- **Grund:** Stop-Loss ausgelöst (0,11443 € ≤ 0,11486 €)
+- **Fazit / Notiz:** Disziplinierter Stop-Loss hat weiteres Abwärtsrisiko begrenzt.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (-214,12 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (-230,61 €) ist das, was nach Abzug aller Handelsgebühren (16,49 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (-8.28 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 2.784,72 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `ADA-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 7.813,02 €
+
+### Trade #23 [ERÖFFNET] — LONG PLTR (3x) | Setup A: Momentum-Breakout
+- **Zeitpunkt:** 29.12.2026 17:16:20
+- **Basiswert:** Palantir Technologies (`PLTR`)
+- **Einstiegskurs (Live):** 196,57 € | **Margin:** 2.734,56 € | **Hebel:** 3x | **Positionswert:** 8.203,68 €
+- **Stückzahl:** 41.734141 | **Einstiegsgebühr (0,10 %):** 8,20 €
+- **Stop-Loss:** 192,25 € (-2.20 % / ca. -6.6 % auf Margin)
+- **Take-Profit:** 206,40 € (+5.00 % / ca. +15.0 % auf Margin) | **CRV:** 1 : 2.28
+- **Trailing-Stop:** 2.5 % | **Liquidation (Isolated):** 137,60 €
+- **Indikatoren bei Einstieg:** RSI(14) = 66.66 | Trend = BULLISH (EMA9: 196,09 € / EMA21: 195,36 €) | 1h: +0.06 % | 4h: +1.28 % | 24h: +1.83 % | 5d: +2.25 % | ATR(14): 0.36 % | Score: 39.5/100
+- **Begründung:** Momentum-Breakout-LONG in Palantir Technologies: Der Kurzfristtrend ist klar bullisch (EMA9 196,09 € über EMA21 195,36 €), bei starkem Aufwärtsdruck (+1.28 % in 4h, +1.83 % in 24h, +2.25 % in 5 Tagen). Der RSI(14) liegt bei 66.66 – damit ist ordentlich Schwung im Markt, ohne schon extrem überkauft zu sein. Wegen des aggressiven Risiko-Profils nutze ich 3x Hebel; der ATR(14)-basierte Stop-Loss liegt bei 192,25 € und das Take-Profit-Ziel bei 206,40 € (CRV ≈ 2:1) plus 2,5 % Trailing-Stop zur Gewinnabsicherung. Invalidiert wird das Setup bei klarem Bruch unter 192,25 €.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **LONG:** Du setzt auf **steigende Kurse**. Steigt der Kurs über 196,57 €, machst du Gewinn; fällt er darunter, entsteht Verlust.
+  - **Hebel (3x) / Margin / Positionswert:** Du setzt selbst **2.734,56 € Sicherheit (Margin)** ein. Durch den **3x Hebel** bewegst du aber **8.203,68 € Positionswert (Exposure)**. Gewinne und Verluste wirken 3-mal stärker.
+  - **Stop-Loss (192,25 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (206,40 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.28):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.28 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.5 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.5 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (137,60 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (2.734,56 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 66.66:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *gesunder Mittelbereich (weder extrem heiß noch kalt)*.
+  - **EMA9 / EMA21 (BULLISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (196,09 €) über dem EMA21 (195,36 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.36 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 5.070,26 €
+
