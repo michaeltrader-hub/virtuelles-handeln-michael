@@ -648,3 +648,27 @@
   - **Cooldown (60 Min):** Kurze Sperrzeit für `RHM.DE`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
 - **Cash nach Schließung:** 8.210,66 €
 
+### Trade #20 [ERÖFFNET] — LONG DOGE-EUR (3x) | Setup B: Rebound-Scalp
+- **Zeitpunkt:** 29.12.2026 12:29:36
+- **Basiswert:** Dogecoin (DOGE) (`DOGE-EUR`)
+- **Einstiegskurs (Live):** 0,04303 € | **Margin:** 2.873,73 € | **Hebel:** 3x | **Positionswert:** 8.621,19 €
+- **Stückzahl:** 200353.009528 | **Einstiegsgebühr (0,10 %):** 8,62 €
+- **Stop-Loss:** 0,04217 € (-2.00 % / ca. -6.0 % auf Margin)
+- **Take-Profit:** 0,04497 € (+4.51 % / ca. +13.5 % auf Margin) | **CRV:** 1 : 2.26
+- **Trailing-Stop:** 2.0 % | **Liquidation (Isolated):** 0,03012 €
+- **Indikatoren bei Einstieg:** RSI(14) = 14.44 | Trend = BEARISH (EMA9: 0,04346 € / EMA21: 0,04383 €) | 1h: -2.03 % | 4h: -2.98 % | 24h: -2.58 % | 5d: -7.62 % | ATR(14): 0.23 % | Score: 59.1/100
+- **Begründung:** Kontrazyklischer Rebound-LONG in Dogecoin (DOGE): Nach einem scharfen Abverkauf (-2.58 % in 24h, -7.62 % in 5d) handelt der Kurs tief im unteren Bereich der 24h-Spanne (-0 %) bei stark überverkauftem RSI(14) von 14.44. In Kombination mit hoher Intraday-Volatilität (ATR 0.23 %) bietet das eine klassische Gegenbewegungs-Chance. Aggressive 3x Hebel-Spekulation mit engem Stop-Loss bei 0,04217 € und Erholungsziel bei 0,04497 €. Fällt DOGE-EUR weiter unter 0,04217 €, ist die Rebound-These widerlegt und wir steigen sofort aus.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **LONG:** Du setzt auf **steigende Kurse**. Steigt der Kurs über 0,04303 €, machst du Gewinn; fällt er darunter, entsteht Verlust.
+  - **Hebel (3x) / Margin / Positionswert:** Du setzt selbst **2.873,73 € Sicherheit (Margin)** ein. Durch den **3x Hebel** bewegst du aber **8.621,19 € Positionswert (Exposure)**. Gewinne und Verluste wirken 3-mal stärker.
+  - **Stop-Loss (0,04217 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (0,04497 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.26):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.26 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.0 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.0 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (0,03012 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (2.873,73 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 14.44:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *überverkauft (stark abverkauft – Erholung möglich)*.
+  - **EMA9 / EMA21 (BEARISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (0,04346 €) über dem EMA21 (0,04383 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.23 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 5.328,31 €
+

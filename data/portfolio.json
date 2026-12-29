@@ -1,6 +1,6 @@
 {
   "starting_capital_eur": 25000.0,
-  "cash_eur": 8210.66,
+  "cash_eur": 5328.31,
   "strategy_name": "Aggressiv / Maximales Risiko (Momentum, Hebel 2x–5x, Long & Short)",
   "auto_trade_enabled": true,
   "auto_trade_interval_min": 30,
@@ -210,6 +210,47 @@
         "high_24h_eur": 4.5402,
         "low_24h_eur": 4.09,
         "breakout_score": 51.7
+      }
+    },
+    {
+      "id": 20,
+      "symbol": "DOGE-EUR",
+      "name": "Dogecoin (DOGE)",
+      "category": "crypto",
+      "side": "LONG",
+      "status": "OPEN",
+      "strategy_tag": "Setup B: Rebound-Scalp",
+      "opened_at": "2026-12-29T12:29:36+01:00",
+      "entry_price_eur": 0.04303,
+      "entry_price_native": 0.04303,
+      "currency": "EUR",
+      "margin_eur": 2873.73,
+      "leverage": 3.0,
+      "notional_eur": 8621.19,
+      "quantity": 200353.00952823614,
+      "entry_fee_eur": 8.62,
+      "stop_loss_eur": 0.04217,
+      "initial_stop_loss_eur": 0.04217,
+      "take_profit_eur": 0.04497,
+      "trailing_stop_pct": 2.0,
+      "peak_price_eur": 0.04303,
+      "liquidation_price_eur": 0.03012,
+      "rationale": "Kontrazyklischer Rebound-LONG in Dogecoin (DOGE): Nach einem scharfen Abverkauf (-2.58 % in 24h, -7.62 % in 5d) handelt der Kurs tief im unteren Bereich der 24h-Spanne (-0 %) bei stark überverkauftem RSI(14) von 14.44. In Kombination mit hoher Intraday-Volatilität (ATR 0.23 %) bietet das eine klassische Gegenbewegungs-Chance. Aggressive 3x Hebel-Spekulation mit engem Stop-Loss bei 0,04217 € und Erholungsziel bei 0,04497 €. Fällt DOGE-EUR weiter unter 0,04217 €, ist die Rebound-These widerlegt und wir steigen sofort aus.",
+      "indicators_at_entry": {
+        "rsi14": 14.44,
+        "ema9": 0.04346,
+        "ema21": 0.04383,
+        "trend": "BEARISH",
+        "chg_1h_pct": -2.03,
+        "chg_4h_pct": -2.98,
+        "chg_24h_pct": -2.58,
+        "chg_5d_pct": -7.62,
+        "atr14_eur": 9.838e-05,
+        "atr14_pct": 0.23,
+        "vol_ratio": 6.0,
+        "high_24h_eur": 0.04477,
+        "low_24h_eur": 0.04303,
+        "breakout_score": 59.1
       }
     }
   ],
@@ -968,8 +1009,8 @@
     "DOGE-EUR": "2026-12-29T08:18:32+01:00",
     "RHM.DE": "2026-12-29T12:34:18+01:00"
   },
-  "next_trade_id": 20,
+  "next_trade_id": 21,
   "created_at": "2026-12-27T11:12:30+01:00",
-  "updated_at": "2026-12-29T11:34:18+01:00",
-  "last_auto_cycle_at": "2026-12-29T11:34:18+01:00"
+  "updated_at": "2026-12-29T12:29:36+01:00",
+  "last_auto_cycle_at": "2026-12-29T12:29:36+01:00"
 }
