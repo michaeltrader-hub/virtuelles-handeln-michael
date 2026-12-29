@@ -524,3 +524,40 @@
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 4.982,94 €
 
+### Trade #14 [GESCHLOSSEN — GEWINN] — LONG UNI7083-EUR (3x)
+- **Geschlossen am:** 29.12.2026 05:50:02 | **Haltedauer:** 5h 18m
+- **Einstieg → Ausstieg:** 4,2648 € → 4,4910 € (Kursbewegung: +5.30 %)
+- **Brutto G/V:** 409,29 € | **Gebühren gesamt:** 15,85 € (Einstieg: 7,72 €, Ausstieg: 8,13 €)
+- **Netto G/V:** **393,44 €** (**+15.30 % ROI auf Margin**)
+- **Grund:** Take-Profit erreicht (4,4910 € ≥ 4,4780 €)
+- **Fazit / Notiz:** Geplantes Kursziel sauber getroffen – Gewinn automatisch mitgenommen.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (409,29 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (393,44 €) ist das, was nach Abzug aller Handelsgebühren (15,85 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (+15.30 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 2.572,24 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `UNI7083-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 7.956,34 €
+
+### Trade #17 [ERÖFFNET] — LONG ADA-EUR (3x) | Setup A: Momentum-Breakout
+- **Zeitpunkt:** 29.12.2026 05:50:04
+- **Basiswert:** Cardano (ADA) (`ADA-EUR`)
+- **Einstiegskurs (Live):** 0,11744 € | **Margin:** 2.784,72 € | **Hebel:** 3x | **Positionswert:** 8.354,16 €
+- **Stückzahl:** 71135.558583 | **Einstiegsgebühr (0,10 %):** 8,35 €
+- **Stop-Loss:** 0,11486 € (-2.20 % / ca. -6.6 % auf Margin)
+- **Take-Profit:** 0,12331 € (+5.00 % / ca. +15.0 % auf Margin) | **CRV:** 1 : 2.28
+- **Trailing-Stop:** 2.5 % | **Liquidation (Isolated):** 0,08221 €
+- **Indikatoren bei Einstieg:** RSI(14) = 67.4 | Trend = BULLISH (EMA9: 0,11722 € / EMA21: 0,11661 €) | 1h: +0.08 % | 4h: +1.84 % | 24h: +1.87 % | 5d: -3.79 % | ATR(14): 0.35 % | Score: 45.2/100
+- **Begründung:** Momentum-Breakout-LONG in Cardano (ADA): Der Kurzfristtrend ist klar bullisch (EMA9 0,11722 € über EMA21 0,11661 €), bei starkem Aufwärtsdruck (+1.84 % in 4h, +1.87 % in 24h, -3.79 % in 5 Tagen). Der RSI(14) liegt bei 67.4 – damit ist ordentlich Schwung im Markt, ohne schon extrem überkauft zu sein. Wegen des aggressiven Risiko-Profils nutze ich 3x Hebel; der ATR(14)-basierte Stop-Loss liegt bei 0,11486 € und das Take-Profit-Ziel bei 0,12331 € (CRV ≈ 2:1) plus 2,5 % Trailing-Stop zur Gewinnabsicherung. Invalidiert wird das Setup bei klarem Bruch unter 0,11486 €.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **LONG:** Du setzt auf **steigende Kurse**. Steigt der Kurs über 0,11744 €, machst du Gewinn; fällt er darunter, entsteht Verlust.
+  - **Hebel (3x) / Margin / Positionswert:** Du setzt selbst **2.784,72 € Sicherheit (Margin)** ein. Durch den **3x Hebel** bewegst du aber **8.354,16 € Positionswert (Exposure)**. Gewinne und Verluste wirken 3-mal stärker.
+  - **Stop-Loss (0,11486 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (0,12331 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.28):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.28 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.5 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.5 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (0,08221 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (2.784,72 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 67.4:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *gesunder Mittelbereich (weder extrem heiß noch kalt)*.
+  - **EMA9 / EMA21 (BULLISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (0,11722 €) über dem EMA21 (0,11661 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.35 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 5.163,27 €
+
