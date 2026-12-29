@@ -487,3 +487,40 @@
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 2.261,79 €
 
+### Trade #8 [GESCHLOSSEN — VERLUST] — SHORT ADA-EUR (3x)
+- **Geschlossen am:** 29.12.2026 03:37:49 | **Haltedauer:** 28h 1m
+- **Einstieg → Ausstieg:** 0,11617 € → 0,11664 € (Kursbewegung: +0.40 %)
+- **Brutto G/V:** -66,76 € | **Gebühren gesamt:** 33,07 € (Einstieg: 16,50 €, Ausstieg: 16,57 €)
+- **Netto G/V:** **-99,83 €** (**-1.82 % ROI auf Margin**)
+- **Grund:** Aktiver Strategie-Ausstieg: Momentum-Bruch nach oben (Trend BULLISH, RSI 68.92, 4h +1.37 %)
+- **Fazit / Notiz:** Trendstruktur hat sich deutlich gedreht – Position proaktiv geschlossen, bevor der Stop-Loss getroffen wird.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (-66,76 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (-99,83 €) ist das, was nach Abzug aller Handelsgebühren (33,07 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (-1.82 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 5.500,00 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `ADA-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 7.678,46 €
+
+### Trade #16 [ERÖFFNET] — LONG SOL-EUR (3x) | Setup A: Momentum-Breakout
+- **Zeitpunkt:** 29.12.2026 03:37:49
+- **Basiswert:** Solana (SOL) (`SOL-EUR`)
+- **Einstiegskurs (Live):** 56,3300 € | **Margin:** 2.687,46 € | **Hebel:** 3x | **Positionswert:** 8.062,38 €
+- **Stückzahl:** 143.127641 | **Einstiegsgebühr (0,10 %):** 8,06 €
+- **Stop-Loss:** 55,0907 € (-2.20 % / ca. -6.6 % auf Margin)
+- **Take-Profit:** 59,1465 € (+5.00 % / ca. +15.0 % auf Margin) | **CRV:** 1 : 2.27
+- **Trailing-Stop:** 2.5 % | **Liquidation (Isolated):** 39,4310 €
+- **Indikatoren bei Einstieg:** RSI(14) = 62.13 | Trend = BULLISH (EMA9: 56,1863 € / EMA21: 56,0181 €) | 1h: +0.30 % | 4h: +1.11 % | 24h: +1.61 % | 5d: -1.21 % | ATR(14): 0.37 % | Score: 28.6/100
+- **Begründung:** Momentum-Breakout-LONG in Solana (SOL): Der Kurzfristtrend ist klar bullisch (EMA9 56,1863 € über EMA21 56,0181 €), bei starkem Aufwärtsdruck (+1.11 % in 4h, +1.61 % in 24h, -1.21 % in 5 Tagen). Der RSI(14) liegt bei 62.13 – damit ist ordentlich Schwung im Markt, ohne schon extrem überkauft zu sein. Wegen des aggressiven Risiko-Profils nutze ich 3x Hebel; der ATR(14)-basierte Stop-Loss liegt bei 55,0907 € und das Take-Profit-Ziel bei 59,1465 € (CRV ≈ 2:1) plus 2,5 % Trailing-Stop zur Gewinnabsicherung. Invalidiert wird das Setup bei klarem Bruch unter 55,0907 €.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **LONG:** Du setzt auf **steigende Kurse**. Steigt der Kurs über 56,3300 €, machst du Gewinn; fällt er darunter, entsteht Verlust.
+  - **Hebel (3x) / Margin / Positionswert:** Du setzt selbst **2.687,46 € Sicherheit (Margin)** ein. Durch den **3x Hebel** bewegst du aber **8.062,38 € Positionswert (Exposure)**. Gewinne und Verluste wirken 3-mal stärker.
+  - **Stop-Loss (55,0907 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (59,1465 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.27):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.27 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.5 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.5 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (39,4310 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (2.687,46 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 62.13:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *gesunder Mittelbereich (weder extrem heiß noch kalt)*.
+  - **EMA9 / EMA21 (BULLISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (56,1863 €) über dem EMA21 (56,0181 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.37 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 4.982,94 €
+
