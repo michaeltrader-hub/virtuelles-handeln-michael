@@ -611,3 +611,27 @@
   - **Cooldown (60 Min):** Kurze Sperrzeit für `ETH-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
 - **Cash nach Schließung:** 8.142,61 €
 
+### Trade #19 [ERÖFFNET] — SHORT RHM.DE (3x) | Setup D: Mean-Reversion-SHORT
+- **Zeitpunkt:** 29.12.2026 10:44:25
+- **Basiswert:** Rheinmetall AG (`RHM.DE`)
+- **Einstiegskurs (Live):** 874,50 € | **Margin:** 2.849,91 € | **Hebel:** 3x | **Positionswert:** 8.549,73 €
+- **Stückzahl:** 9.776707 | **Einstiegsgebühr (0,10 %):** 8,55 €
+- **Stop-Loss:** 894,61 € (+2.30 % / ca. -6.9 % auf Margin)
+- **Take-Profit:** 832,52 € (-4.80 % / ca. +14.4 % auf Margin) | **CRV:** 1 : 2.09
+- **Trailing-Stop:** 2.0 % | **Liquidation (Isolated):** 1.136,85 €
+- **Indikatoren bei Einstieg:** RSI(14) = 83.8 | Trend = BULLISH (EMA9: 867,83 € / EMA21: 860,39 €) | 1h: +1.13 % | 4h: +2.26 % | 24h: +3.33 % | 5d: +11.03 % | ATR(14): 0.42 % | Score: 59.9/100
+- **Begründung:** Überkaufter Mean-Reversion-SHORT in Rheinmetall AG: Mit RSI(14) = 83.8 und einem Abstand von +1.64 % über dem EMA21 (860,39 €) ist der Kurs kurzfristig heißgelaufen. Ich spekuliere aggressiv auf einen schnellen Rücksetzer Richtung Durchschnitt mit 3x Hebel. Stop-Loss bei 894,61 €, Ziel bei 832,52 €.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **SHORT:** Du setzt auf **fallende Kurse**. Fällt der Kurs unter 874,50 €, machst du Gewinn; steigt er darüber, entsteht Verlust.
+  - **Hebel (3x) / Margin / Positionswert:** Du setzt selbst **2.849,91 € Sicherheit (Margin)** ein. Durch den **3x Hebel** bewegst du aber **8.549,73 € Positionswert (Exposure)**. Gewinne und Verluste wirken 3-mal stärker.
+  - **Stop-Loss (894,61 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (832,52 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.09):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.09 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.0 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.0 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (1.136,85 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (2.849,91 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 83.8:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *überkauft (heißgelaufen – Rücksetzer möglich)*.
+  - **EMA9 / EMA21 (BULLISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (867,83 €) über dem EMA21 (860,39 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.42 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 5.284,15 €
+

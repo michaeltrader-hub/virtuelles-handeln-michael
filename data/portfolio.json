@@ -1,6 +1,6 @@
 {
   "starting_capital_eur": 25000.0,
-  "cash_eur": 8142.61,
+  "cash_eur": 5284.15,
   "strategy_name": "Aggressiv / Maximales Risiko (Momentum, Hebel 2x–5x, Long & Short)",
   "auto_trade_enabled": true,
   "auto_trade_interval_min": 30,
@@ -210,6 +210,47 @@
         "high_24h_eur": 4.5402,
         "low_24h_eur": 4.09,
         "breakout_score": 51.7
+      }
+    },
+    {
+      "id": 19,
+      "symbol": "RHM.DE",
+      "name": "Rheinmetall AG",
+      "category": "stock",
+      "side": "SHORT",
+      "status": "OPEN",
+      "strategy_tag": "Setup D: Mean-Reversion-SHORT",
+      "opened_at": "2026-12-29T10:44:25+01:00",
+      "entry_price_eur": 874.5,
+      "entry_price_native": 874.5,
+      "currency": "EUR",
+      "margin_eur": 2849.91,
+      "leverage": 3.0,
+      "notional_eur": 8549.73,
+      "quantity": 9.776706689536878,
+      "entry_fee_eur": 8.55,
+      "stop_loss_eur": 894.61,
+      "initial_stop_loss_eur": 894.61,
+      "take_profit_eur": 832.52,
+      "trailing_stop_pct": 2.0,
+      "peak_price_eur": 874.5,
+      "liquidation_price_eur": 1136.85,
+      "rationale": "Überkaufter Mean-Reversion-SHORT in Rheinmetall AG: Mit RSI(14) = 83.8 und einem Abstand von +1.64 % über dem EMA21 (860,39 €) ist der Kurs kurzfristig heißgelaufen. Ich spekuliere aggressiv auf einen schnellen Rücksetzer Richtung Durchschnitt mit 3x Hebel. Stop-Loss bei 894,61 €, Ziel bei 832,52 €.",
+      "indicators_at_entry": {
+        "rsi14": 83.8,
+        "ema9": 867.83,
+        "ema21": 860.39,
+        "trend": "BULLISH",
+        "chg_1h_pct": 1.13,
+        "chg_4h_pct": 2.26,
+        "chg_24h_pct": 3.33,
+        "chg_5d_pct": 11.03,
+        "atr14_eur": 3.6432,
+        "atr14_pct": 0.42,
+        "vol_ratio": 2.03,
+        "high_24h_eur": 877.0,
+        "low_24h_eur": 844.1,
+        "breakout_score": 59.9
       }
     }
   ],
@@ -914,8 +955,8 @@
     "ADA-EUR": "2026-12-29T04:37:49+01:00",
     "DOGE-EUR": "2026-12-29T08:18:32+01:00"
   },
-  "next_trade_id": 19,
+  "next_trade_id": 20,
   "created_at": "2026-12-27T11:12:30+01:00",
-  "updated_at": "2026-12-29T09:46:50+01:00",
-  "last_auto_cycle_at": "2026-12-29T09:46:50+01:00"
+  "updated_at": "2026-12-29T10:44:25+01:00",
+  "last_auto_cycle_at": "2026-12-29T10:44:25+01:00"
 }
