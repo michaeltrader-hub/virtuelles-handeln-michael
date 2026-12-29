@@ -783,3 +783,40 @@
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 5.070,26 €
 
+### Trade #13 [GESCHLOSSEN — GEWINN] — SHORT LTC-EUR (4x)
+- **Geschlossen am:** 29.12.2026 18:15:22 | **Haltedauer:** 27h 37m
+- **Einstieg → Ausstieg:** 37,8490 € → 37,6950 € (Kursbewegung: -0.41 %)
+- **Brutto G/V:** 40,69 € | **Gebühren gesamt:** 19,96 € (Einstieg: 10,00 €, Ausstieg: 9,96 €)
+- **Netto G/V:** **20,73 €** (**+0.83 % ROI auf Margin**)
+- **Grund:** Trailing-Stop ausgelöst (37,6950 € ≥ 37,6739 €)
+- **Fazit / Notiz:** Trailing-Stop hat Short-Gewinne nach Abwärtsbewegung abgesichert.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (40,69 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (20,73 €) ist das, was nach Abzug aller Handelsgebühren (19,96 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (+0.83 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 2.500,00 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `LTC-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 7.600,99 €
+
+### Trade #24 [ERÖFFNET] — SHORT MSTU (3x) | Setup C: Schwäche-SHORT
+- **Zeitpunkt:** 29.12.2026 18:15:25
+- **Basiswert:** T-Rex 2x Long MSTR (`MSTU`)
+- **Einstiegskurs (Live):** 4,7082 € | **Margin:** 2.660,35 € | **Hebel:** 3x | **Positionswert:** 7.981,05 €
+- **Stückzahl:** 1695.138269 | **Einstiegsgebühr (0,10 %):** 7,98 €
+- **Stop-Loss:** 4,8671 € (+3.37 % / ca. -10.1 % auf Margin)
+- **Take-Profit:** 4,3904 € (-6.75 % / ca. +20.2 % auf Margin) | **CRV:** 1 : 2.00
+- **Trailing-Stop:** 2.5 % | **Liquidation (Isolated):** 6,1207 €
+- **Indikatoren bei Einstieg:** RSI(14) = 39.04 | Trend = BEARISH (EMA9: 4,7400 € / EMA21: 4,7986 €) | 1h: +0.80 % | 4h: -4.39 % | 24h: -2.66 % | 5d: +9.87 % | ATR(14): 1.88 % | Score: 78.3/100
+- **Begründung:** Schwäche-Momentum-SHORT in T-Rex 2x Long MSTR: Klare Abwärtsstruktur (EMA9 4,7400 € unter EMA21 4,7986 €) mit anhaltendem Verkaufsdruck (-4.39 % in 4h, -2.66 % in 24h, +9.87 % in 5d). Der RSI(14) von 39.04 zeigt bärisches Momentum ohne extreme Überverkauftheit – noch Platz nach unten. Einstieg SHORT mit 3x Hebel, Stop-Loss über dem jüngsten Widerstand bei 4,8671 € und Ziel bei 4,3904 € (CRV ≥ 2:1) plus 2,5 % Trailing-Stop. Ein Anstieg über 4,8671 € beendet das bärische Szenario.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **SHORT:** Du setzt auf **fallende Kurse**. Fällt der Kurs unter 4,7082 €, machst du Gewinn; steigt er darüber, entsteht Verlust.
+  - **Hebel (3x) / Margin / Positionswert:** Du setzt selbst **2.660,35 € Sicherheit (Margin)** ein. Durch den **3x Hebel** bewegst du aber **7.981,05 € Positionswert (Exposure)**. Gewinne und Verluste wirken 3-mal stärker.
+  - **Stop-Loss (4,8671 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (4,3904 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.00):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.00 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.5 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.5 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (6,1207 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (2.660,35 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 39.04:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *gesunder Mittelbereich (weder extrem heiß noch kalt)*.
+  - **EMA9 / EMA21 (BEARISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (4,7400 €) über dem EMA21 (4,7986 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 1.88 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 4.932,66 €
+
