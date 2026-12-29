@@ -188,11 +188,11 @@
       "notional_eur": 7716.72,
       "quantity": 1809.3978615644344,
       "entry_fee_eur": 7.72,
-      "stop_loss_eur": 4.171,
+      "stop_loss_eur": 4.1808,
       "initial_stop_loss_eur": 4.171,
       "take_profit_eur": 4.478,
       "trailing_stop_pct": 2.5,
-      "peak_price_eur": 4.2648,
+      "peak_price_eur": 4.288,
       "liquidation_price_eur": 2.9854,
       "rationale": "Momentum-Breakout-LONG in Uniswap (UNI): Der Kurzfristtrend ist klar bullisch (EMA9 4,2128 € über EMA21 4,1950 €), bei starkem Aufwärtsdruck (+2.52 % in 4h, +0.73 % in 24h, +4.42 % in 5 Tagen). Der RSI(14) liegt bei 72.34 – damit ist ordentlich Schwung im Markt, ohne schon extrem überkauft zu sein. Wegen des aggressiven Risiko-Profils nutze ich 3x Hebel; der ATR(14)-basierte Stop-Loss liegt bei 4,1710 € und das Take-Profit-Ziel bei 4,4780 € (CRV ≈ 2:1) plus 2,5 % Trailing-Stop zur Gewinnabsicherung. Invalidiert wird das Setup bei klarem Bruch unter 4,1710 €.",
       "indicators_at_entry": {
@@ -743,6 +743,6 @@
   },
   "next_trade_id": 16,
   "created_at": "2026-12-27T11:12:30+01:00",
-  "updated_at": "2026-12-29T00:32:01+01:00",
-  "last_auto_cycle_at": "2026-12-29T00:32:01+01:00"
+  "updated_at": "2026-12-29T01:28:44+01:00",
+  "last_auto_cycle_at": "2026-12-29T01:28:44+01:00"
 }
