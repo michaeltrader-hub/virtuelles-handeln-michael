@@ -598,3 +598,16 @@
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 5.706,78 €
 
+### Trade #15 [GESCHLOSSEN — VERLUST] — LONG ETH-EUR (3x)
+- **Geschlossen am:** 29.12.2026 08:47:30 | **Haltedauer:** 8h 15m
+- **Einstieg → Ausstieg:** 1.474,15 € → 1.463,00 € (Kursbewegung: -0.76 %)
+- **Brutto G/V:** -56,73 € | **Gebühren gesamt:** 14,94 € (Einstieg: 7,50 €, Ausstieg: 7,44 €)
+- **Netto G/V:** **-71,67 €** (**-2.87 % ROI auf Margin**)
+- **Grund:** Aktiver Strategie-Ausstieg: Momentum-Bruch nach unten (Trend BEARISH, RSI 36.51, 4h -1.28 %)
+- **Fazit / Notiz:** Trendstruktur hat sich deutlich gedreht – Position proaktiv geschlossen, bevor der Stop-Loss getroffen wird.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (-56,73 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (-71,67 €) ist das, was nach Abzug aller Handelsgebühren (14,94 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (-2.87 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 2.500,00 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `ETH-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 8.142,61 €
+
