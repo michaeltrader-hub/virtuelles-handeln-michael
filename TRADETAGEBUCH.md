@@ -635,3 +635,16 @@
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 5.284,15 €
 
+### Trade #19 [GESCHLOSSEN — GEWINN] — SHORT RHM.DE (3x)
+- **Geschlossen am:** 29.12.2026 11:34:18 | **Haltedauer:** 49m 53s
+- **Einstieg → Ausstieg:** 874,50 € → 865,80 € (Kursbewegung: -0.99 %)
+- **Brutto G/V:** 85,06 € | **Gebühren gesamt:** 17,01 € (Einstieg: 8,55 €, Ausstieg: 8,46 €)
+- **Netto G/V:** **68,05 €** (**+2.39 % ROI auf Margin**)
+- **Grund:** Aktiver Strategie-Ausstieg: Momentum-Bruch nach oben (Trend BULLISH, RSI 61.12, 4h +1.24 %)
+- **Fazit / Notiz:** Trendstruktur hat sich deutlich gedreht – Position proaktiv geschlossen, bevor der Stop-Loss getroffen wird.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (85,06 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (68,05 €) ist das, was nach Abzug aller Handelsgebühren (17,01 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (+2.39 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 2.849,91 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `RHM.DE`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 8.210,66 €
+
