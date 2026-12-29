@@ -147,11 +147,11 @@
       "notional_eur": 8495.4,
       "quantity": 6976.0223353588435,
       "entry_fee_eur": 8.5,
-      "stop_loss_eur": 1.2189,
+      "stop_loss_eur": 1.2182,
       "initial_stop_loss_eur": 1.2565,
       "take_profit_eur": 1.1404,
       "trailing_stop_pct": 2.5,
-      "peak_price_eur": 1.1892,
+      "peak_price_eur": 1.1885,
       "liquidation_price_eur": 1.5831,
       "rationale": "Schwäche-Momentum-SHORT in GraniteShares 2x Long COIN: Klare Abwärtsstruktur (EMA9 1,2327 € unter EMA21 1,2400 €) mit anhaltendem Verkaufsdruck (-2.26 % in 4h, -2.26 % in 24h, +2.36 % in 5d). Der RSI(14) von 38.43 zeigt bärisches Momentum ohne extreme Überverkauftheit – noch Platz nach unten. Einstieg SHORT mit 3x Hebel, Stop-Loss über dem jüngsten Widerstand bei 1,2565 € und Ziel bei 1,1404 € (CRV ≥ 2:1) plus 2,5 % Trailing-Stop. Ein Anstieg über 1,2565 € beendet das bärische Szenario.",
       "indicators_at_entry": {
@@ -229,11 +229,11 @@
       "notional_eur": 7981.05,
       "quantity": 1695.1382694023196,
       "entry_fee_eur": 7.98,
-      "stop_loss_eur": 4.8085,
+      "stop_loss_eur": 4.7165,
       "initial_stop_loss_eur": 4.8671,
       "take_profit_eur": 4.3904,
       "trailing_stop_pct": 2.5,
-      "peak_price_eur": 4.6912,
+      "peak_price_eur": 4.6015,
       "liquidation_price_eur": 6.1207,
       "rationale": "Schwäche-Momentum-SHORT in T-Rex 2x Long MSTR: Klare Abwärtsstruktur (EMA9 4,7400 € unter EMA21 4,7986 €) mit anhaltendem Verkaufsdruck (-4.39 % in 4h, -2.66 % in 24h, +9.87 % in 5d). Der RSI(14) von 39.04 zeigt bärisches Momentum ohne extreme Überverkauftheit – noch Platz nach unten. Einstieg SHORT mit 3x Hebel, Stop-Loss über dem jüngsten Widerstand bei 4,8671 € und Ziel bei 4,3904 € (CRV ≥ 2:1) plus 2,5 % Trailing-Stop. Ein Anstieg über 4,8671 € beendet das bärische Szenario.",
       "indicators_at_entry": {
@@ -1223,6 +1223,6 @@
   },
   "next_trade_id": 25,
   "created_at": "2026-12-27T11:12:30+01:00",
-  "updated_at": "2026-12-29T20:02:04+01:00",
-  "last_auto_cycle_at": "2026-12-29T20:02:04+01:00"
+  "updated_at": "2026-12-29T20:57:21+01:00",
+  "last_auto_cycle_at": "2026-12-29T20:57:21+01:00"
 }
