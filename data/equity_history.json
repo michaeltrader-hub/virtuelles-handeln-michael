@@ -845,5 +845,12 @@
     "cash_eur": 4932.66,
     "invested_margin_eur": 19044.37,
     "unrealized_pnl_eur": 55.07
+  },
+  {
+    "ts": "2026-12-30T03:44:00+01:00",
+    "total_equity_eur": 24039.9,
+    "cash_eur": 4932.66,
+    "invested_margin_eur": 19044.37,
+    "unrealized_pnl_eur": 62.87
   }
 ]
