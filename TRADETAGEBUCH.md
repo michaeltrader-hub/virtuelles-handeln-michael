@@ -1079,3 +1079,40 @@
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 3.774,58 €
 
+### Trade #30 [GESCHLOSSEN — VERLUST] — LONG TQQQ (3x)
+- **Geschlossen am:** 30.12.2026 19:59:40 | **Haltedauer:** 52m 52s
+- **Einstieg → Ausstieg:** 48,7649 € → 48,4820 € (Kursbewegung: -0.58 %)
+- **Brutto G/V:** -58,99 € | **Gebühren gesamt:** 20,28 € (Einstieg: 10,17 €, Ausstieg: 10,11 €)
+- **Netto G/V:** **-79,27 €** (**-2.34 % ROI auf Margin**)
+- **Grund:** Aktiver Strategie-Ausstieg: Momentum-Bruch nach unten (Trend BEARISH, RSI 27.21, 4h -3.96 %)
+- **Fazit / Notiz:** Trendstruktur hat sich deutlich gedreht – Position proaktiv geschlossen, bevor der Stop-Loss getroffen wird.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (-58,99 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (-79,27 €) ist das, was nach Abzug aller Handelsgebühren (20,28 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (-2.34 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 3.389,48 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `TQQQ`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 7.094,96 €
+
+### Trade #32 [ERÖFFNET] — SHORT CONL (4x) | Setup C: Schwäche-SHORT
+- **Zeitpunkt:** 30.12.2026 19:59:40
+- **Basiswert:** GraniteShares 2x Long COIN (`CONL`)
+- **Einstiegskurs (Live):** 1,1361 € | **Margin:** 2.500,00 € | **Hebel:** 4x | **Positionswert:** 10.000,00 €
+- **Stückzahl:** 8802.042074 | **Einstiegsgebühr (0,10 %):** 10,00 €
+- **Stop-Loss:** 1,1711 € (+3.08 % / ca. -12.3 % auf Margin)
+- **Take-Profit:** 1,0660 € (-6.17 % / ca. +24.7 % auf Margin) | **CRV:** 1 : 2.00
+- **Trailing-Stop:** 2.5 % | **Liquidation (Isolated):** 1,3917 €
+- **Indikatoren bei Einstieg:** RSI(14) = 36.45 | Trend = BEARISH (EMA9: 1,1433 € / EMA21: 1,1588 €) | 1h: +0.42 % | 4h: -5.12 % | 24h: -4.92 % | 5d: -7.66 % | ATR(14): 1.71 % | Score: 81.8/100
+- **Begründung:** Schwäche-Momentum-SHORT in GraniteShares 2x Long COIN: Klare Abwärtsstruktur (EMA9 1,1433 € unter EMA21 1,1588 €) mit anhaltendem Verkaufsdruck (-5.12 % in 4h, -4.92 % in 24h, -7.66 % in 5d). Der RSI(14) von 36.45 zeigt bärisches Momentum ohne extreme Überverkauftheit – noch Platz nach unten. Einstieg SHORT mit 4x Hebel, Stop-Loss über dem jüngsten Widerstand bei 1,1711 € und Ziel bei 1,0660 € (CRV ≥ 2:1) plus 2,5 % Trailing-Stop. Ein Anstieg über 1,1711 € beendet das bärische Szenario.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **SHORT:** Du setzt auf **fallende Kurse**. Fällt der Kurs unter 1,1361 €, machst du Gewinn; steigt er darüber, entsteht Verlust.
+  - **Hebel (4x) / Margin / Positionswert:** Du setzt selbst **2.500,00 € Sicherheit (Margin)** ein. Durch den **4x Hebel** bewegst du aber **10.000,00 € Positionswert (Exposure)**. Gewinne und Verluste wirken 4-mal stärker.
+  - **Stop-Loss (1,1711 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (1,0660 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.00):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.00 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.5 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.5 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (1,3917 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (2.500,00 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 36.45:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *gesunder Mittelbereich (weder extrem heiß noch kalt)*.
+  - **EMA9 / EMA21 (BEARISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (1,1433 €) über dem EMA21 (1,1588 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 1.71 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 4.584,96 €
+
