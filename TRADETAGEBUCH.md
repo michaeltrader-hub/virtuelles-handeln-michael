@@ -894,3 +894,40 @@
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 5.541,44 €
 
+### Trade #16 [GESCHLOSSEN — VERLUST] — LONG SOL-EUR (3x)
+- **Geschlossen am:** 30.12.2026 17:37:58 | **Haltedauer:** 38h 0m
+- **Einstieg → Ausstieg:** 56,3300 € → 56,2600 € (Kursbewegung: -0.12 %)
+- **Brutto G/V:** -10,02 € | **Gebühren gesamt:** 16,11 € (Einstieg: 8,06 €, Ausstieg: 8,05 €)
+- **Netto G/V:** **-26,13 €** (**-0.97 % ROI auf Margin**)
+- **Grund:** Aktiver Strategie-Ausstieg: Momentum-Bruch nach unten (Trend BEARISH, RSI 39.82, 4h -1.07 %)
+- **Fazit / Notiz:** Trendstruktur hat sich deutlich gedreht – Position proaktiv geschlossen, bevor der Stop-Loss getroffen wird.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (-10,02 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (-26,13 €) ist das, was nach Abzug aller Handelsgebühren (16,11 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (-0.97 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 2.687,46 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `SOL-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 8.210,83 €
+
+### Trade #27 [ERÖFFNET] — LONG NVDL (3x) | Setup B: Rebound-Scalp
+- **Zeitpunkt:** 30.12.2026 17:37:59
+- **Basiswert:** GraniteShares 2x Long NVDA (`NVDL`)
+- **Einstiegskurs (Live):** 9,9991 € | **Margin:** 2.873,79 € | **Hebel:** 3x | **Positionswert:** 8.621,37 €
+- **Stückzahl:** 862.214599 | **Einstiegsgebühr (0,10 %):** 8,62 €
+- **Stop-Loss:** 9,7991 € (-2.00 % / ca. -6.0 % auf Margin)
+- **Take-Profit:** 10,4491 € (+4.50 % / ca. +13.5 % auf Margin) | **CRV:** 1 : 2.25
+- **Trailing-Stop:** 2.0 % | **Liquidation (Isolated):** 6,9994 €
+- **Indikatoren bei Einstieg:** RSI(14) = 29.13 | Trend = BEARISH (EMA9: 10,0759 € / EMA21: 10,2177 €) | 1h: -0.42 % | 4h: -4.26 % | 24h: -5.65 % | 5d: -1.62 % | ATR(14): 0.94 % | Score: 82.5/100
+- **Begründung:** Kontrazyklischer Rebound-LONG in GraniteShares 2x Long NVDA: Nach einem scharfen Abverkauf (-5.65 % in 24h, -1.62 % in 5d) handelt der Kurs tief im unteren Bereich der 24h-Spanne (8 %) bei stark überverkauftem RSI(14) von 29.13. In Kombination mit hoher Intraday-Volatilität (ATR 0.94 %) bietet das eine klassische Gegenbewegungs-Chance. Aggressive 3x Hebel-Spekulation mit engem Stop-Loss bei 9,7991 € und Erholungsziel bei 10,4491 €. Fällt NVDL weiter unter 9,7991 €, ist die Rebound-These widerlegt und wir steigen sofort aus.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **LONG:** Du setzt auf **steigende Kurse**. Steigt der Kurs über 9,9991 €, machst du Gewinn; fällt er darunter, entsteht Verlust.
+  - **Hebel (3x) / Margin / Positionswert:** Du setzt selbst **2.873,79 € Sicherheit (Margin)** ein. Durch den **3x Hebel** bewegst du aber **8.621,37 € Positionswert (Exposure)**. Gewinne und Verluste wirken 3-mal stärker.
+  - **Stop-Loss (9,7991 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (10,4491 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.25):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.25 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.0 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.0 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (6,9994 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (2.873,79 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 29.13:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *überverkauft (stark abverkauft – Erholung möglich)*.
+  - **EMA9 / EMA21 (BEARISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (10,0759 €) über dem EMA21 (10,2177 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.94 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 5.328,42 €
+
