@@ -100,11 +100,11 @@
       "notional_eur": 8495.4,
       "quantity": 6976.0223353588435,
       "entry_fee_eur": 8.5,
-      "stop_loss_eur": 1.2182,
+      "stop_loss_eur": 1.2102,
       "initial_stop_loss_eur": 1.2565,
       "take_profit_eur": 1.1404,
       "trailing_stop_pct": 2.5,
-      "peak_price_eur": 1.1885,
+      "peak_price_eur": 1.1807,
       "liquidation_price_eur": 1.5831,
       "rationale": "Schwäche-Momentum-SHORT in GraniteShares 2x Long COIN: Klare Abwärtsstruktur (EMA9 1,2327 € unter EMA21 1,2400 €) mit anhaltendem Verkaufsdruck (-2.26 % in 4h, -2.26 % in 24h, +2.36 % in 5d). Der RSI(14) von 38.43 zeigt bärisches Momentum ohne extreme Überverkauftheit – noch Platz nach unten. Einstieg SHORT mit 3x Hebel, Stop-Loss über dem jüngsten Widerstand bei 1,2565 € und Ziel bei 1,1404 € (CRV ≥ 2:1) plus 2,5 % Trailing-Stop. Ein Anstieg über 1,2565 € beendet das bärische Szenario.",
       "indicators_at_entry": {
