@@ -857,3 +857,40 @@
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 6.491,16 €
 
+### Trade #24 [GESCHLOSSEN — VERLUST] — SHORT MSTU (3x)
+- **Geschlossen am:** 30.12.2026 15:59:31 | **Haltedauer:** 21h 44m
+- **Einstieg → Ausstieg:** 4,7082 € → 5,0617 € (Kursbewegung: +7.51 %)
+- **Brutto G/V:** -599,23 € | **Gebühren gesamt:** 16,56 € (Einstieg: 7,98 €, Ausstieg: 8,58 €)
+- **Netto G/V:** **-615,79 €** (**-23.15 % ROI auf Margin**)
+- **Grund:** Trailing-Stop ausgelöst (5,0617 € ≥ 4,7165 €)
+- **Fazit / Notiz:** Stop-Loss hat den Short bei Gegenbewegung konsequent geschlossen.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (-599,23 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (-615,79 €) ist das, was nach Abzug aller Handelsgebühren (16,56 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (-23.15 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 2.660,35 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `MSTU`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 8.543,70 €
+
+### Trade #26 [ERÖFFNET] — LONG UNI7083-EUR (4x) | Setup A: Momentum-Breakout
+- **Zeitpunkt:** 30.12.2026 15:59:32
+- **Basiswert:** Uniswap (UNI) (`UNI7083-EUR`)
+- **Einstiegskurs (Live):** 4,5165 € | **Margin:** 2.990,30 € | **Hebel:** 4x | **Positionswert:** 11.961,20 €
+- **Stückzahl:** 2648.333887 | **Einstiegsgebühr (0,10 %):** 11,96 €
+- **Stop-Loss:** 4,4171 € (-2.20 % / ca. -8.8 % auf Margin)
+- **Take-Profit:** 4,7423 € (+5.00 % / ca. +20.0 % auf Margin) | **CRV:** 1 : 2.27
+- **Trailing-Stop:** 2.5 % | **Liquidation (Isolated):** 3,5003 €
+- **Indikatoren bei Einstieg:** RSI(14) = 72.6 | Trend = BULLISH (EMA9: 4,4758 € / EMA21: 4,4313 €) | 1h: +2.37 % | 4h: +3.34 % | 24h: +3.91 % | 5d: +8.10 % | ATR(14): 0.46 % | Score: 71.4/100
+- **Begründung:** Momentum-Breakout-LONG in Uniswap (UNI): Der Kurzfristtrend ist klar bullisch (EMA9 4,4758 € über EMA21 4,4313 €), bei starkem Aufwärtsdruck (+3.34 % in 4h, +3.91 % in 24h, +8.10 % in 5 Tagen). Der RSI(14) liegt bei 72.6 – damit ist ordentlich Schwung im Markt, ohne schon extrem überkauft zu sein. Wegen des aggressiven Risiko-Profils nutze ich 4x Hebel; der ATR(14)-basierte Stop-Loss liegt bei 4,4171 € und das Take-Profit-Ziel bei 4,7423 € (CRV ≈ 2:1) plus 2,5 % Trailing-Stop zur Gewinnabsicherung. Invalidiert wird das Setup bei klarem Bruch unter 4,4171 €.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **LONG:** Du setzt auf **steigende Kurse**. Steigt der Kurs über 4,5165 €, machst du Gewinn; fällt er darunter, entsteht Verlust.
+  - **Hebel (4x) / Margin / Positionswert:** Du setzt selbst **2.990,30 € Sicherheit (Margin)** ein. Durch den **4x Hebel** bewegst du aber **11.961,20 € Positionswert (Exposure)**. Gewinne und Verluste wirken 4-mal stärker.
+  - **Stop-Loss (4,4171 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (4,7423 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.27):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.27 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.5 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.5 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (3,5003 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (2.990,30 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 72.6:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *überkauft (heißgelaufen – Rücksetzer möglich)*.
+  - **EMA9 / EMA21 (BULLISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (4,4758 €) über dem EMA21 (4,4313 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.46 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 5.541,44 €
+
