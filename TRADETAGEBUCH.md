@@ -820,3 +820,40 @@
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 4.932,66 €
 
+### Trade #9 [GESCHLOSSEN — VERLUST] — SHORT DOT-EUR (3x)
+- **Geschlossen am:** 30.12.2026 06:36:15 | **Haltedauer:** 54h 22m
+- **Einstieg → Ausstieg:** 0,49570 € → 0,50080 € (Kursbewegung: +1.03 %)
+- **Brutto G/V:** -161,98 € | **Gebühren gesamt:** 31,65 € (Einstieg: 15,74 €, Ausstieg: 15,91 €)
+- **Netto G/V:** **-193,63 €** (**-3.69 % ROI auf Margin**)
+- **Grund:** Trailing-Stop ausgelöst (0,50080 € ≥ 0,49056 €)
+- **Fazit / Notiz:** Stop-Loss hat den Short bei Gegenbewegung konsequent geschlossen.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (-161,98 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (-193,63 €) ist das, was nach Abzug aller Handelsgebühren (31,65 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (-3.69 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 5.247,79 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `DOT-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 10.002,56 €
+
+### Trade #25 [ERÖFFNET] — LONG LINK-EUR (3x) | Setup A: Momentum-Breakout
+- **Zeitpunkt:** 30.12.2026 06:36:16
+- **Basiswert:** Chainlink (LINK) (`LINK-EUR`)
+- **Einstiegskurs (Live):** 7,0580 € | **Margin:** 3.500,90 € | **Hebel:** 3x | **Positionswert:** 10.502,70 €
+- **Stückzahl:** 1488.056107 | **Einstiegsgebühr (0,10 %):** 10,50 €
+- **Stop-Loss:** 6,9027 € (-2.20 % / ca. -6.6 % auf Margin)
+- **Take-Profit:** 7,4109 € (+5.00 % / ca. +15.0 % auf Margin) | **CRV:** 1 : 2.27
+- **Trailing-Stop:** 2.5 % | **Liquidation (Isolated):** 4,9406 €
+- **Indikatoren bei Einstieg:** RSI(14) = 70.15 | Trend = BULLISH (EMA9: 7,0051 € / EMA21: 6,9827 €) | 1h: +1.83 % | 4h: +1.12 % | 24h: -2.28 % | 5d: -4.71 % | ATR(14): 0.26 % | Score: 38.9/100
+- **Begründung:** Momentum-Breakout-LONG in Chainlink (LINK): Der Kurzfristtrend ist klar bullisch (EMA9 7,0051 € über EMA21 6,9827 €), bei starkem Aufwärtsdruck (+1.12 % in 4h, -2.28 % in 24h, -4.71 % in 5 Tagen). Der RSI(14) liegt bei 70.15 – damit ist ordentlich Schwung im Markt, ohne schon extrem überkauft zu sein. Wegen des aggressiven Risiko-Profils nutze ich 3x Hebel; der ATR(14)-basierte Stop-Loss liegt bei 6,9027 € und das Take-Profit-Ziel bei 7,4109 € (CRV ≈ 2:1) plus 2,5 % Trailing-Stop zur Gewinnabsicherung. Invalidiert wird das Setup bei klarem Bruch unter 6,9027 €.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **LONG:** Du setzt auf **steigende Kurse**. Steigt der Kurs über 7,0580 €, machst du Gewinn; fällt er darunter, entsteht Verlust.
+  - **Hebel (3x) / Margin / Positionswert:** Du setzt selbst **3.500,90 € Sicherheit (Margin)** ein. Durch den **3x Hebel** bewegst du aber **10.502,70 € Positionswert (Exposure)**. Gewinne und Verluste wirken 3-mal stärker.
+  - **Stop-Loss (6,9027 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (7,4109 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.27):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.27 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.5 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.5 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (4,9406 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (3.500,90 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 70.15:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *überkauft (heißgelaufen – Rücksetzer möglich)*.
+  - **EMA9 / EMA21 (BULLISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (7,0051 €) über dem EMA21 (6,9827 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.26 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 6.491,16 €
+
