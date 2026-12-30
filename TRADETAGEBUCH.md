@@ -931,3 +931,90 @@
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 5.328,42 €
 
+### Trade #22 [GESCHLOSSEN — GEWINN] — SHORT CONL (3x)
+- **Geschlossen am:** 30.12.2026 18:26:07 | **Haltedauer:** 26h 5m
+- **Einstieg → Ausstieg:** 1,2178 € → 1,1319 € (Kursbewegung: -7.05 %)
+- **Brutto G/V:** 599,24 € | **Gebühren gesamt:** 16,40 € (Einstieg: 8,50 €, Ausstieg: 7,90 €)
+- **Netto G/V:** **582,84 €** (**+20.58 % ROI auf Margin**)
+- **Grund:** Take-Profit erreicht (1,1319 € ≤ 1,1404 €)
+- **Fazit / Notiz:** Abwärtsziel der Short-Position sauber erreicht – Gewinn realisiert.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (599,24 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (582,84 €) ist das, was nach Abzug aller Handelsgebühren (16,40 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (+20.58 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 2.831,80 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `CONL`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 8.751,56 €
+
+### Trade #25 [GESCHLOSSEN — VERLUST] — LONG LINK-EUR (3x)
+- **Geschlossen am:** 30.12.2026 18:26:08 | **Haltedauer:** 11h 49m
+- **Einstieg → Ausstieg:** 7,0580 € → 6,9943 € (Kursbewegung: -0.90 %)
+- **Brutto G/V:** -94,79 € | **Gebühren gesamt:** 20,91 € (Einstieg: 10,50 €, Ausstieg: 10,41 €)
+- **Netto G/V:** **-115,70 €** (**-3.30 % ROI auf Margin**)
+- **Grund:** Aktiver Strategie-Ausstieg: Momentum-Bruch nach unten (Trend BEARISH, RSI 38.35, 4h -1.44 %)
+- **Fazit / Notiz:** Trendstruktur hat sich deutlich gedreht – Position proaktiv geschlossen, bevor der Stop-Loss getroffen wird.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (-94,79 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (-115,70 €) ist das, was nach Abzug aller Handelsgebühren (20,91 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (-3.30 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 3.500,90 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `LINK-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 12.147,26 €
+
+### Trade #27 [GESCHLOSSEN — VERLUST] — LONG NVDL (3x)
+- **Geschlossen am:** 30.12.2026 18:26:08 | **Haltedauer:** 48m 9s
+- **Einstieg → Ausstieg:** 9,9991 € → 9,9792 € (Kursbewegung: -0.20 %)
+- **Brutto G/V:** -17,16 € | **Gebühren gesamt:** 17,22 € (Einstieg: 8,62 €, Ausstieg: 8,60 €)
+- **Netto G/V:** **-34,38 €** (**-1.20 % ROI auf Margin**)
+- **Grund:** Aktiver Strategie-Ausstieg: Momentum-Bruch nach unten (Trend BEARISH, RSI 29.71, 4h -4.49 %)
+- **Fazit / Notiz:** Trendstruktur hat sich deutlich gedreht – Position proaktiv geschlossen, bevor der Stop-Loss getroffen wird.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (-17,16 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (-34,38 €) ist das, was nach Abzug aller Handelsgebühren (17,22 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (-1.20 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 2.873,79 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `NVDL`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 14.995,29 €
+
+### Trade #28 [ERÖFFNET] — SHORT SOXL (4x) | Setup C: Schwäche-SHORT
+- **Zeitpunkt:** 30.12.2026 18:26:08
+- **Basiswert:** Direxion Daily Semi Bull (3x) (`SOXL`)
+- **Einstiegskurs (Live):** 33,9200 € | **Margin:** 5.248,35 € | **Hebel:** 4x | **Positionswert:** 20.993,40 €
+- **Stückzahl:** 618.909198 | **Einstiegsgebühr (0,10 %):** 20,99 €
+- **Stop-Loss:** 34,7090 € (+2.33 % / ca. -9.3 % auf Margin)
+- **Take-Profit:** 32,2410 € (-4.95 % / ca. +19.8 % auf Margin) | **CRV:** 1 : 2.13
+- **Trailing-Stop:** 2.5 % | **Liquidation (Isolated):** 41,5520 €
+- **Indikatoren bei Einstieg:** RSI(14) = 35.22 | Trend = BEARISH (EMA9: 34,0344 € / EMA21: 34,4337 €) | 1h: +0.26 % | 4h: -3.22 % | 24h: -4.09 % | 5d: -5.62 % | ATR(14): 1.27 % | Score: 74.1/100
+- **Begründung:** Schwäche-Momentum-SHORT in Direxion Daily Semi Bull (3x): Klare Abwärtsstruktur (EMA9 34,0380 € unter EMA21 34,4353 €) mit anhaltendem Verkaufsdruck (-3.17 % in 4h, -4.04 % in 24h, -5.57 % in 5d). Der RSI(14) von 35.48 zeigt bärisches Momentum ohne extreme Überverkauftheit – noch Platz nach unten. Einstieg SHORT mit 4x Hebel, Stop-Loss über dem jüngsten Widerstand bei 34,7090 € und Ziel bei 32,2410 € (CRV ≥ 2:1) plus 2,5 % Trailing-Stop. Ein Anstieg über 34,7090 € beendet das bärische Szenario.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **SHORT:** Du setzt auf **fallende Kurse**. Fällt der Kurs unter 33,9200 €, machst du Gewinn; steigt er darüber, entsteht Verlust.
+  - **Hebel (4x) / Margin / Positionswert:** Du setzt selbst **5.248,35 € Sicherheit (Margin)** ein. Durch den **4x Hebel** bewegst du aber **20.993,40 € Positionswert (Exposure)**. Gewinne und Verluste wirken 4-mal stärker.
+  - **Stop-Loss (34,7090 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (32,2410 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.13):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.13 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.5 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.5 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (41,5520 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (5.248,35 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 35.22:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *gesunder Mittelbereich (weder extrem heiß noch kalt)*.
+  - **EMA9 / EMA21 (BEARISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (34,0344 €) über dem EMA21 (34,4337 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 1.27 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 9.725,95 €
+
+### Trade #29 [ERÖFFNET] — LONG COIN (3x) | Setup B: Rebound-Scalp
+- **Zeitpunkt:** 30.12.2026 18:26:08
+- **Basiswert:** Coinbase Global (`COIN`)
+- **Einstiegskurs (Live):** 88,2381 € | **Margin:** 3.404,08 € | **Hebel:** 3x | **Positionswert:** 10.212,24 €
+- **Stückzahl:** 115.735040 | **Einstiegsgebühr (0,10 %):** 10,21 €
+- **Stop-Loss:** 86,4733 € (-2.00 % / ca. -6.0 % auf Margin)
+- **Take-Profit:** 92,2088 € (+4.50 % / ca. +13.5 % auf Margin) | **CRV:** 1 : 2.25
+- **Trailing-Stop:** 2.0 % | **Liquidation (Isolated):** 61,7667 €
+- **Indikatoren bei Einstieg:** RSI(14) = 30.58 | Trend = BEARISH (EMA9: 88,8976 € / EMA21: 89,5720 €) | 1h: -1.27 % | 4h: -2.96 % | 24h: -3.20 % | 5d: -3.68 % | ATR(14): 0.74 % | Score: 64.4/100
+- **Begründung:** Kontrazyklischer Rebound-LONG in Coinbase Global: Nach einem scharfen Abverkauf (-3.20 % in 24h, -3.68 % in 5d) handelt der Kurs tief im unteren Bereich der 24h-Spanne (-0 %) bei stark überverkauftem RSI(14) von 30.58. In Kombination mit hoher Intraday-Volatilität (ATR 0.74 %) bietet das eine klassische Gegenbewegungs-Chance. Aggressive 3x Hebel-Spekulation mit engem Stop-Loss bei 86,4733 € und Erholungsziel bei 92,2088 €. Fällt COIN weiter unter 86,4733 €, ist die Rebound-These widerlegt und wir steigen sofort aus.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **LONG:** Du setzt auf **steigende Kurse**. Steigt der Kurs über 88,2381 €, machst du Gewinn; fällt er darunter, entsteht Verlust.
+  - **Hebel (3x) / Margin / Positionswert:** Du setzt selbst **3.404,08 € Sicherheit (Margin)** ein. Durch den **3x Hebel** bewegst du aber **10.212,24 € Positionswert (Exposure)**. Gewinne und Verluste wirken 3-mal stärker.
+  - **Stop-Loss (86,4733 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (92,2088 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.25):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.25 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.0 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.0 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (61,7667 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (3.404,08 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 30.58:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *gesunder Mittelbereich (weder extrem heiß noch kalt)*.
+  - **EMA9 / EMA21 (BEARISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (88,8976 €) über dem EMA21 (89,5720 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.74 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 6.311,66 €
+
