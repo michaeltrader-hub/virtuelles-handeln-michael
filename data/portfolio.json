@@ -147,11 +147,11 @@
       "notional_eur": 20993.4,
       "quantity": 618.9091981132076,
       "entry_fee_eur": 20.99,
-      "stop_loss_eur": 34.1683,
+      "stop_loss_eur": 33.8541,
       "initial_stop_loss_eur": 34.709,
       "take_profit_eur": 32.241,
       "trailing_stop_pct": 2.5,
-      "peak_price_eur": 33.3349,
+      "peak_price_eur": 33.0284,
       "liquidation_price_eur": 41.552,
       "rationale": "Schwäche-Momentum-SHORT in Direxion Daily Semi Bull (3x): Klare Abwärtsstruktur (EMA9 34,0380 € unter EMA21 34,4353 €) mit anhaltendem Verkaufsdruck (-3.17 % in 4h, -4.04 % in 24h, -5.57 % in 5d). Der RSI(14) von 35.48 zeigt bärisches Momentum ohne extreme Überverkauftheit – noch Platz nach unten. Einstieg SHORT mit 4x Hebel, Stop-Loss über dem jüngsten Widerstand bei 34,7090 € und Ziel bei 32,2410 € (CRV ≥ 2:1) plus 2,5 % Trailing-Stop. Ein Anstieg über 34,7090 € beendet das bärische Szenario.",
       "indicators_at_entry": {
@@ -188,11 +188,11 @@
       "notional_eur": 10000.0,
       "quantity": 264.34396436643357,
       "entry_fee_eur": 10.0,
-      "stop_loss_eur": 37.0832,
+      "stop_loss_eur": 37.2418,
       "initial_stop_loss_eur": 36.9973,
       "take_profit_eur": 39.721,
       "trailing_stop_pct": 2.5,
-      "peak_price_eur": 38.0341,
+      "peak_price_eur": 38.1967,
       "liquidation_price_eur": 29.3179,
       "rationale": "Momentum-Breakout-LONG in ProShares UltraPro Short QQQ (-3x): Der Kurzfristtrend ist klar bullisch (EMA9 37,6253 € über EMA21 37,3565 €), bei starkem Aufwärtsdruck (+2.43 % in 4h, +2.86 % in 24h, +1.72 % in 5 Tagen). Der RSI(14) liegt bei 73.94 – damit ist ordentlich Schwung im Markt, ohne schon extrem überkauft zu sein. Wegen des aggressiven Risiko-Profils nutze ich 4x Hebel; der ATR(14)-basierte Stop-Loss liegt bei 36,9973 € und das Take-Profit-Ziel bei 39,7210 € (CRV ≈ 2:1) plus 2,5 % Trailing-Stop zur Gewinnabsicherung. Invalidiert wird das Setup bei klarem Bruch unter 36,9973 €.",
       "indicators_at_entry": {
@@ -229,11 +229,11 @@
       "notional_eur": 10000.0,
       "quantity": 8802.042073761111,
       "entry_fee_eur": 10.0,
-      "stop_loss_eur": 1.1711,
+      "stop_loss_eur": 1.1562,
       "initial_stop_loss_eur": 1.1711,
       "take_profit_eur": 1.066,
       "trailing_stop_pct": 2.5,
-      "peak_price_eur": 1.1361,
+      "peak_price_eur": 1.128,
       "liquidation_price_eur": 1.3917,
       "rationale": "Schwäche-Momentum-SHORT in GraniteShares 2x Long COIN: Klare Abwärtsstruktur (EMA9 1,1433 € unter EMA21 1,1588 €) mit anhaltendem Verkaufsdruck (-5.12 % in 4h, -4.92 % in 24h, -7.66 % in 5d). Der RSI(14) von 36.45 zeigt bärisches Momentum ohne extreme Überverkauftheit – noch Platz nach unten. Einstieg SHORT mit 4x Hebel, Stop-Loss über dem jüngsten Widerstand bei 1,1711 € und Ziel bei 1,0660 € (CRV ≥ 2:1) plus 2,5 % Trailing-Stop. Ein Anstieg über 1,1711 € beendet das bärische Szenario.",
       "indicators_at_entry": {
@@ -1654,6 +1654,6 @@
   },
   "next_trade_id": 33,
   "created_at": "2026-12-27T11:12:30+01:00",
-  "updated_at": "2026-12-30T19:59:40+01:00",
-  "last_auto_cycle_at": "2026-12-30T19:59:40+01:00"
+  "updated_at": "2026-12-30T20:49:20+01:00",
+  "last_auto_cycle_at": "2026-12-30T20:49:20+01:00"
 }
