@@ -1018,3 +1018,64 @@
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 6.311,66 €
 
+### Trade #29 [GESCHLOSSEN — VERLUST] — LONG COIN (3x)
+- **Geschlossen am:** 30.12.2026 19:06:48 | **Haltedauer:** 40m 40s
+- **Einstieg → Ausstieg:** 88,2381 € → 88,0539 € (Kursbewegung: -0.21 %)
+- **Brutto G/V:** -21,32 € | **Gebühren gesamt:** 20,40 € (Einstieg: 10,21 €, Ausstieg: 10,19 €)
+- **Netto G/V:** **-41,72 €** (**-1.23 % ROI auf Margin**)
+- **Grund:** Aktiver Strategie-Ausstieg: Momentum-Bruch nach unten (Trend BEARISH, RSI 29.73, 4h -3.12 %)
+- **Fazit / Notiz:** Trendstruktur hat sich deutlich gedreht – Position proaktiv geschlossen, bevor der Stop-Loss getroffen wird.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (-21,32 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (-41,72 €) ist das, was nach Abzug aller Handelsgebühren (20,40 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (-1.23 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 3.404,08 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `COIN`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 9.684,23 €
+
+### Trade #30 [ERÖFFNET] — LONG TQQQ (3x) | Setup B: Rebound-Scalp
+- **Zeitpunkt:** 30.12.2026 19:06:48
+- **Basiswert:** ProShares UltraPro QQQ (3x) (`TQQQ`)
+- **Einstiegskurs (Live):** 48,7649 € | **Margin:** 3.389,48 € | **Hebel:** 3x | **Positionswert:** 10.168,44 €
+- **Stückzahl:** 208.519652 | **Einstiegsgebühr (0,10 %):** 10,17 €
+- **Stop-Loss:** 47,7896 € (-2.00 % / ca. -6.0 % auf Margin)
+- **Take-Profit:** 50,9593 € (+4.50 % / ca. +13.5 % auf Margin) | **CRV:** 1 : 2.25
+- **Trailing-Stop:** 2.0 % | **Liquidation (Isolated):** 34,1354 €
+- **Indikatoren bei Einstieg:** RSI(14) = 26.42 | Trend = BEARISH (EMA9: 49,0375 € / EMA21: 49,4027 €) | 1h: -0.87 % | 4h: -2.42 % | 24h: -2.85 % | 5d: -1.79 % | ATR(14): 0.58 % | Score: 58.1/100
+- **Begründung:** Kontrazyklischer Rebound-LONG in ProShares UltraPro QQQ (3x): Nach einem scharfen Abverkauf (-2.85 % in 24h, -1.79 % in 5d) handelt der Kurs tief im unteren Bereich der 24h-Spanne (7 %) bei stark überverkauftem RSI(14) von 26.42. In Kombination mit hoher Intraday-Volatilität (ATR 0.58 %) bietet das eine klassische Gegenbewegungs-Chance. Aggressive 3x Hebel-Spekulation mit engem Stop-Loss bei 47,7896 € und Erholungsziel bei 50,9593 €. Fällt TQQQ weiter unter 47,7896 €, ist die Rebound-These widerlegt und wir steigen sofort aus.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **LONG:** Du setzt auf **steigende Kurse**. Steigt der Kurs über 48,7649 €, machst du Gewinn; fällt er darunter, entsteht Verlust.
+  - **Hebel (3x) / Margin / Positionswert:** Du setzt selbst **3.389,48 € Sicherheit (Margin)** ein. Durch den **3x Hebel** bewegst du aber **10.168,44 € Positionswert (Exposure)**. Gewinne und Verluste wirken 3-mal stärker.
+  - **Stop-Loss (47,7896 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (50,9593 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.25):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.25 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.0 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.0 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (34,1354 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (3.389,48 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 26.42:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *überverkauft (stark abverkauft – Erholung möglich)*.
+  - **EMA9 / EMA21 (BEARISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (49,0375 €) über dem EMA21 (49,4027 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.58 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 6.284,58 €
+
+### Trade #31 [ERÖFFNET] — LONG SQQQ (4x) | Setup A: Momentum-Breakout
+- **Zeitpunkt:** 30.12.2026 19:06:48
+- **Basiswert:** ProShares UltraPro Short QQQ (-3x) (`SQQQ`)
+- **Einstiegskurs (Live):** 37,8295 € | **Margin:** 2.500,00 € | **Hebel:** 4x | **Positionswert:** 10.000,00 €
+- **Stückzahl:** 264.343964 | **Einstiegsgebühr (0,10 %):** 10,00 €
+- **Stop-Loss:** 36,9973 € (-2.20 % / ca. -8.8 % auf Margin)
+- **Take-Profit:** 39,7210 € (+5.00 % / ca. +20.0 % auf Margin) | **CRV:** 1 : 2.27
+- **Trailing-Stop:** 2.5 % | **Liquidation (Isolated):** 29,3179 €
+- **Indikatoren bei Einstieg:** RSI(14) = 73.94 | Trend = BULLISH (EMA9: 37,6253 € / EMA21: 37,3565 €) | 1h: +0.83 % | 4h: +2.43 % | 24h: +2.86 % | 5d: +1.72 % | ATR(14): 0.55 % | Score: 57.6/100
+- **Begründung:** Momentum-Breakout-LONG in ProShares UltraPro Short QQQ (-3x): Der Kurzfristtrend ist klar bullisch (EMA9 37,6253 € über EMA21 37,3565 €), bei starkem Aufwärtsdruck (+2.43 % in 4h, +2.86 % in 24h, +1.72 % in 5 Tagen). Der RSI(14) liegt bei 73.94 – damit ist ordentlich Schwung im Markt, ohne schon extrem überkauft zu sein. Wegen des aggressiven Risiko-Profils nutze ich 4x Hebel; der ATR(14)-basierte Stop-Loss liegt bei 36,9973 € und das Take-Profit-Ziel bei 39,7210 € (CRV ≈ 2:1) plus 2,5 % Trailing-Stop zur Gewinnabsicherung. Invalidiert wird das Setup bei klarem Bruch unter 36,9973 €.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **LONG:** Du setzt auf **steigende Kurse**. Steigt der Kurs über 37,8295 €, machst du Gewinn; fällt er darunter, entsteht Verlust.
+  - **Hebel (4x) / Margin / Positionswert:** Du setzt selbst **2.500,00 € Sicherheit (Margin)** ein. Durch den **4x Hebel** bewegst du aber **10.000,00 € Positionswert (Exposure)**. Gewinne und Verluste wirken 4-mal stärker.
+  - **Stop-Loss (36,9973 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (39,7210 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.27):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.27 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.5 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.5 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (29,3179 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (2.500,00 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 73.94:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *überkauft (heißgelaufen – Rücksetzer möglich)*.
+  - **EMA9 / EMA21 (BULLISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (37,6253 €) über dem EMA21 (37,3565 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.55 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 3.774,58 €
+
