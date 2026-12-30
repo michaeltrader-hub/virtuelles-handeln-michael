@@ -18,11 +18,11 @@
       "notional_eur": 8062.38,
       "quantity": 143.12764068879815,
       "entry_fee_eur": 8.06,
-      "stop_loss_eur": 55.1265,
+      "stop_loss_eur": 55.1362,
       "initial_stop_loss_eur": 55.0907,
       "take_profit_eur": 59.1465,
       "trailing_stop_pct": 2.5,
-      "peak_price_eur": 56.54,
+      "peak_price_eur": 56.55,
       "liquidation_price_eur": 39.431,
       "rationale": "Momentum-Breakout-LONG in Solana (SOL): Der Kurzfristtrend ist klar bullisch (EMA9 56,1863 € über EMA21 56,0181 €), bei starkem Aufwärtsdruck (+1.11 % in 4h, +1.61 % in 24h, -1.21 % in 5 Tagen). Der RSI(14) liegt bei 62.13 – damit ist ordentlich Schwung im Markt, ohne schon extrem überkauft zu sein. Wegen des aggressiven Risiko-Profils nutze ich 3x Hebel; der ATR(14)-basierte Stop-Loss liegt bei 55,0907 € und das Take-Profit-Ziel bei 59,1465 € (CRV ≈ 2:1) plus 2,5 % Trailing-Stop zur Gewinnabsicherung. Invalidiert wird das Setup bei klarem Bruch unter 55,0907 €.",
       "indicators_at_entry": {
