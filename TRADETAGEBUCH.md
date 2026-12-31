@@ -1470,3 +1470,40 @@ Basierend auf der Auswertung der ersten **29 geschlossenen Trades** wurde die St
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 2.237,99 €
 
+### Trade #39 [GESCHLOSSEN — VERLUST] — SHORT NVDL (1.5x)
+- **Geschlossen am:** 31.12.2026 21:20:19 | **Haltedauer:** 3h 39m
+- **Einstieg → Ausstieg:** 9,7206 € → 9,7316 € (Kursbewegung: +0.11 %)
+- **Brutto G/V:** -6,68 € | **Gebühren gesamt:** 11,82 € (Einstieg: 5,91 €, Ausstieg: 5,91 €)
+- **Netto G/V:** **-18,50 €** (**-0.47 % ROI auf Margin**)
+- **Grund:** Break-Even-Stop ausgelöst (9,7316 € ≥ 9,6914 €)
+- **Fazit / Notiz:** Break-Even-Schutz hat die Short-Position nach vorherigem Plus ohne Verlust (inkl. Gebührenpuffer) geschlossen.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (-6,68 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (-18,50 €) ist das, was nach Abzug aller Handelsgebühren (11,82 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (-0.47 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 3.937,60 €) gewonnen oder verloren hast.
+  - **Cooldown (180 Min):** Kurze Sperrzeit für `NVDL`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 6.163,00 €
+
+### Trade #42 [ERÖFFNET] — LONG TSLA (3x) | Setup A: Momentum-Breakout
+- **Zeitpunkt:** 31.12.2026 21:20:20
+- **Basiswert:** Tesla Inc. (`TSLA`)
+- **Einstiegskurs (Live):** 370,83 € | **Margin:** 2.500,00 € | **Hebel:** 3x | **Positionswert:** 7.500,00 €
+- **Stückzahl:** 20.224901 | **Einstiegsgebühr (0,10 %):** 7,50 €
+- **Stop-Loss:** 363,41 € (-2.00 % / ca. -6.0 % auf Margin)
+- **Take-Profit:** 383,44 € (+3.40 % / ca. +10.2 % auf Margin) | **CRV:** 1 : 1.70
+- **Trailing-Stop:** 1.0 % | **Liquidation (Isolated):** 259,58 €
+- **Indikatoren bei Einstieg:** RSI(14) = 66.39 | Trend = BULLISH (EMA9: 368,94 € / EMA21: 367,65 €) | 1h: +0.96 % | 4h: +1.83 % | 24h: +1.34 % | 5d: -0.84 % | ATR(14): 0.42 % | Score: 40.6/100
+- **Begründung:** Momentum-Breakout-LONG v2.0 in Tesla Inc.: Der Kurzfristtrend ist klar bullisch (EMA9 368,94 € über EMA21 367,65 €), bei stabilem Aufwärtsdruck (+1.83 % in 4h, +1.34 % in 24h, -0.84 % in 5 Tagen). Der RSI(14) liegt bei 66.39 – gesunder Schwung ohne Überhitzung. Hebel: 3x. Stop-Loss bei 363,41 €, realistisches Take-Profit-Ziel bei 383,44 € (+3,4 %). Ab +1,3 % springt der Stopp auf Break-Even (+0,3 % Gebührenpuffer), ab +2,0 % zieht er eng mit 0,9 % Abstand nach.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **LONG:** Du setzt auf **steigende Kurse**. Steigt der Kurs über 370,83 €, machst du Gewinn; fällt er darunter, entsteht Verlust.
+  - **Hebel (3x) / Margin / Positionswert:** Du setzt selbst **2.500,00 € Sicherheit (Margin)** ein. Durch den **3x Hebel** bewegst du aber **7.500,00 € Positionswert (Exposure)**. Gewinne und Verluste wirken 3-mal stärker.
+  - **Stop-Loss (363,41 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (383,44 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 1.70):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **1.70 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (1.0 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 1.0 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (259,58 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (2.500,00 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 66.39:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *gesunder Mittelbereich (weder extrem heiß noch kalt)*.
+  - **EMA9 / EMA21 (BULLISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (368,94 €) über dem EMA21 (367,65 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.42 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 3.655,50 €
+
