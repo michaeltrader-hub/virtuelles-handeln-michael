@@ -1153,3 +1153,40 @@
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 5.307,38 €
 
+### Trade #33 [GESCHLOSSEN — GEWINN] — SHORT BTC-EUR (3x)
+- **Geschlossen am:** 31.12.2026 03:06:52 | **Haltedauer:** 59m 10s
+- **Einstieg → Ausstieg:** 48.526,67 € → 47.900,85 € (Kursbewegung: -1.29 %)
+- **Brutto G/V:** 110,75 € | **Gebühren gesamt:** 17,07 € (Einstieg: 8,59 €, Ausstieg: 8,48 €)
+- **Netto G/V:** **93,68 €** (**+3.27 % ROI auf Margin**)
+- **Grund:** Aktiver Strategie-Ausstieg: Momentum-Bruch nach oben (Trend BULLISH, RSI 65.89, 4h +2.13 %)
+- **Fazit / Notiz:** Trendstruktur hat sich deutlich gedreht – Position proaktiv geschlossen, bevor der Stop-Loss getroffen wird.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (110,75 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (93,68 €) ist das, was nach Abzug aller Handelsgebühren (17,07 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (+3.27 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 2.862,45 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `BTC-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 8.272,10 €
+
+### Trade #34 [ERÖFFNET] — LONG LINK-EUR (5x) | Setup A: Momentum-Breakout
+- **Zeitpunkt:** 31.12.2026 03:06:52
+- **Basiswert:** Chainlink (LINK) (`LINK-EUR`)
+- **Einstiegskurs (Live):** 7,3763 € | **Margin:** 2.895,24 € | **Hebel:** 5x | **Positionswert:** 14.476,20 €
+- **Stückzahl:** 1962.528639 | **Einstiegsgebühr (0,10 %):** 14,48 €
+- **Stop-Loss:** 7,2140 € (-2.20 % / ca. -11.0 % auf Margin)
+- **Take-Profit:** 7,7451 € (+5.00 % / ca. +25.0 % auf Margin) | **CRV:** 1 : 2.27
+- **Trailing-Stop:** 2.5 % | **Liquidation (Isolated):** 6,0486 €
+- **Indikatoren bei Einstieg:** RSI(14) = 67.18 | Trend = BULLISH (EMA9: 7,3462 € / EMA21: 7,2437 €) | 1h: -1.04 % | 4h: +3.16 % | 24h: +5.68 % | 5d: +1.03 % | ATR(14): 0.56 % | Score: 79.5/100
+- **Begründung:** Momentum-Breakout-LONG in Chainlink (LINK): Der Kurzfristtrend ist klar bullisch (EMA9 7,3462 € über EMA21 7,2437 €), bei starkem Aufwärtsdruck (+3.16 % in 4h, +5.68 % in 24h, +1.03 % in 5 Tagen). Der RSI(14) liegt bei 67.18 – damit ist ordentlich Schwung im Markt, ohne schon extrem überkauft zu sein. Wegen des aggressiven Risiko-Profils nutze ich 5x Hebel; der ATR(14)-basierte Stop-Loss liegt bei 7,2140 € und das Take-Profit-Ziel bei 7,7451 € (CRV ≈ 2:1) plus 2,5 % Trailing-Stop zur Gewinnabsicherung. Invalidiert wird das Setup bei klarem Bruch unter 7,2140 €.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **LONG:** Du setzt auf **steigende Kurse**. Steigt der Kurs über 7,3763 €, machst du Gewinn; fällt er darunter, entsteht Verlust.
+  - **Hebel (5x) / Margin / Positionswert:** Du setzt selbst **2.895,24 € Sicherheit (Margin)** ein. Durch den **5x Hebel** bewegst du aber **14.476,20 € Positionswert (Exposure)**. Gewinne und Verluste wirken 5-mal stärker.
+  - **Stop-Loss (7,2140 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (7,7451 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.27):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.27 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.5 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.5 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (6,0486 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (2.895,24 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 67.18:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *gesunder Mittelbereich (weder extrem heiß noch kalt)*.
+  - **EMA9 / EMA21 (BULLISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (7,3462 €) über dem EMA21 (7,2437 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.56 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 5.362,38 €
+
