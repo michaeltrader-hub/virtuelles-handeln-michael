@@ -227,7 +227,7 @@
       "initial_stop_loss_eur": 38.1381,
       "take_profit_eur": 40.3219,
       "trailing_stop_pct": 1.0,
-      "peak_price_eur": 39.275,
+      "peak_price_eur": 39.425,
       "liquidation_price_eur": 30.2219,
       "rationale": "Momentum-Breakout-LONG in Litecoin (LTC): Der Kurzfristtrend ist klar bullisch (EMA9 39,1326 € über EMA21 39,0584 €), bei starkem Aufwärtsdruck (+-0.40 % in 4h, +4.26 % in 24h, -0.96 % in 5 Tagen). Der RSI(14) liegt bei 50.77 – damit ist ordentlich Schwung im Markt, ohne schon extrem überkauft zu sein. Wegen des aggressiven Risiko-Profils nutze ich 4x Hebel; der ATR(14)-basierte Stop-Loss liegt bei 38,1381 € und das Take-Profit-Ziel bei 40,9458 € (CRV ≈ 2:1) plus 2,5 % Trailing-Stop zur Gewinnabsicherung. Invalidiert wird das Setup bei klarem Bruch unter 38,1381 €.",
       "indicators_at_entry": {
