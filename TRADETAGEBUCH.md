@@ -1227,3 +1227,24 @@
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 5.178,13 €
 
+---
+
+## Algorithmus-Upgrade auf v2.0 (31.12.2026 14:06:29)
+
+Basierend auf der Auswertung der ersten **29 geschlossenen Trades** wurde die Strategie gezielt verbessert:
+1. **Schnellere Gewinnmitnahme:** Take-Profit von ±5,0–6,4 % auf realistische **±3,2–3,4 %** verkürzt (viele Coins drehten bisher bei +2,8 % bis +3,6 % wieder um).
+2. **Automatischer Break-Even-Stopp (ab +1,3 % Gewinn):** Der Stop-Loss springt automatisch auf **Einstieg +0,3 %** (Gebührenpuffer), sodass Gewinner nicht mehr zu Verlusttrades werden.
+3. **Gestufter enger Trailing-Stop:** Ab **+2,0 %** Gewinn eng mit **0,9 % Abstand** nachziehen; ab **+3,0 %** super-eng mit **0,65 % Abstand**.
+4. **Weniger Gebühren & Overtrading:** Vorzeitige Momentum-Brüche erst bei echtem Gewinn (≥ +1,5 %) oder nach mind. **3 Stunden** Haltedauer & Extrembruch; **Cooldown** pro Wert von 60 Min. auf **180 Min.** erhöht.
+5. **ETF-Hebelschutz:** Bereits gehebelte US-ETFs (`TQQQ`, `SOXL`, `MSTU`, `CONL`, `NVDL`, …) erhalten maximal **1,5x** Zusatzhebel statt bis zu 5x.
+
+**Anpassung der 6 aktuell offenen Positionen:**
+- #21 LONG  RHM.DE      | SL: 847.05 -> 847.05 (unverändert) | TP: 909.4 -> 895.55 | Trail: 2.5% -> 1.0%
+- #23 LONG  PLTR        | SL: 197.14 -> 200.37 (Trailing-Stop (Stufe 2)) | TP: 206.4 -> 203.25 | Trail: 2.5% -> 1.0%
+- #28 SHORT SOXL        | SL: 33.8541 -> 33.3257 (Trailing-Stop (Stufe 2)) | TP: 32.241 -> 32.7667 | Trail: 2.5% -> 1.0%
+- #31 LONG  SQQQ        | SL: 37.2418 -> 37.2418 (unverändert) | TP: 39.721 -> 39.1157 | Trail: 2.5% -> 1.0%
+- #32 SHORT CONL        | SL: 1.1555 -> 1.1555 (unverändert) | TP: 1.066 -> 1.0975 | Trail: 2.5% -> 1.0%
+- #35 LONG  LTC-EUR     | SL: 38.2931 -> 38.2931 (unverändert) | TP: 40.9458 -> 40.3219 | Trail: 2.5% -> 1.0%
+
+---
+

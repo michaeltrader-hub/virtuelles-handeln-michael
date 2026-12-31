@@ -20,7 +20,7 @@ JOURNAL_FILE = BASE_DIR / "TRADETAGEBUCH.md"
 
 TAKER_FEE_RATE = 0.001  # 0.10% per side
 MIN_FEE_EUR = 0.50
-COOLDOWN_MINUTES = 60
+COOLDOWN_MINUTES = 180
 STARTING_CAPITAL_EUR = 25000.0
 MAX_EQUITY_POINTS = 1000
 
@@ -215,7 +215,7 @@ def init_portfolio(force: bool = False) -> dict[str, Any]:
         state: dict[str, Any] = {
             "starting_capital_eur": STARTING_CAPITAL_EUR,
             "cash_eur": STARTING_CAPITAL_EUR,
-            "strategy_name": "Aggressiv / Maximales Risiko (Momentum, Hebel 2x–5x, Long & Short)",
+            "strategy_name": "Aggressiv v2.0 (Schnelle Gewinnmitnahme, Break-Even +1,3 %, 0,9 % Trailing, ETF-Schutz)",
             "auto_trade_enabled": True,
             "auto_trade_interval_min": 30,
             "max_open_positions": 6,
@@ -745,8 +745,48 @@ def evaluate_portfolio(force_refresh: bool = False) -> dict[str, Any]:
     }
 
 
+def _compute_tiered_sl(
+    side: str,
+    entry: float,
+    peak: float,
+    current_sl: float | None,
+) -> tuple[float | None, bool, str | None]:
+    """Compute v2.0 tiered profit-protection stop-loss strictly tightening toward profit."""
+    if entry <= 0:
+        return current_sl, False, None
+
+    peak_gain_pct = ((peak - entry) / entry * 100.0) if side == "LONG" else ((entry - peak) / entry * 100.0)
+    candidate_sl: float | None = None
+    tier_label: str | None = None
+
+    if peak_gain_pct >= 3.0:
+        # Tier 3: Super-tight lock (0.65% behind peak)
+        candidate_sl = _price_round(peak * 0.9935 if side == "LONG" else peak * 1.0065)
+        tier_label = "Trailing-Stop (Stufe 3)"
+    elif peak_gain_pct >= 2.0:
+        # Tier 2: Tight trailing (0.9% behind peak)
+        candidate_sl = _price_round(peak * 0.991 if side == "LONG" else peak * 1.009)
+        tier_label = "Trailing-Stop (Stufe 2)"
+    elif peak_gain_pct >= 1.3:
+        # Tier 1: Break-Even lock (+0.3% buffer covers roundtrip fees)
+        candidate_sl = _price_round(entry * 1.003 if side == "LONG" else entry * 0.997)
+        tier_label = "Break-Even-Stop"
+
+    if candidate_sl is None:
+        return current_sl, False, None
+
+    if side == "LONG":
+        if current_sl is None or candidate_sl > current_sl:
+            return candidate_sl, True, tier_label
+    else:
+        if current_sl is None or candidate_sl < current_sl:
+            return candidate_sl, True, tier_label
+
+    return current_sl, False, None
+
+
 def check_risk_triggers() -> list[dict[str, Any]]:
-    """Enforce Liquidation, Stop-Loss, dynamic Trailing-Stop, and Take-Profit on live prices."""
+    """Enforce Liquidation, Stop-Loss, v2.0 Break-Even / tiered Trailing-Stop, and Take-Profit on live prices."""
     actions: list[dict[str, Any]] = []
     with _lock:
         state = load_portfolio()
@@ -767,30 +807,16 @@ def check_risk_triggers() -> list[dict[str, Any]]:
         sl = float(pos["stop_loss_eur"]) if pos.get("stop_loss_eur") is not None else None
         tp = float(pos["take_profit_eur"]) if pos.get("take_profit_eur") is not None else None
         liq = float(pos.get("liquidation_price_eur") or 0.0)
-        trail_pct = float(pos["trailing_stop_pct"]) if pos.get("trailing_stop_pct") else None
 
-        # Update peak price & trailing stop dynamically when position is in profit
+        # Update peak price and ALWAYS evaluate v2.0 tiered profit protection against new_peak
         peak = float(pos.get("peak_price_eur") or entry)
-        sl_updated = False
-        new_sl = sl
         new_peak = peak
+        if side == "LONG" and cur > peak:
+            new_peak = _price_round(cur)
+        elif side == "SHORT" and cur < peak:
+            new_peak = _price_round(cur)
 
-        if side == "LONG":
-            if cur > peak:
-                new_peak = _price_round(cur)
-                if trail_pct and cur > entry:
-                    candidate_sl = _price_round(cur * (1.0 - trail_pct / 100.0))
-                    if new_sl is None or candidate_sl > new_sl:
-                        new_sl = candidate_sl
-                        sl_updated = True
-        else:
-            if cur < peak:
-                new_peak = _price_round(cur)
-                if trail_pct and cur < entry:
-                    candidate_sl = _price_round(cur * (1.0 + trail_pct / 100.0))
-                    if new_sl is None or candidate_sl < new_sl:
-                        new_sl = candidate_sl
-                        sl_updated = True
+        new_sl, sl_updated, _tier_label = _compute_tiered_sl(side, entry, new_peak, sl)
 
         if new_peak != peak or sl_updated:
             with _lock:
@@ -804,43 +830,59 @@ def check_risk_triggers() -> list[dict[str, Any]]:
                 _save_portfolio(st)
             sl = new_sl
 
-        # Evaluate triggers (Liquidation > Stop-Loss/Trailing > Take-Profit)
+        # Evaluate triggers (Liquidation > Stop-Loss / Break-Even / Trailing > Take-Profit)
         trigger_reason: str | None = None
         note = ""
         if side == "LONG":
+            be_ceiling = entry * 1.0045
             if liq > 0 and cur <= liq:
                 trigger_reason = f"LIQUIDATION erreicht ({_fmt_price(cur)} ≤ {_fmt_price(liq)})"
                 note = "Isolated Margin vollständig aufgebraucht – automatische Zwangsliquidation schützt das restliche Depot."
             elif sl is not None and cur <= sl:
                 init_sl = pos.get("initial_stop_loss_eur")
+                is_be = sl >= entry * 1.002 and sl <= be_ceiling
                 is_trail = init_sl is not None and sl > float(init_sl)
-                tag = "Trailing-Stop" if is_trail else "Stop-Loss"
+                if is_be:
+                    tag = "Break-Even-Stop"
+                    note = "Break-Even-Schutz hat den Trade nach vorherigem Plus ohne Verlust (inkl. Gebührenpuffer) geschlossen."
+                elif is_trail and cur > entry:
+                    tag = "Trailing-Stop"
+                    note = "Enger v2.0 Trailing-Stop hat aufgelaufene Gewinne sauber abgesichert."
+                elif is_trail:
+                    tag = "Trailing-Stop"
+                    note = "Nachgezogener Stop-Loss hat das Abwärtsrisiko konsequent begrenzt."
+                else:
+                    tag = "Stop-Loss"
+                    note = "Disziplinierter Stop-Loss hat weiteres Abwärtsrisiko begrenzt."
                 trigger_reason = f"{tag} ausgelöst ({_fmt_price(cur)} ≤ {_fmt_price(sl)})"
-                note = (
-                    "Trailing-Stop hat nach vorheriger Aufwärtsbewegung Gewinne gesichert."
-                    if is_trail and cur > entry
-                    else "Disziplinierter Stop-Loss hat weiteres Abwärtsrisiko begrenzt."
-                )
             elif tp is not None and cur >= tp:
                 trigger_reason = f"Take-Profit erreicht ({_fmt_price(cur)} ≥ {_fmt_price(tp)})"
-                note = "Geplantes Kursziel sauber getroffen – Gewinn automatisch mitgenommen."
+                note = "Realistisches v2.0 Kursziel sauber getroffen – Gewinn automatisch gesichert."
         else:
+            be_floor = entry * 0.9955
             if liq > 0 and cur >= liq:
                 trigger_reason = f"LIQUIDATION erreicht ({_fmt_price(cur)} ≥ {_fmt_price(liq)})"
                 note = "Isolated Margin der Short-Position aufgebraucht – automatische Zwangsliquidation schützt das restliche Depot."
             elif sl is not None and cur >= sl:
                 init_sl = pos.get("initial_stop_loss_eur")
+                is_be = sl <= entry * 0.998 and sl >= be_floor
                 is_trail = init_sl is not None and sl < float(init_sl)
-                tag = "Trailing-Stop" if is_trail else "Stop-Loss"
+                if is_be:
+                    tag = "Break-Even-Stop"
+                    note = "Break-Even-Schutz hat die Short-Position nach vorherigem Plus ohne Verlust (inkl. Gebührenpuffer) geschlossen."
+                elif is_trail and cur < entry:
+                    tag = "Trailing-Stop"
+                    note = "Enger v2.0 Trailing-Stop hat Short-Gewinne nach Abwärtsbewegung abgesichert."
+                elif is_trail:
+                    tag = "Trailing-Stop"
+                    note = "Nachgezogener Stop-Loss hat den Short bei Gegenbewegung konsequent geschlossen."
+                else:
+                    tag = "Stop-Loss"
+                    note = "Stop-Loss hat den Short bei Gegenbewegung konsequent geschlossen."
                 trigger_reason = f"{tag} ausgelöst ({_fmt_price(cur)} ≥ {_fmt_price(sl)})"
-                note = (
-                    "Trailing-Stop hat Short-Gewinne nach Abwärtsbewegung abgesichert."
-                    if is_trail and cur < entry
-                    else "Stop-Loss hat den Short bei Gegenbewegung konsequent geschlossen."
-                )
             elif tp is not None and cur <= tp:
                 trigger_reason = f"Take-Profit erreicht ({_fmt_price(cur)} ≤ {_fmt_price(tp)})"
-                note = "Abwärtsziel der Short-Position sauber erreicht – Gewinn realisiert."
+                note = "Realistisches v2.0 Abwärtsziel sauber erreicht – Gewinn realisiert."
 
         if trigger_reason:
             closed = close_position(tid, reason=trigger_reason, closing_note=note)
@@ -849,10 +891,18 @@ def check_risk_triggers() -> list[dict[str, Any]]:
     return actions
 
 
+def _cap_leverage(raw_leverage: float, category: str) -> float:
+    """Prevent double-leverage blowout on already leveraged ETFs (max 1.5x)."""
+    if category == "leveraged_etf":
+        return min(float(raw_leverage), 1.5)
+    return float(raw_leverage)
+
+
 def _evaluate_setup(asset: dict[str, Any]) -> dict[str, Any] | None:
-    """Detect high-conviction aggressive setups (A: Breakout LONG, B: Oversold Rebound LONG, C: Breakdown SHORT, D: Overbought SHORT)."""
+    """Detect v2.0 aggressive setups with realistic Take-Profits, Break-Even lock, and ETF leverage protection."""
     sym = asset["symbol"]
     name = asset["name"]
+    category = str(asset.get("category") or "other")
     price = float(asset["price_eur"])
     rsi = float(asset["rsi14"])
     ema9 = float(asset["ema9"])
@@ -867,94 +917,116 @@ def _evaluate_setup(asset: dict[str, Any]) -> dict[str, Any] | None:
     pos_rng = float(asset["pos_in_24h_range"])
     score = float(asset["breakout_score"])
 
-    # Setup A: Momentum-Breakout LONG (3x-5x)
-    if trend == "BULLISH" and (chg_4h > 0.8 or chg_24h > 1.8) and 50.0 <= rsi <= 74.0:
-        leverage = 5.0 if (chg_4h > 1.5 and chg_24h > 3.0 and 55 <= rsi <= 68) else (4.0 if chg_24h > 2.5 else 3.0)
-        sl_dist = max(1.8 * atr, price * 0.022)
-        tp_dist = max(3.6 * atr, price * 0.050)
+    # Setup A: Momentum-Breakout LONG (v2.0 tightened filter + +3.4% TP + Break-Even + 0.9% Trail)
+    if (
+        trend == "BULLISH"
+        and chg_4h > 0.6
+        and chg_1h > -0.8
+        and (chg_4h > 0.9 or chg_24h > 1.8)
+        and 50.0 <= rsi <= 68.0
+    ):
+        raw_lev = 5.0 if (chg_4h > 1.5 and chg_24h > 3.0 and 55 <= rsi <= 66) else (4.0 if chg_24h > 2.5 else 3.0)
+        leverage = _cap_leverage(raw_lev, category)
+        sl_dist = max(1.6 * atr, price * 0.020)
+        tp_dist = max(2.8 * atr, price * 0.034)
         sl = _price_round(price - sl_dist)
         tp = _price_round(price + tp_dist)
         conviction = score + (10.0 if chg_4h > 1.0 else 0.0) + (5.0 if chg_24h > 3.0 else 0.0)
+        etf_note = " (ETF-Hebelschutz: max. 1,5x wegen eingebautem ETF-Hebel)" if category == "leveraged_etf" else ""
         rationale = (
-            f"Momentum-Breakout-LONG in {name}: Der Kurzfristtrend ist klar bullisch (EMA9 {_fmt_price(ema9)} über EMA21 {_fmt_price(ema21)}), "
-            f"bei starkem Aufwärtsdruck (+{chg_4h:.2f} % in 4h, {chg_24h:+.2f} % in 24h, {chg_5d:+.2f} % in 5 Tagen). "
-            f"Der RSI(14) liegt bei {rsi} – damit ist ordentlich Schwung im Markt, ohne schon extrem überkauft zu sein. "
-            f"Wegen des aggressiven Risiko-Profils nutze ich {leverage:g}x Hebel; der ATR(14)-basierte Stop-Loss liegt bei {_fmt_price(sl)} "
-            f"und das Take-Profit-Ziel bei {_fmt_price(tp)} (CRV ≈ 2:1) plus 2,5 % Trailing-Stop zur Gewinnabsicherung. "
-            f"Invalidiert wird das Setup bei klarem Bruch unter {_fmt_price(sl)}."
+            f"Momentum-Breakout-LONG v2.0 in {name}: Der Kurzfristtrend ist klar bullisch (EMA9 {_fmt_price(ema9)} über EMA21 {_fmt_price(ema21)}), "
+            f"bei stabilem Aufwärtsdruck ({chg_4h:+.2f} % in 4h, {chg_24h:+.2f} % in 24h, {chg_5d:+.2f} % in 5 Tagen). "
+            f"Der RSI(14) liegt bei {rsi} – gesunder Schwung ohne Überhitzung. "
+            f"Hebel: {leverage:g}x{etf_note}. Stop-Loss bei {_fmt_price(sl)}, realistisches Take-Profit-Ziel bei {_fmt_price(tp)} (+3,4 %). "
+            f"Ab +1,3 % springt der Stopp auf Break-Even (+0,3 % Gebührenpuffer), ab +2,0 % zieht er eng mit 0,9 % Abstand nach."
         )
         return {
             "symbol": sym, "side": "LONG", "leverage": leverage, "sl": sl, "tp": tp,
-            "trailing": 2.5, "tag": "Setup A: Momentum-Breakout", "conviction": conviction, "rationale": rationale,
+            "trailing": 1.0, "tag": "Setup A: Momentum-Breakout", "conviction": conviction, "rationale": rationale,
         }
 
-    # Setup B: Überverkaufter Rebound-Scalp LONG (3x-4x)
-    if rsi <= 34.0 and chg_24h <= -2.5 and pos_rng <= 35.0:
-        leverage = 4.0 if (rsi <= 28.0 and atr_pct >= 0.9) else 3.0
-        sl_dist = max(1.5 * atr, price * 0.020)
-        tp_dist = max(3.2 * atr, price * 0.045)
+    # Setup B: Überverkaufter Rebound-Scalp LONG (v2.0 +3.2% TP)
+    if rsi <= 32.0 and chg_24h <= -2.8 and pos_rng <= 32.0:
+        raw_lev = 4.0 if (rsi <= 28.0 and atr_pct >= 0.9) else 3.0
+        leverage = _cap_leverage(raw_lev, category)
+        sl_dist = max(1.5 * atr, price * 0.019)
+        tp_dist = max(2.6 * atr, price * 0.032)
         sl = _price_round(price - sl_dist)
         tp = _price_round(price + tp_dist)
         conviction = score + (35.0 - rsi) * 1.2
+        etf_note = " (ETF-Hebelschutz: max. 1,5x)" if category == "leveraged_etf" else ""
         rationale = (
-            f"Kontrazyklischer Rebound-LONG in {name}: Nach einem scharfen Abverkauf ({chg_24h:+.2f} % in 24h, {chg_5d:+.2f} % in 5d) "
-            f"handelt der Kurs tief im unteren Bereich der 24h-Spanne ({pos_rng:.0f} %) bei stark überverkauftem RSI(14) von {rsi}. "
-            f"In Kombination mit hoher Intraday-Volatilität (ATR {atr_pct:.2f} %) bietet das eine klassische Gegenbewegungs-Chance. "
-            f"Aggressive {leverage:g}x Hebel-Spekulation mit engem Stop-Loss bei {_fmt_price(sl)} und Erholungsziel bei {_fmt_price(tp)}. "
-            f"Fällt {sym} weiter unter {_fmt_price(sl)}, ist die Rebound-These widerlegt und wir steigen sofort aus."
+            f"Kontrazyklischer Rebound-LONG v2.0 in {name}: Nach scharfem Abverkauf ({chg_24h:+.2f} % in 24h, {chg_5d:+.2f} % in 5d) "
+            f"handelt der Kurs tief in der 24h-Spanne ({pos_rng:.0f} %) bei stark überverkauftem RSI(14) von {rsi}. "
+            f"Hebel: {leverage:g}x{etf_note}. Stop-Loss bei {_fmt_price(sl)}, schnelles Erholungsziel bei {_fmt_price(tp)} (+3,2 %). "
+            f"Break-Even-Schutz greift ab +1,3 %, enger 0,9 %-Trailing-Stop ab +2,0 %."
         )
         return {
             "symbol": sym, "side": "LONG", "leverage": leverage, "sl": sl, "tp": tp,
-            "trailing": 2.0, "tag": "Setup B: Rebound-Scalp", "conviction": conviction, "rationale": rationale,
+            "trailing": 1.0, "tag": "Setup B: Rebound-Scalp", "conviction": conviction, "rationale": rationale,
         }
 
-    # Setup C: Schwäche-Momentum SHORT (3x-4x)
-    if trend == "BEARISH" and chg_24h <= -1.5 and 28.0 <= rsi <= 48.0 and chg_4h < 0.0:
-        leverage = 4.0 if (chg_24h <= -3.0 and chg_4h <= -0.8) else 3.0
-        sl_dist = max(1.8 * atr, price * 0.022)
-        tp_dist = max(3.6 * atr, price * 0.050)
+    # Setup C: Schwäche-Momentum SHORT (v2.0 -3.4% TP)
+    if trend == "BEARISH" and chg_24h <= -1.6 and 28.0 <= rsi <= 47.0 and chg_4h <= -0.5:
+        raw_lev = 4.0 if (chg_24h <= -3.0 and chg_4h <= -0.8) else 3.0
+        leverage = _cap_leverage(raw_lev, category)
+        sl_dist = max(1.6 * atr, price * 0.020)
+        tp_dist = max(2.8 * atr, price * 0.034)
         sl = _price_round(price + sl_dist)
         tp = _price_round(price - tp_dist)
         conviction = score + abs(chg_24h) * 2.5 + (5.0 if chg_1h < 0 else 0.0)
+        etf_note = " (ETF-Hebelschutz: max. 1,5x)" if category == "leveraged_etf" else ""
         rationale = (
-            f"Schwäche-Momentum-SHORT in {name}: Klare Abwärtsstruktur (EMA9 {_fmt_price(ema9)} unter EMA21 {_fmt_price(ema21)}) "
+            f"Schwäche-Momentum-SHORT v2.0 in {name}: Klare Abwärtsstruktur (EMA9 {_fmt_price(ema9)} unter EMA21 {_fmt_price(ema21)}) "
             f"mit anhaltendem Verkaufsdruck ({chg_4h:+.2f} % in 4h, {chg_24h:+.2f} % in 24h, {chg_5d:+.2f} % in 5d). "
-            f"Der RSI(14) von {rsi} zeigt bärisches Momentum ohne extreme Überverkauftheit – noch Platz nach unten. "
-            f"Einstieg SHORT mit {leverage:g}x Hebel, Stop-Loss über dem jüngsten Widerstand bei {_fmt_price(sl)} und Ziel bei {_fmt_price(tp)} (CRV ≥ 2:1) "
-            f"plus 2,5 % Trailing-Stop. Ein Anstieg über {_fmt_price(sl)} beendet das bärische Szenario."
+            f"Der RSI(14) von {rsi} zeigt bärisches Momentum. Hebel: {leverage:g}x{etf_note}. "
+            f"Stop-Loss bei {_fmt_price(sl)}, schnelles Abwärtsziel bei {_fmt_price(tp)} (-3,4 %). "
+            f"Ab +1,3 % Gewinn sichert Break-Even (+0,3 % Puffer), ab +2,0 % zieht der Trailing-Stop eng mit 0,9 % nach."
         )
         return {
             "symbol": sym, "side": "SHORT", "leverage": leverage, "sl": sl, "tp": tp,
-            "trailing": 2.5, "tag": "Setup C: Schwäche-SHORT", "conviction": conviction, "rationale": rationale,
+            "trailing": 1.0, "tag": "Setup C: Schwäche-SHORT", "conviction": conviction, "rationale": rationale,
         }
 
-    # Setup D: Überkaufter Mean-Reversion SHORT (3x)
-    if rsi >= 74.0 and ema21 > 0 and ((price - ema21) / ema21) * 100.0 >= 1.5:
-        leverage = 3.0
-        sl_dist = max(1.7 * atr, price * 0.023)
-        tp_dist = max(3.4 * atr, price * 0.048)
+    # Setup D: Überkaufter Mean-Reversion SHORT (v2.0 -3.2% TP)
+    if rsi >= 73.0 and ema21 > 0 and ((price - ema21) / ema21) * 100.0 >= 1.5:
+        leverage = _cap_leverage(3.0, category)
+        sl_dist = max(1.6 * atr, price * 0.020)
+        tp_dist = max(2.6 * atr, price * 0.032)
         sl = _price_round(price + sl_dist)
         tp = _price_round(price - tp_dist)
         stretch_pct = ((price - ema21) / ema21) * 100.0
         conviction = score + (rsi - 70.0) * 1.8
+        etf_note = " (ETF-Hebelschutz: max. 1,5x)" if category == "leveraged_etf" else ""
         rationale = (
-            f"Überkaufter Mean-Reversion-SHORT in {name}: Mit RSI(14) = {rsi} und einem Abstand von +{stretch_pct:.2f} % über dem EMA21 "
-            f"({_fmt_price(ema21)}) ist der Kurs kurzfristig heißgelaufen. Ich spekuliere aggressiv auf einen schnellen Rücksetzer Richtung Durchschnitt "
-            f"mit {leverage:g}x Hebel. Stop-Loss bei {_fmt_price(sl)}, Ziel bei {_fmt_price(tp)}."
+            f"Überkaufter Mean-Reversion-SHORT v2.0 in {name}: Mit RSI(14) = {rsi} und +{stretch_pct:.2f} % über dem EMA21 "
+            f"({_fmt_price(ema21)}) ist der Kurs kurzfristig heißgelaufen. Hebel: {leverage:g}x{etf_note}. "
+            f"Stop-Loss bei {_fmt_price(sl)}, schnelles Rücksetzer-Ziel bei {_fmt_price(tp)} (-3,2 %) "
+            f"mit Break-Even ab +1,3 % und 0,9 %-Trailing-Stop ab +2,0 %."
         )
         return {
             "symbol": sym, "side": "SHORT", "leverage": leverage, "sl": sl, "tp": tp,
-            "trailing": 2.0, "tag": "Setup D: Mean-Reversion-SHORT", "conviction": conviction, "rationale": rationale,
+            "trailing": 1.0, "tag": "Setup D: Mean-Reversion-SHORT", "conviction": conviction, "rationale": rationale,
         }
 
     return None
 
 
+def _hold_minutes(opened_at: str) -> float:
+    try:
+        s = dt.datetime.fromisoformat(opened_at)
+        if s.tzinfo is None:
+            s = s.astimezone()
+        return max(0.0, (_now_local() - s).total_seconds() / 60.0)
+    except Exception:
+        return 0.0
+
+
 def run_aggressive_strategy_cycle() -> dict[str, Any]:
-    """Run one full automated aggressive strategy cycle: risk checks, momentum exits, and new entries."""
+    """Run one full automated v2.0 strategy cycle: tiered risk checks, disciplined exits, and new entries."""
     actions: list[dict[str, Any]] = []
 
-    # 1. Enforce Liquidation / SL / Trailing / TP
+    # 1. Enforce Liquidation / SL / Break-Even / Tiered Trailing / TP
     risk_actions = check_risk_triggers()
     actions.extend(risk_actions)
 
@@ -968,7 +1040,7 @@ def run_aggressive_strategy_cycle() -> dict[str, Any]:
         _save_portfolio(state)
         open_positions = [dict(p) for p in state["positions"]]
 
-    # 3. Check sharp trend-reversal exits on open positions
+    # 3. Disciplined v2.0 exits: lock profit on reversal OR capitulation only after >= 180 min hold
     for pos in open_positions:
         sym = pos["symbol"]
         asset = asset_map.get(sym)
@@ -980,24 +1052,37 @@ def run_aggressive_strategy_cycle() -> dict[str, Any]:
         rsi = float(asset["rsi14"])
         trend = asset["trend"]
         chg_4h = float(asset["chg_4h_pct"])
-        leverage = float(pos["leverage"])
-        move_pct = ((cur - entry) / entry) * 100.0
-        roi_est = move_pct * leverage if side == "LONG" else -move_pct * leverage
+        move_in_favor_pct = ((cur - entry) / entry) * 100.0 if side == "LONG" else ((entry - cur) / entry) * 100.0
+        held_min = _hold_minutes(str(pos.get("opened_at", "")))
 
         reversal_hit = False
         rev_reason = ""
-        if side == "LONG" and trend == "BEARISH" and rsi < 40.0 and chg_4h < -1.0 and roi_est > -18.0:
+        rev_note = ""
+
+        # Rule 1: Profit-Taking Reversal Exit (lock in >= +1.5% profit if trend flips against us)
+        if side == "LONG" and move_in_favor_pct >= 1.5 and trend == "BEARISH" and rsi < 46.0 and chg_4h < -1.0:
             reversal_hit = True
-            rev_reason = f"Momentum-Bruch nach unten (Trend BEARISH, RSI {rsi}, 4h {chg_4h:+.2f} %)"
-        elif side == "SHORT" and trend == "BULLISH" and rsi > 60.0 and chg_4h > 1.0 and roi_est > -18.0:
+            rev_reason = f"Gewinn-Sicherung bei Trendwechsel (+{move_in_favor_pct:.2f} %, BEARISH, RSI {rsi}, 4h {chg_4h:+.2f} %)"
+            rev_note = "v2.0 Gewinnmitnahme: Deutlicher Kursgewinn wurde sofort gesichert, als das Momentum nach unten kippte."
+        elif side == "SHORT" and move_in_favor_pct >= 1.5 and trend == "BULLISH" and rsi > 54.0 and chg_4h > 1.0:
             reversal_hit = True
-            rev_reason = f"Momentum-Bruch nach oben (Trend BULLISH, RSI {rsi}, 4h {chg_4h:+.2f} %)"
+            rev_reason = f"Gewinn-Sicherung bei Trendwechsel (+{move_in_favor_pct:.2f} %, BULLISH, RSI {rsi}, 4h {chg_4h:+.2f} %)"
+            rev_note = "v2.0 Gewinnmitnahme: Short-Gewinn wurde sofort gesichert, als das Momentum nach oben drehte."
+        # Rule 2: Capitulation Exit only after >= 180 min hold and extreme opposite breakdown
+        elif side == "LONG" and held_min >= 180.0 and move_in_favor_pct < 0.0 and trend == "BEARISH" and rsi < 32.0 and chg_4h < -2.2:
+            reversal_hit = True
+            rev_reason = f"Kapitulations-Ausstieg nach {int(held_min)}m ({move_in_favor_pct:+.2f} %, BEARISH, RSI {rsi}, 4h {chg_4h:+.2f} %)"
+            rev_note = "v2.0 Schutz: Nach über 3h Haltedauer extremer Abwärtsbruch – Verlust begrenzt, ohne bei kleinen Dips ausgeschüttelt zu werden."
+        elif side == "SHORT" and held_min >= 180.0 and move_in_favor_pct < 0.0 and trend == "BULLISH" and rsi > 68.0 and chg_4h > 2.2:
+            reversal_hit = True
+            rev_reason = f"Kapitulations-Ausstieg nach {int(held_min)}m ({move_in_favor_pct:+.2f} %, BULLISH, RSI {rsi}, 4h {chg_4h:+.2f} %)"
+            rev_note = "v2.0 Schutz: Nach über 3h Haltedauer extremer Aufwärtsbruch gegen Short – Verlust begrenzt."
 
         if reversal_hit:
             closed = close_position(
                 int(pos["id"]),
                 reason=f"Aktiver Strategie-Ausstieg: {rev_reason}",
-                closing_note="Trendstruktur hat sich deutlich gedreht – Position proaktiv geschlossen, bevor der Stop-Loss getroffen wird.",
+                closing_note=rev_note,
             )
             actions.append({"action": "REVERSAL_EXIT", "trade_id": pos["id"], "symbol": sym, "net_pnl_eur": closed["net_pnl_eur"], "reason": rev_reason})
 
