@@ -223,11 +223,11 @@
       "notional_eur": 14476.2,
       "quantity": 1962.528639019563,
       "entry_fee_eur": 14.48,
-      "stop_loss_eur": 7.214,
+      "stop_loss_eur": 7.2179,
       "initial_stop_loss_eur": 7.214,
       "take_profit_eur": 7.7451,
       "trailing_stop_pct": 2.5,
-      "peak_price_eur": 7.3763,
+      "peak_price_eur": 7.403,
       "liquidation_price_eur": 6.0486,
       "rationale": "Momentum-Breakout-LONG in Chainlink (LINK): Der Kurzfristtrend ist klar bullisch (EMA9 7,3462 € über EMA21 7,2437 €), bei starkem Aufwärtsdruck (+3.16 % in 4h, +5.68 % in 24h, +1.03 % in 5 Tagen). Der RSI(14) liegt bei 67.18 – damit ist ordentlich Schwung im Markt, ohne schon extrem überkauft zu sein. Wegen des aggressiven Risiko-Profils nutze ich 5x Hebel; der ATR(14)-basierte Stop-Loss liegt bei 7,2140 € und das Take-Profit-Ziel bei 7,7451 € (CRV ≈ 2:1) plus 2,5 % Trailing-Stop zur Gewinnabsicherung. Invalidiert wird das Setup bei klarem Bruch unter 7,2140 €.",
       "indicators_at_entry": {
