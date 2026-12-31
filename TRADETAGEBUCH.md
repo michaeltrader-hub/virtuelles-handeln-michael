@@ -1285,3 +1285,103 @@ Basierend auf der Auswertung der ersten **29 geschlossenen Trades** wurde die St
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 4.429,56 €
 
+### Trade #23 [GESCHLOSSEN — GEWINN] — LONG PLTR (3x)
+- **Geschlossen am:** 31.12.2026 16:46:24 | **Haltedauer:** 47h 30m
+- **Einstieg → Ausstieg:** 196,57 € → 198,83 € (Kursbewegung: +1.15 %)
+- **Brutto G/V:** 94,32 € | **Gebühren gesamt:** 16,50 € (Einstieg: 8,20 €, Ausstieg: 8,30 €)
+- **Netto G/V:** **77,82 €** (**+2.85 % ROI auf Margin**)
+- **Grund:** Trailing-Stop ausgelöst (198,85 € ≤ 200,37 €)
+- **Fazit / Notiz:** Enger v2.0 Trailing-Stop hat aufgelaufene Gewinne sauber abgesichert.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (94,32 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (77,82 €) ist das, was nach Abzug aller Handelsgebühren (16,50 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (+2.85 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 2.734,56 €) gewonnen oder verloren hast.
+  - **Cooldown (180 Min):** Kurze Sperrzeit für `PLTR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 7.250,14 €
+
+### Trade #28 [GESCHLOSSEN — GEWINN] — SHORT SOXL (4x)
+- **Geschlossen am:** 31.12.2026 16:46:24 | **Haltedauer:** 22h 20m
+- **Einstieg → Ausstieg:** 33,9200 € → 32,1621 € (Kursbewegung: -5.18 %)
+- **Brutto G/V:** 1.087,98 € | **Gebühren gesamt:** 40,90 € (Einstieg: 20,99 €, Ausstieg: 19,91 €)
+- **Netto G/V:** **1.047,08 €** (**+19.95 % ROI auf Margin**)
+- **Grund:** Take-Profit erreicht (32,1621 € ≤ 32,7667 €)
+- **Fazit / Notiz:** Realistisches v2.0 Abwärtsziel sauber erreicht – Gewinn realisiert.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (1.087,98 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (1.047,08 €) ist das, was nach Abzug aller Handelsgebühren (40,90 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (+19.95 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 5.248,35 €) gewonnen oder verloren hast.
+  - **Cooldown (180 Min):** Kurze Sperrzeit für `SOXL`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 13.566,56 €
+
+### Trade #31 [GESCHLOSSEN — GEWINN] — LONG SQQQ (4x)
+- **Geschlossen am:** 31.12.2026 16:46:24 | **Haltedauer:** 21h 39m
+- **Einstieg → Ausstieg:** 37,8295 € → 39,2509 € (Kursbewegung: +3.76 %)
+- **Brutto G/V:** 375,74 € | **Gebühren gesamt:** 20,38 € (Einstieg: 10,00 €, Ausstieg: 10,38 €)
+- **Netto G/V:** **355,36 €** (**+14.21 % ROI auf Margin**)
+- **Grund:** Take-Profit erreicht (39,2509 € ≥ 39,1157 €)
+- **Fazit / Notiz:** Realistisches v2.0 Kursziel sauber getroffen – Gewinn automatisch gesichert.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (375,74 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (355,36 €) ist das, was nach Abzug aller Handelsgebühren (20,38 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (+14.21 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 2.500,00 €) gewonnen oder verloren hast.
+  - **Cooldown (180 Min):** Kurze Sperrzeit für `SQQQ`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 16.431,92 €
+
+### Trade #36 [GESCHLOSSEN — GEWINN] — SHORT MSTU (1.5x)
+- **Geschlossen am:** 31.12.2026 16:46:26 | **Haltedauer:** 46m 54s
+- **Einstieg → Ausstieg:** 5,4453 € → 5,3107 € (Kursbewegung: -2.47 %)
+- **Brutto G/V:** 92,69 € | **Gebühren gesamt:** 7,41 € (Einstieg: 3,75 €, Ausstieg: 3,66 €)
+- **Netto G/V:** **85,28 €** (**+3.41 % ROI auf Margin**)
+- **Grund:** Aktiver Strategie-Ausstieg: Gewinn-Sicherung bei Trendwechsel (+2.47 %, BULLISH, RSI 67.91, 4h +11.41 %)
+- **Fazit / Notiz:** v2.0 Gewinnmitnahme: Short-Gewinn wurde sofort gesichert, als das Momentum nach oben drehte.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (92,69 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (85,28 €) ist das, was nach Abzug aller Handelsgebühren (7,41 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (+3.41 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 2.500,00 €) gewonnen oder verloren hast.
+  - **Cooldown (180 Min):** Kurze Sperrzeit für `MSTU`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 19.020,95 €
+
+### Trade #37 [ERÖFFNET] — LONG TQQQ (1.5x) | Setup B: Rebound-Scalp
+- **Zeitpunkt:** 31.12.2026 16:46:26
+- **Basiswert:** ProShares UltraPro QQQ (3x) (`TQQQ`)
+- **Einstiegskurs (Live):** 47,2572 € | **Margin:** 5.500,00 € | **Hebel:** 1.5x | **Positionswert:** 8.250,00 €
+- **Stückzahl:** 174.576572 | **Einstiegsgebühr (0,10 %):** 8,25 €
+- **Stop-Loss:** 46,3593 € (-1.90 % / ca. -2.9 % auf Margin)
+- **Take-Profit:** 48,7694 € (+3.20 % / ca. +4.8 % auf Margin) | **CRV:** 1 : 1.68
+- **Trailing-Stop:** 1.0 % | **Liquidation (Isolated):** 18,9029 €
+- **Indikatoren bei Einstieg:** RSI(14) = 29.39 | Trend = BEARISH (EMA9: 47,8100 € / EMA21: 48,3382 €) | 1h: -2.41 % | 4h: -3.48 % | 24h: -4.77 % | 5d: -8.69 % | ATR(14): 0.83 % | Score: 78.0/100
+- **Begründung:** Kontrazyklischer Rebound-LONG v2.0 in ProShares UltraPro QQQ (3x): Nach scharfem Abverkauf (-4.77 % in 24h, -8.69 % in 5d) handelt der Kurs tief in der 24h-Spanne (5 %) bei stark überverkauftem RSI(14) von 29.39. Hebel: 1.5x (ETF-Hebelschutz: max. 1,5x). Stop-Loss bei 46,3593 €, schnelles Erholungsziel bei 48,7694 € (+3,2 %). Break-Even-Schutz greift ab +1,3 %, enger 0,9 %-Trailing-Stop ab +2,0 %.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **LONG:** Du setzt auf **steigende Kurse**. Steigt der Kurs über 47,2572 €, machst du Gewinn; fällt er darunter, entsteht Verlust.
+  - **Hebel (1.5x) / Margin / Positionswert:** Du setzt selbst **5.500,00 € Sicherheit (Margin)** ein. Durch den **1.5x Hebel** bewegst du aber **8.250,00 € Positionswert (Exposure)**. Gewinne und Verluste wirken 1.5-mal stärker.
+  - **Stop-Loss (46,3593 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (48,7694 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 1.68):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **1.68 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (1.0 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 1.0 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (18,9029 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (5.500,00 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 29.39:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *überverkauft (stark abverkauft – Erholung möglich)*.
+  - **EMA9 / EMA21 (BEARISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (47,8100 €) über dem EMA21 (48,3382 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.83 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 13.512,70 €
+
+### Trade #38 [ERÖFFNET] — LONG SPXL (1.5x) | Setup B: Rebound-Scalp
+- **Zeitpunkt:** 31.12.2026 16:46:26
+- **Basiswert:** Direxion Daily S&P 500 Bull (3x) (`SPXL`)
+- **Einstiegskurs (Live):** 204,01 € | **Margin:** 4.729,44 € | **Hebel:** 1.5x | **Positionswert:** 7.094,16 €
+- **Stückzahl:** 34.773590 | **Einstiegsgebühr (0,10 %):** 7,09 €
+- **Stop-Loss:** 200,13 € (-1.90 % / ca. -2.9 % auf Margin)
+- **Take-Profit:** 210,54 € (+3.20 % / ca. +4.8 % auf Margin) | **CRV:** 1 : 1.68
+- **Trailing-Stop:** 1.0 % | **Liquidation (Isolated):** 81,6040 €
+- **Indikatoren bei Einstieg:** RSI(14) = 27.2 | Trend = BEARISH (EMA9: 205,86 € / EMA21: 207,84 €) | 1h: -1.70 % | 4h: -2.74 % | 24h: -4.20 % | 5d: -6.53 % | ATR(14): 0.57 % | Score: 69.2/100
+- **Begründung:** Kontrazyklischer Rebound-LONG v2.0 in Direxion Daily S&P 500 Bull (3x): Nach scharfem Abverkauf (-4.20 % in 24h, -6.53 % in 5d) handelt der Kurs tief in der 24h-Spanne (4 %) bei stark überverkauftem RSI(14) von 27.2. Hebel: 1.5x (ETF-Hebelschutz: max. 1,5x). Stop-Loss bei 200,13 €, schnelles Erholungsziel bei 210,54 € (+3,2 %). Break-Even-Schutz greift ab +1,3 %, enger 0,9 %-Trailing-Stop ab +2,0 %.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **LONG:** Du setzt auf **steigende Kurse**. Steigt der Kurs über 204,01 €, machst du Gewinn; fällt er darunter, entsteht Verlust.
+  - **Hebel (1.5x) / Margin / Positionswert:** Du setzt selbst **4.729,44 € Sicherheit (Margin)** ein. Durch den **1.5x Hebel** bewegst du aber **7.094,16 € Positionswert (Exposure)**. Gewinne und Verluste wirken 1.5-mal stärker.
+  - **Stop-Loss (200,13 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (210,54 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 1.68):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **1.68 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (1.0 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 1.0 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (81,6040 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (4.729,44 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 27.2:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *überverkauft (stark abverkauft – Erholung möglich)*.
+  - **EMA9 / EMA21 (BEARISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (205,86 €) über dem EMA21 (207,84 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.57 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 8.776,17 €
+
