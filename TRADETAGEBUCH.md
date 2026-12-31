@@ -1422,3 +1422,51 @@ Basierend auf der Auswertung der ersten **29 geschlossenen Trades** wurde die St
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 7.306,78 €
 
+### Trade #40 [ERÖFFNET] — SHORT NVDA (3x) | Setup C: Schwäche-SHORT
+- **Zeitpunkt:** 31.12.2026 18:28:02
+- **Basiswert:** NVIDIA Corp. (`NVDA`)
+- **Einstiegskurs (Live):** 127,52 € | **Margin:** 2.557,37 € | **Hebel:** 3x | **Positionswert:** 7.672,11 €
+- **Stückzahl:** 60.163974 | **Einstiegsgebühr (0,10 %):** 7,67 €
+- **Stop-Loss:** 130,06 € (+1.99 % / ca. -6.0 % auf Margin)
+- **Take-Profit:** 123,17 € (-3.41 % / ca. +10.2 % auf Margin) | **CRV:** 1 : 1.71
+- **Trailing-Stop:** 1.0 % | **Liquidation (Isolated):** 165,78 €
+- **Indikatoren bei Einstieg:** RSI(14) = 31.02 | Trend = BEARISH (EMA9: 127,89 € / EMA21: 128,45 €) | 1h: -0.17 % | 4h: -1.46 % | 24h: -1.77 % | 5d: -5.31 % | ATR(14): 0.40 % | Score: 41.5/100
+- **Begründung:** Schwäche-Momentum-SHORT v2.0 in NVIDIA Corp.: Klare Abwärtsstruktur (EMA9 127,87 € unter EMA21 128,45 €) mit anhaltendem Verkaufsdruck (-1.48 % in 4h, -1.78 % in 24h, -5.32 % in 5d). Der RSI(14) von 30.94 zeigt bärisches Momentum. Hebel: 3x. Stop-Loss bei 130,06 €, schnelles Abwärtsziel bei 123,17 € (-3,4 %). Ab +1,3 % Gewinn sichert Break-Even (+0,3 % Puffer), ab +2,0 % zieht der Trailing-Stop eng mit 0,9 % nach.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **SHORT:** Du setzt auf **fallende Kurse**. Fällt der Kurs unter 127,52 €, machst du Gewinn; steigt er darüber, entsteht Verlust.
+  - **Hebel (3x) / Margin / Positionswert:** Du setzt selbst **2.557,37 € Sicherheit (Margin)** ein. Durch den **3x Hebel** bewegst du aber **7.672,11 € Positionswert (Exposure)**. Gewinne und Verluste wirken 3-mal stärker.
+  - **Stop-Loss (130,06 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (123,17 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 1.71):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **1.71 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (1.0 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 1.0 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (165,78 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (2.557,37 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 31.02:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *gesunder Mittelbereich (weder extrem heiß noch kalt)*.
+  - **EMA9 / EMA21 (BEARISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (127,89 €) über dem EMA21 (128,45 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.40 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 4.741,74 €
+
+### Trade #41 [ERÖFFNET] — LONG TSLL (1.5x) | Setup A: Momentum-Breakout
+- **Zeitpunkt:** 31.12.2026 18:28:02
+- **Basiswert:** Direxion 2x Long TSLA (`TSLL`)
+- **Einstiegskurs (Live):** 9,1064 € | **Margin:** 2.500,00 € | **Hebel:** 1.5x | **Positionswert:** 3.750,00 €
+- **Stückzahl:** 411.798296 | **Einstiegsgebühr (0,10 %):** 3,75 €
+- **Stop-Loss:** 8,9243 € (-2.00 % / ca. -3.0 % auf Margin)
+- **Take-Profit:** 9,4160 € (+3.40 % / ca. +5.1 % auf Margin) | **CRV:** 1 : 1.70
+- **Trailing-Stop:** 1.0 % | **Liquidation (Isolated):** 3,6426 €
+- **Indikatoren bei Einstieg:** RSI(14) = 59.81 | Trend = BULLISH (EMA9: 9,0281 € / EMA21: 8,9845 €) | 1h: +2.78 % | 4h: +0.73 % | 24h: +2.24 % | 5d: -3.80 % | ATR(14): 0.98 % | Score: 35.4/100
+- **Begründung:** Momentum-Breakout-LONG v2.0 in Direxion 2x Long TSLA: Der Kurzfristtrend ist klar bullisch (EMA9 9,0281 € über EMA21 8,9845 €), bei stabilem Aufwärtsdruck (+0.73 % in 4h, +2.24 % in 24h, -3.80 % in 5 Tagen). Der RSI(14) liegt bei 59.81 – gesunder Schwung ohne Überhitzung. Hebel: 1.5x (ETF-Hebelschutz: max. 1,5x wegen eingebautem ETF-Hebel). Stop-Loss bei 8,9243 €, realistisches Take-Profit-Ziel bei 9,4160 € (+3,4 %). Ab +1,3 % springt der Stopp auf Break-Even (+0,3 % Gebührenpuffer), ab +2,0 % zieht er eng mit 0,9 % Abstand nach.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **LONG:** Du setzt auf **steigende Kurse**. Steigt der Kurs über 9,1064 €, machst du Gewinn; fällt er darunter, entsteht Verlust.
+  - **Hebel (1.5x) / Margin / Positionswert:** Du setzt selbst **2.500,00 € Sicherheit (Margin)** ein. Durch den **1.5x Hebel** bewegst du aber **3.750,00 € Positionswert (Exposure)**. Gewinne und Verluste wirken 1.5-mal stärker.
+  - **Stop-Loss (8,9243 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (9,4160 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 1.70):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **1.70 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (1.0 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 1.0 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (3,6426 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (2.500,00 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 59.81:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *gesunder Mittelbereich (weder extrem heiß noch kalt)*.
+  - **EMA9 / EMA21 (BULLISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (9,0281 €) über dem EMA21 (8,9845 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.98 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 2.237,99 €
+
