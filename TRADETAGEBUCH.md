@@ -1116,3 +1116,40 @@
   - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
 - **Rest-Cash nach Eröffnung:** 4.584,96 €
 
+### Trade #26 [GESCHLOSSEN — GEWINN] — LONG UNI7083-EUR (4x)
+- **Geschlossen am:** 31.12.2026 02:07:41 | **Haltedauer:** 10h 8m
+- **Einstieg → Ausstieg:** 4,5165 € → 4,7490 € (Kursbewegung: +5.15 %)
+- **Brutto G/V:** 615,74 € | **Gebühren gesamt:** 24,54 € (Einstieg: 11,96 €, Ausstieg: 12,58 €)
+- **Netto G/V:** **591,20 €** (**+19.77 % ROI auf Margin**)
+- **Grund:** Take-Profit erreicht (4,7490 € ≥ 4,7423 €)
+- **Fazit / Notiz:** Geplantes Kursziel sauber getroffen – Gewinn automatisch mitgenommen.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (615,74 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (591,20 €) ist das, was nach Abzug aller Handelsgebühren (24,54 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (+19.77 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 2.990,30 €) gewonnen oder verloren hast.
+  - **Cooldown (60 Min):** Kurze Sperrzeit für `UNI7083-EUR`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 8.178,42 €
+
+### Trade #33 [ERÖFFNET] — SHORT BTC-EUR (3x) | Setup D: Mean-Reversion-SHORT
+- **Zeitpunkt:** 31.12.2026 02:07:42
+- **Basiswert:** Bitcoin (BTC) (`BTC-EUR`)
+- **Einstiegskurs (Live):** 48.526,67 € | **Margin:** 2.862,45 € | **Hebel:** 3x | **Positionswert:** 8.587,35 €
+- **Stückzahl:** 0.176961 | **Einstiegsgebühr (0,10 %):** 8,59 €
+- **Stop-Loss:** 49.642,78 € (+2.30 % / ca. -6.9 % auf Margin)
+- **Take-Profit:** 46.197,39 € (-4.80 % / ca. +14.4 % auf Margin) | **CRV:** 1 : 2.09
+- **Trailing-Stop:** 2.0 % | **Liquidation (Isolated):** 63.084,67 €
+- **Indikatoren bei Einstieg:** RSI(14) = 84.16 | Trend = BULLISH (EMA9: 47.745,14 € / EMA21: 47.021,40 €) | 1h: +2.94 % | 4h: +6.19 % | 24h: +7.45 % | 5d: +5.12 % | ATR(14): 0.65 % | Score: 80.2/100
+- **Begründung:** Überkaufter Mean-Reversion-SHORT in Bitcoin (BTC): Mit RSI(14) = 84.16 und einem Abstand von +3.20 % über dem EMA21 (47.021,40 €) ist der Kurs kurzfristig heißgelaufen. Ich spekuliere aggressiv auf einen schnellen Rücksetzer Richtung Durchschnitt mit 3x Hebel. Stop-Loss bei 49.642,78 €, Ziel bei 46.197,39 €.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **SHORT:** Du setzt auf **fallende Kurse**. Fällt der Kurs unter 48.526,67 €, machst du Gewinn; steigt er darüber, entsteht Verlust.
+  - **Hebel (3x) / Margin / Positionswert:** Du setzt selbst **2.862,45 € Sicherheit (Margin)** ein. Durch den **3x Hebel** bewegst du aber **8.587,35 € Positionswert (Exposure)**. Gewinne und Verluste wirken 3-mal stärker.
+  - **Stop-Loss (49.642,78 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (46.197,39 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 2.09):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **2.09 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (2.0 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 2.0 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (63.084,67 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (2.862,45 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 84.16:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *überkauft (heißgelaufen – Rücksetzer möglich)*.
+  - **EMA9 / EMA21 (BULLISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (47.745,14 €) über dem EMA21 (47.021,40 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 0.65 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 5.307,38 €
+
