@@ -145,7 +145,7 @@
       "initial_stop_loss_eur": 9.915,
       "take_profit_eur": 9.3901,
       "trailing_stop_pct": 1.0,
-      "peak_price_eur": 9.6608,
+      "peak_price_eur": 9.6218,
       "liquidation_price_eur": 15.553,
       "rationale": "Schwäche-Momentum-SHORT v2.0 in GraniteShares 2x Long NVDA: Klare Abwärtsstruktur (EMA9 9,7632 € unter EMA21 9,8502 €) mit anhaltendem Verkaufsdruck (-2.42 % in 4h, -3.11 % in 24h, -12.48 % in 5d). Der RSI(14) von 34.67 zeigt bärisches Momentum. Hebel: 1.5x (ETF-Hebelschutz: max. 1,5x). Stop-Loss bei 9,9150 €, schnelles Abwärtsziel bei 9,3901 € (-3,4 %). Ab +1,3 % Gewinn sichert Break-Even (+0,3 % Puffer), ab +2,0 % zieht der Trailing-Stop eng mit 0,9 % nach.",
       "indicators_at_entry": {
@@ -186,7 +186,7 @@
       "initial_stop_loss_eur": 130.06,
       "take_profit_eur": 123.17,
       "trailing_stop_pct": 1.0,
-      "peak_price_eur": 127.52,
+      "peak_price_eur": 127.28,
       "liquidation_price_eur": 165.78,
       "rationale": "Schwäche-Momentum-SHORT v2.0 in NVIDIA Corp.: Klare Abwärtsstruktur (EMA9 127,87 € unter EMA21 128,45 €) mit anhaltendem Verkaufsdruck (-1.48 % in 4h, -1.78 % in 24h, -5.32 % in 5d). Der RSI(14) von 30.94 zeigt bärisches Momentum. Hebel: 3x. Stop-Loss bei 130,06 €, schnelles Abwärtsziel bei 123,17 € (-3,4 %). Ab +1,3 % Gewinn sichert Break-Even (+0,3 % Puffer), ab +2,0 % zieht der Trailing-Stop eng mit 0,9 % nach.",
       "indicators_at_entry": {
