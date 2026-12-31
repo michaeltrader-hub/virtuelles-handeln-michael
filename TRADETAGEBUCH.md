@@ -1248,3 +1248,40 @@ Basierend auf der Auswertung der ersten **29 geschlossenen Trades** wurde die St
 
 ---
 
+### Trade #32 [GESCHLOSSEN — VERLUST] — SHORT CONL (4x)
+- **Geschlossen am:** 31.12.2026 15:59:29 | **Haltedauer:** 19h 59m
+- **Einstieg → Ausstieg:** 1,1361 € → 1,2195 € (Kursbewegung: +7.34 %)
+- **Brutto G/V:** -734,09 € | **Gebühren gesamt:** 20,73 € (Einstieg: 10,00 €, Ausstieg: 10,73 €)
+- **Netto G/V:** **-754,82 €** (**-30.19 % ROI auf Margin**)
+- **Grund:** Trailing-Stop ausgelöst (1,2195 € ≥ 1,1555 €)
+- **Fazit / Notiz:** Nachgezogener Stop-Loss hat den Short bei Gegenbewegung konsequent geschlossen.
+- **Fachbegriffe beim Ausstieg erklärt:**
+  - **Brutto vs. Netto G/V:** *Brutto* (-734,09 €) ist der reine Kursgewinn/-verlust vor Kosten. *Netto* (-754,82 €) ist das, was nach Abzug aller Handelsgebühren (20,73 €) wirklich auf deinem Konto landet.
+  - **ROI auf Margin (-30.19 %):** *Return on Investment* – zeigt, wie viele Prozent du bezogen auf dein selbst eingesetztes Kapital (Margin: 2.500,00 €) gewonnen oder verloren hast.
+  - **Cooldown (180 Min):** Kurze Sperrzeit für `CONL`, damit der Auto-Trader nicht sofort hektisch denselben Wert erneut handelt.
+- **Cash nach Schließung:** 6.933,31 €
+
+### Trade #36 [ERÖFFNET] — SHORT MSTU (1.5x) | Setup D: Mean-Reversion-SHORT
+- **Zeitpunkt:** 31.12.2026 15:59:32
+- **Basiswert:** T-Rex 2x Long MSTR (`MSTU`)
+- **Einstiegskurs (Live):** 5,4453 € | **Margin:** 2.500,00 € | **Hebel:** 1.5x | **Positionswert:** 3.750,00 €
+- **Stückzahl:** 688.667291 | **Einstiegsgebühr (0,10 %):** 3,75 €
+- **Stop-Loss:** 5,6586 € (+3.92 % / ca. -5.9 % auf Margin)
+- **Take-Profit:** 5,1357 € (-5.69 % / ca. +8.5 % auf Margin) | **CRV:** 1 : 1.45
+- **Trailing-Stop:** 1.0 % | **Liquidation (Isolated):** 8,7125 €
+- **Indikatoren bei Einstieg:** RSI(14) = 78.76 | Trend = BULLISH (EMA9: 5,0810 € / EMA21: 4,9328 €) | 1h: +14.29 % | 4h: +14.29 % | 24h: +7.40 % | 5d: +8.17 % | ATR(14): 2.27 % | Score: 93.2/100
+- **Begründung:** Überkaufter Mean-Reversion-SHORT v2.0 in T-Rex 2x Long MSTR: Mit RSI(14) = 79.06 und +10.65 % über dem EMA21 (4,9341 €) ist der Kurs kurzfristig heißgelaufen. Hebel: 1.5x (ETF-Hebelschutz: max. 1,5x). Stop-Loss bei 5,6586 €, schnelles Rücksetzer-Ziel bei 5,1357 € (-3,2 %) mit Break-Even ab +1,3 % und 0,9 %-Trailing-Stop ab +2,0 %.
+- **Fachbegriffe in diesem Trade einfach erklärt:**
+  - **SHORT:** Du setzt auf **fallende Kurse**. Fällt der Kurs unter 5,4453 €, machst du Gewinn; steigt er darüber, entsteht Verlust.
+  - **Hebel (1.5x) / Margin / Positionswert:** Du setzt selbst **2.500,00 € Sicherheit (Margin)** ein. Durch den **1.5x Hebel** bewegst du aber **3.750,00 € Positionswert (Exposure)**. Gewinne und Verluste wirken 1.5-mal stärker.
+  - **Stop-Loss (5,6586 €):** Deine automatische **Notbremse**. Erreicht der Kurs diese Marke, wird der Trade sofort verkauft, um größere Verluste zu verhindern.
+  - **Take-Profit (5,1357 €):** Dein automatisches **Gewinnziel**. Dort wird der Gewinn automatisch mitgenommen.
+  - **CRV (1 : 1.45):** **Chance-Risiko-Verhältnis**. Für jeden 1 € mögliches Risiko stehen hier **1.45 € möglicher Gewinn** gegenüber (ab 1 : 2 gilt als stark).
+  - **Trailing-Stop (1.0 %):** Ein **mitlaufender Stop-Loss**. Läuft der Trade ins Plus, zieht diese Sicherheitsmarke automatisch im Abstand von 1.0 % nach, um Gewinne zu sichern.
+  - **Liquidation / Isolated Margin (8,7125 €):** Wenn der Kurs diese Marke trifft, ist die Margin dieses Trades (2.500,00 €) aufgebraucht und er wird **zwangsgeschlossen**. Dein übriges Depot bleibt durch *Isolated Margin* geschützt.
+  - **RSI(14) = 78.76:** Der **Relative-Stärke-Index** (Skala 0–100) misst die Kauf-/Verkaufsdynamik der letzten 14 Kerzen. Hier: *überkauft (heißgelaufen – Rücksetzer möglich)*.
+  - **EMA9 / EMA21 (BULLISH):** **Gleitende Durchschnitte** der letzten 9 bzw. 21 Perioden. Liegt der schnellere EMA9 (5,0810 €) über dem EMA21 (4,9328 €), zeigt der Trend nach oben (*BULLISH*), sonst nach unten (*BEARISH*).
+  - **ATR(14) = 2.27 %:** Die **Average True Range** misst, wie stark der Kurs pro 15-Minuten-Kerze im Schnitt schwankt – daran richten wir Stop-Loss und Ziel sinnvoll aus.
+  - **Taker-Gebühr (0,10 %):** Realistische Handelsgebühr für den sofortigen Markt-Einstieg (und später Ausstieg), berechnet auf den gehebelten Positionswert.
+- **Rest-Cash nach Eröffnung:** 4.429,56 €
+
